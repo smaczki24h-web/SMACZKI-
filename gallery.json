@@ -1,13 +1,3 @@
 {
-  "artworks": [
-    {
-      "id": "mx7mqtn0-5iwsfd",
-      "title": "1",
-      "description": "1",
-      "image_url": "https://raw.githubusercontent.com/smaczki24h-web/SMACZKI-/main/gallery/mx7mqtn0-5iwsfd.jpg",
-      "image_path": "gallery/mx7mqtn0-5iwsfd.jpg",
-      "publish_at": "2026-12-03T14:11:00.000Z",
-      "views": 0
-    }
-  ]
+  "artworks": []
 }
