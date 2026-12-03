@@ -3,7 +3,8 @@ const gallery=document.getElementById("gallery");
 const nextTitle=document.getElementById("next-title");
 const nextDetail=document.getElementById("next-detail");
 const nextDate=document.getElementById("next-date");
-document.getElementById("year").textContent=new Date().getFullYear();
+const year=document.getElementById("year");
+if(year) year.textContent=new Date().getFullYear();
 function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function dateText(s){return new Date(s).toLocaleString("pl-PL",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});}
 function countdownText(ms){const total=Math.max(0,Math.floor(ms/1000));const days=Math.floor(total/86400);const hours=Math.floor((total%86400)/3600);const minutes=Math.floor((total%3600)/60);const seconds=total%60;const pad=n=>String(n).padStart(2,"0");return "DO PUBLIKACJI: "+days+" dni · "+pad(hours)+":"+pad(minutes)+":"+pad(seconds);}
