@@ -1,22 +1,25 @@
 # SMACZEK — galeria obrazów
 
-Strona główna odwzorowuje układ referencyjny: logo oka SMACZKI, hasło „OBRAZY KTÓRE ZOSTAJĄ W PAMIĘCI”, zapowiedź następnej publikacji i galerię z datą, godziną oraz liczbą wyświetleń.
+Strona SMACZEK jest statyczną galerią hostowaną na GitHub Pages. Obrazy i harmonogram są przechowywane w tym repozytorium — bez zewnętrznej bazy danych.
 
-## Publikacja na GitHub Pages
-1. Repozytorium: https://github.com/smaczki24h-web/SMACZKI-
-2. GitHub → Settings → Pages → Build and deployment → Deploy from a branch.
-3. Wybierz branch `main`, folder `/(root)`, zapisz.
-4. Adres strony: https://smaczki24h-web.github.io/SMACZKI-/
+## Strona
+https://smaczki24h-web.github.io/SMACZKI-/
 
-## Uruchomienie galerii i panelu administratora
-1. Utwórz projekt w https://supabase.com/.
-2. W SQL Editor uruchom cały plik `supabase.sql`.
-3. W Authentication → Users utwórz konto administratora z własnym hasłem.
-4. W Project Settings → API skopiuj Project URL i klucz anon/public.
-5. Wpisz je do `config.js` jako `SUPABASE_URL` oraz `SUPABASE_ANON_KEY`.
-6. Zapisz zmiany i włącz GitHub Pages według instrukcji powyżej.
-7. Panel administratora: https://smaczki24h-web.github.io/SMACZKI-/admin.html
+## Panel administratora
+https://smaczki24h-web.github.io/SMACZKI-/admin.html
 
-Panel umożliwia dodawanie obrazów, ustawianie daty i godziny publikacji oraz usuwanie prac. Zaplanowane obrazy pojawią się w galerii automatycznie po nadejściu terminu. Licznik odsłon jest aktualizowany przez funkcję SQL. Nie umieszczaj klucza `service_role` w plikach strony. Hasło administratora tworzysz wyłącznie w Supabase — nie jest zapisywane w repozytorium.
+## Uruchomienie
+Workflow GitHub Actions w `.github/workflows/pages.yml` automatycznie publikuje stronę po każdym pushu do `main`. W ustawieniach repozytorium włącz Actions, a w Settings → Pages wybierz źródło GitHub Actions, jeśli GitHub o to poprosi.
 
-**Ważne:** strona jest statycznym frontendem. Do logowania, wspólnej galerii, planowania i bezpiecznego zarządzania zdjęciami konieczne jest skonfigurowanie Supabase.
+## Logowanie i uprawnienia
+Panel loguje administratora przez GitHub Fine-grained Personal Access Token. Utwórz token dla konta `smaczki24h-web`:
+- Repository access: Only select repositories → `SMACZKI-`
+- Repository permissions → Contents: Read and write
+- Nie przyznawaj dodatkowych uprawnień.
+Token wkleja się w panelu. Jest przechowywany wyłącznie w pamięci otwartej karty i znika po odświeżeniu/wylogowaniu. Nie wpisuj tokenu do plików repozytorium i nie udostępniaj go nikomu.
+
+## Dodawanie i planowanie
+W panelu podaj tytuł, wybierz plik (JPG/PNG/WebP/GIF do 8 MB), ustaw datę i godzinę oraz kliknij „Dodaj / zaplanuj publikację”. Plik i wpis harmonogramu zostaną zapisane w repozytorium. Obraz pojawi się publicznie automatycznie po nadejściu terminu. Usuwanie usuwa również plik z repozytorium.
+
+## Ważne ograniczenie licznika wyświetleń
+Ponieważ jest to statyczna strona bez serwera, ikona oka pokazuje lokalne odsłony w danej przeglądarce/na danym urządzeniu, a nie wspólny licznik wszystkich odwiedzających. Globalny licznik wymaga zewnętrznej usługi z bazą danych lub funkcji serwerowej.
