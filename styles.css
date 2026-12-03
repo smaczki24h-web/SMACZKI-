@@ -10,3 +10,7 @@
 .masthead:before{width:135%;height:480px;top:18px;left:-18%;background:radial-gradient(ellipse at 50% 50%,rgba(164,145,108,.20) 0%,rgba(105,93,72,.14) 26%,rgba(60,54,44,.09) 48%,transparent 74%);filter:blur(30px);transform:rotate(-17deg)}
 .masthead:after{width:150%;height:155px;top:285px;left:-25%;background:linear-gradient(90deg,transparent 0%,rgba(105,93,69,.10) 12%,rgba(168,149,111,.22) 30%,rgba(205,187,150,.30) 47%,rgba(125,110,82,.18) 62%,rgba(188,169,129,.22) 75%,transparent 100%);filter:blur(24px);transform:rotate(-17deg);border-radius:50%}
 .logo img{mix-blend-mode:screen;filter:brightness(1.04) contrast(1.02) drop-shadow(0 8px 20px rgba(185,168,132,.12))}
+
+/* Usunięcie widocznej krawędzi ciemnego tła pliku JPG logo */
+.logo{background:transparent!important;isolation:isolate}
+.logo img{background:transparent!important;mix-blend-mode:screen;filter:contrast(1.38) brightness(.92) drop-shadow(0 7px 18px rgba(185,168,132,.10))}
