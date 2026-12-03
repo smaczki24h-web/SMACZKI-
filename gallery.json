@@ -1,3 +1,13 @@
 {
-  "artworks": []
+  "artworks": [
+    {
+      "id": "mx7lmusi-vh90ha",
+      "title": "1",
+      "description": "1",
+      "image_url": "https://raw.githubusercontent.com/smaczki24h-web/SMACZKI-/main/gallery/mx7lmusi-vh90ha.jpg",
+      "image_path": "gallery/mx7lmusi-vh90ha.jpg",
+      "publish_at": "2026-12-03T13:40:00.000Z",
+      "views": 0
+    }
+  ]
 }
