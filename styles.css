@@ -4,3 +4,9 @@
 .masthead:before{width:145%;height:520px;top:8px;left:-22%;background:radial-gradient(ellipse at 50% 50%,rgba(190,166,119,.34) 0%,rgba(127,111,85,.24) 24%,rgba(75,67,54,.16) 48%,transparent 74%);filter:blur(24px);transform:rotate(-17deg)}
 .masthead:after{width:155%;height:180px;top:275px;left:-27%;background:linear-gradient(90deg,transparent 0%,rgba(105,93,69,.20) 12%,rgba(184,163,120,.38) 30%,rgba(224,205,163,.58) 47%,rgba(135,117,84,.34) 62%,rgba(209,188,143,.42) 75%,transparent 100%);filter:blur(18px);transform:rotate(-17deg);border-radius:50%}
 .logo img{mix-blend-mode:screen;filter:brightness(1.12) contrast(1.04) drop-shadow(0 10px 28px rgba(210,190,145,.22))}
+
+/* Delikatniejsze, spójne tło logo i stonowana poświata — 2026-12-03 */
+.masthead{background:radial-gradient(ellipse at 50% 34%,rgba(90,78,59,.20) 0%,rgba(35,31,25,.14) 36%,transparent 72%),#050505}
+.masthead:before{width:135%;height:480px;top:18px;left:-18%;background:radial-gradient(ellipse at 50% 50%,rgba(164,145,108,.20) 0%,rgba(105,93,72,.14) 26%,rgba(60,54,44,.09) 48%,transparent 74%);filter:blur(30px);transform:rotate(-17deg)}
+.masthead:after{width:150%;height:155px;top:285px;left:-25%;background:linear-gradient(90deg,transparent 0%,rgba(105,93,69,.10) 12%,rgba(168,149,111,.22) 30%,rgba(205,187,150,.30) 47%,rgba(125,110,82,.18) 62%,rgba(188,169,129,.22) 75%,transparent 100%);filter:blur(24px);transform:rotate(-17deg);border-radius:50%}
+.logo img{mix-blend-mode:screen;filter:brightness(1.04) contrast(1.02) drop-shadow(0 8px 20px rgba(185,168,132,.12))}
