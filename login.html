@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#03040b">
+  <meta name="description" content="Logowanie do prywatnej galerii SMACZKI.">
+  <title>Logowanie — SMACZKI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Orbitron:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="login.css">
+</head>
+<body>
+  <main class="login-shell">
+    <div class="nebula nebula-one" aria-hidden="true"></div>
+    <div class="nebula nebula-two" aria-hidden="true"></div>
+    <div class="stars" aria-hidden="true"></div>
+    <header class="brand">
+      <a href="./" aria-label="SMACZKI — strona główna"><img src="logo-smaczki.jpg" alt="Logo SMACZKI"></a>
+    </header>
+    <section class="login-card" aria-labelledby="login-title">
+      <div class="card-glow" aria-hidden="true"></div>
+      <p class="eyebrow">STREFA PRYWATNA</p>
+      <h1 id="login-title">Witaj ponownie</h1>
+      <p class="intro">Zaloguj się, aby odkrywać galerię SMACZKI.</p>
+      <form id="login-form">
+        <label class="field">
+          <span>Adres e-mail</span>
+          <span class="input-wrap"><span class="field-icon" aria-hidden="true">✉</span><input id="email" name="email" type="email" autocomplete="username" placeholder="Adres e-mail" required></span>
+        </label>
+        <label class="field">
+          <span>Hasło</span>
+          <span class="input-wrap"><span class="field-icon" aria-hidden="true">⌑</span><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Hasło" required><button class="toggle-password" type="button" aria-label="Pokaż hasło" aria-pressed="false">◉</button></span>
+        </label>
+        <button class="submit" type="submit"><span aria-hidden="true">↪</span> ZALOGUJ SIĘ</button>
+        <p id="login-message" class="message" role="status" aria-live="polite"></p>
+      </form>
+      <div class="private-note"><span class="shield" aria-hidden="true">✦</span> Dostęp tylko dla zaproszonych gości</div>
+    </section>
+    <footer>© 2026 SMACZKI</footer>
+  </main>
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="login.js"></script>
+</body>
+</html>
