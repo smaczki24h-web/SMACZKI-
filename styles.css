@@ -5,3 +5,9 @@
 .logo img{mix-blend-mode:screen;filter:brightness(1.06) contrast(1.03) drop-shadow(0 9px 22px rgba(185,168,132,.13))}
 /* Pełny obraz w galerii — bez kadrowania */
 .art-card img{object-fit:contain;object-position:center center;background:#090909}
+
+/* Metaliczno-horrorowa typografia nagłówków i komunikatu pustej galerii */
+.next-publication h1,.empty-state{font-family:'Metal Mania',serif;color:#ed171b;text-shadow:0 3px 0 #65080a,0 0 18px #e20d1838;letter-spacing:.035em}
+.next-publication h1{font-size:clamp(38px,7vw,76px);line-height:1.16;font-weight:400;text-transform:none;max-width:1000px}
+.next-publication p,.empty-state{font-family:'Metal Mania',serif;font-size:clamp(20px,3vw,30px);color:#eee8e5;text-shadow:0 2px 0 #65080a,0 0 12px #e20d1830;letter-spacing:.025em}
+.empty-state{padding:34px 16px;line-height:1.35}
