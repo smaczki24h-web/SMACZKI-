@@ -11,3 +11,12 @@
 .next-publication h1{font-size:clamp(38px,7vw,76px);line-height:1.16;font-weight:400;text-transform:none;max-width:1000px}
 .next-publication p,.empty-state{font-family:'Metal Mania',serif;font-size:clamp(20px,3vw,30px);color:#eee8e5;text-shadow:0 2px 0 #65080a,0 0 12px #e20d1830;letter-spacing:.025em}
 .empty-state{padding:34px 16px;line-height:1.35}
+
+
+/* Skrócenie odstępu między hasłem strony a sekcją następnej publikacji o ok. 80% */
+.masthead{min-height:0;padding-bottom:22px}
+.next-publication{padding-top:18px}
+@media(max-width:600px){
+  .masthead{min-height:0;padding:18px 20px 18px}
+  .next-publication{padding-top:14px}
+}
