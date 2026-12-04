@@ -20,3 +20,12 @@
   .masthead{min-height:0;padding:18px 20px 18px}
   .next-publication{padding-top:14px}
 }
+
+
+/* Większe prezentowanie prac w galerii — około 70% szersze karty na desktopie */
+.gallery{max-width:1500px;grid-template-columns:repeat(auto-fit,minmax(min(100%,590px),1fr));gap:30px}
+.art-card img{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain}
+@media(max-width:600px){
+  .gallery{grid-template-columns:1fr;gap:24px}
+  .art-card img{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain}
+}
