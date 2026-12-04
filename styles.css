@@ -29,3 +29,15 @@
   .gallery{grid-template-columns:1fr;gap:24px}
   .art-card img{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain}
 }
+
+
+/* Galeria na maksymalną szerokość strony — jeden duży obraz w każdym wierszu */
+.gallery-section{padding-left:clamp(12px,2vw,28px);padding-right:clamp(12px,2vw,28px)}
+.gallery{width:100%;max-width:none;grid-template-columns:minmax(0,1fr);gap:36px}
+.art-card{width:100%}
+.art-card img{display:block;width:100%;height:auto;aspect-ratio:auto;max-width:100%;object-fit:contain;object-position:center;background:#090909}
+@media(max-width:600px){
+  .gallery-section{padding-left:10px;padding-right:10px}
+  .gallery{width:100%;grid-template-columns:minmax(0,1fr);gap:24px}
+  .art-card img{width:100%;height:auto;aspect-ratio:auto}
+}
