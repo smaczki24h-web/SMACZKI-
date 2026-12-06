@@ -8,6 +8,15 @@
       "image_path": "gallery/c28e9cc3-fa13-4518-bac5-f32b9754b5d6.png",
       "publish_at": "2026-12-06T20:21:00.000Z",
       "views": 0
+    },
+    {
+      "id": "1ba8869f-e45f-45f3-8cc2-f0c8a24efdac",
+      "title": "2",
+      "description": "Jabłoń",
+      "image_url": "https://raw.githubusercontent.com/smaczki24h-web/SMACZKI-/main/gallery/1ba8869f-e45f-45f3-8cc2-f0c8a24efdac.png",
+      "image_path": "gallery/1ba8869f-e45f-45f3-8cc2-f0c8a24efdac.png",
+      "publish_at": "2026-12-06T22:00:00.000Z",
+      "views": 0
     }
   ]
 }
