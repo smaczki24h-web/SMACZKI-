@@ -109,3 +109,28 @@
   -webkit-text-stroke:1.35px #f5eee7;
   text-shadow:0 0 .45px #f5eee7, 3px 4px 0 #9e151b, 6px 7px 0 #321719, 0 0 18px #e20d1838;
 }
+
+
+/* Nagłówek jak w załączniku: gotycki, metalowy krój New Rocker z polskimi znakami. */
+.next-publication h1#next-title{
+  font-family:'New Rocker',serif !important;
+  font-size:clamp(42px,7.2vw,96px);
+  font-weight:400;
+  font-style:normal;
+  text-transform:uppercase !important;
+  font-variant-caps:normal;
+  letter-spacing:.018em;
+  line-height:1.12;
+  color:#f20d16;
+  -webkit-text-fill-color:#f20d16;
+  -webkit-text-stroke:0;
+  text-shadow:0 3px 0 #75070c,3px 6px 0 #280306,0 0 16px #b0001233;
+  max-width:1300px;
+  width:100%;
+  margin:30px auto 28px;
+}
+.next-publication h1#next-title .headline-line{display:block;}
+.next-publication h1#next-title .next-ę{all:unset;}
+@media(max-width:600px){
+  .next-publication h1#next-title{font-size:clamp(34px,10vw,58px);letter-spacing:0;line-height:1.15;}
+}
