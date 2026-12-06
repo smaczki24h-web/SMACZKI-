@@ -26,6 +26,15 @@
       "image_path": "gallery/cafc0a89-ba34-4775-9b74-48e42374c261.jpg",
       "publish_at": "2026-12-06T19:20:00.000Z",
       "views": 0
+    },
+    {
+      "id": "c28e9cc3-fa13-4518-bac5-f32b9754b5d6",
+      "title": "1",
+      "description": "Ziemski renesans",
+      "image_url": "https://raw.githubusercontent.com/smaczki24h-web/SMACZKI-/main/gallery/c28e9cc3-fa13-4518-bac5-f32b9754b5d6.png",
+      "image_path": "gallery/c28e9cc3-fa13-4518-bac5-f32b9754b5d6.png",
+      "publish_at": "2026-12-06T20:21:00.000Z",
+      "views": 0
     }
   ]
 }
