@@ -3,7 +3,7 @@ function dailyLuckyNumber(key){let h=2166136261;for(let i=0;i<key.length;i++){h^
 function updateLuckyNumber(){const el=document.getElementById("lucky-number-value");if(el)el.textContent=String(dailyLuckyNumber(warsawDateKey()));}
 function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function dateText(s){return new Date(s).toLocaleString("pl-PL",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});}
-function countdownText(ms){const t=Math.max(0,Math.floor(ms/1000)),d=Math.floor(t/86400),h=Math.floor(t%86400/3600),m=Math.floor(t%3600/60),s=t%60,p=n=>String(n).padStart(2,"0");return "DO PUBLIKACJI: "+d+" dni · "+p(h)+":"+p(m)+":"+p(s);}
+function countdownMarkup(ms){const t=Math.max(0,Math.floor(ms/1000)),d=Math.floor(t/86400),h=Math.floor(t%86400/3600),m=Math.floor(t%3600/60),s=t%60,p=n=>String(n).padStart(2,"0"),unit=(value,label)=>`<span class="flip-unit"><span class="flip-digits">${String(value).split("").map(digit=>`<span class="flip-digit"><span>${digit}</span></span>`).join("")}</span><span class="flip-label">${label}</span></span>`;return `<span class="flip-prefix">DO PUBLIKACJI</span><span class="flip-clock">${unit(d,"DNI")}<span class="flip-separator" aria-hidden="true">:</span>${unit(p(h),"GODZ.")}<span class="flip-separator" aria-hidden="true">:</span>${unit(p(m),"MIN.")}<span class="flip-separator" aria-hidden="true">:</span>${unit(p(s),"SEK.")}</span>`;}
 let countdownTimer=null,refreshTimer=null;
 async function loadGallery(){
  const gallery=document.getElementById("gallery");
@@ -19,7 +19,7 @@ function render(artworks){
  document.getElementById("next-title").innerHTML='<span class="headline-line">Następny SMACZEK</span><span class="headline-line">wkrótce</span>';
  document.getElementById("next-detail").textContent=upcoming?dateText(upcoming.publish_at):(live.length?"Kolejna publikacja zostanie ogłoszona wkrótce.":"Pierwsze Smaczki pojawią się tutaj już wkrótce.");
  document.getElementById("next-date").hidden=!upcoming;
- if(upcoming){const tick=()=>{const left=new Date(upcoming.publish_at)-Date.now();document.getElementById("next-date").textContent=left<=0?"Publikacja właśnie trwa…":countdownText(left);};tick();countdownTimer=setInterval(tick,1000);}
+ if(upcoming){const tick=()=>{const left=new Date(upcoming.publish_at)-Date.now();document.getElementById("next-date").innerHTML=left<=0?"Publikacja właśnie trwa…":countdownMarkup(left);};tick();countdownTimer=setInterval(tick,1000);}
  const cards=live.map(a=>'<article class="art-card">'+(a.image_url?'<img loading="lazy" src="'+esc(a.image_url)+'" alt="'+esc(a.title)+'">':'<div class="empty-state">Obraz chwilowo niedostępny</div>')+'<div class="art-info"><h3>'+esc(a.title)+'</h3>'+(a.description?'<p>'+esc(a.description)+'</p>':'')+'<div class="art-meta"><span>'+dateText(a.publish_at)+'</span></div></div></article>');
  document.getElementById("gallery").innerHTML=cards.join("")||'<div class="empty-state">Pierwsze Smaczki pojawią się tutaj już wkrótce.</div>';
 }
