@@ -23,6 +23,13 @@
 <section class="next"><p class="eyebrow">NASTĘPNA PUBLIKACJA</p><h2 id="next-title">Następny SMACZEK wkrótce</h2><p id="next-detail" class="muted"></p></section>
 <section id="admin" class="panel admin" hidden>
 <div class="section-head"><div><p class="eyebrow">ZARZĄDZANIE</p><h2>Panel administratora</h2></div><span class="admin-tag">ADMIN</span></div>
+<section class="subpanel admin-identity" aria-labelledby="admin-identity-title">
+<h3 id="admin-identity-title">Administrator główny</h3>
+<p class="muted">Główne konto administracyjne tej strony. Ten adres jest przypisany w bazie uprawnień i nie można go zmienić z poziomu konta gościa.</p>
+<div class="admin-account"><span id="primary-admin-email">mariuszlukomski@onet.pl</span><span id="primary-admin-state" class="admin-state">Sprawdzanie uprawnień…</span></div>
+<p id="admin-identity-status" class="status" role="status" aria-live="polite"></p>
+<button id="verify-admin-role" class="secondary" type="button">Sprawdź uprawnienia administratora</button>
+</section>
 <div class="admin-grid">
 <form id="upload-form" class="subpanel"><h3>Dodaj publikację</h3>
 <label for="art-title">Tytuł</label><input id="art-title" maxlength="120" required>
