@@ -1,4 +1,10 @@
 const cfg=window.SMACZEK_CONFIG||{};
+// Ten sam szczęśliwy numer dla wszystkich: zmienia się o północy w strefie Europe/Warsaw.
+function warsawDateKey(){const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Warsaw",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());const p=Object.fromEntries(parts.map(x=>[x.type,x.value]));return p.year+"-"+p.month+"-"+p.day;}
+function dailyLuckyNumber(key){let h=2166136261;for(let i=0;i<key.length;i++){h^=key.charCodeAt(i);h=Math.imul(h,16777619);}h^=h>>>16;h=Math.imul(h,2246822507);h^=h>>>13;return ((h>>>0)%49)+1;}
+function updateLuckyNumber(){const el=document.getElementById("lucky-number-value");if(el)el.textContent=String(dailyLuckyNumber(warsawDateKey()));}
+updateLuckyNumber();setInterval(updateLuckyNumber,30000);
+
 const gallery=document.getElementById("gallery");
 const nextTitle=document.getElementById("next-title");
 const nextDetail=document.getElementById("next-detail");
