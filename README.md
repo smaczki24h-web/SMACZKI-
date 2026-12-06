@@ -22,7 +22,7 @@ SMACZKI jest statyczną aplikacją GitHub Pages z logowaniem przez Supabase Auth
 Po zalogowaniu jako administrator można:
 - dodawać obrazy i ustawiać datę publikacji,
 - usuwać publikacje,
-- zapraszać gości i cofać ich dostęp,
+- dodawać wiele adresów e-mail jednocześnie (jeden w wierszu lub rozdzielone przecinkami/średnikami), wysyłać zaproszenia i cofać dostęp poszczególnym osobom,
 - uruchomić migrację starszej galerii do prywatnego Storage.
 
 ## Ważne: migracja starych plików
