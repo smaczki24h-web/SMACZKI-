@@ -1,3 +1,20 @@
+const publicCounterClient=window.supabase?.createClient("https://ocmgnflwxkykqsaoexrw.supabase.co","sb_publishable_lMhqr6aGQSElQ2VYABkX5A_mXTi1Zkf");
+const countedThisSession=new Set();
+async function updatePublicViewCounter(img){
+ const id=img.dataset.artworkId;
+ const count=img.closest(".public-art-image")?.querySelector(".public-view-count");
+ if(!id||!count||!publicCounterClient)return;
+ try{
+  let result;
+  if(!countedThisSession.has(id)){
+   result=await publicCounterClient.rpc("record_public_artwork_view",{p_artwork_id:id});
+   if(!result.error)countedThisSession.add(id);
+  }else{
+   result=await publicCounterClient.rpc("get_public_artwork_views",{p_artwork_id:id});
+  }
+  if(!result.error&&result.data!==null)count.textContent=String(result.data);
+ }catch(error){console.warn("Nie udało się pobrać licznika wyświetleń:",error);}
+}
 function warsawDateKey(){const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Warsaw",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());const p=Object.fromEntries(parts.map(x=>[x.type,x.value]));return p.year+"-"+p.month+"-"+p.day;}
 function dailyLuckyNumber(key){let h=2166136261;for(let i=0;i<key.length;i++){h^=key.charCodeAt(i);h=Math.imul(h,16777619);}h^=h>>>16;h=Math.imul(h,2246822507);h^=h>>>13;return ((h>>>0)%49)+1;}
 function updateLuckyNumber(){const el=document.getElementById("lucky-number-value");if(el)el.textContent=String(dailyLuckyNumber(warsawDateKey()));}
@@ -20,7 +37,8 @@ function render(artworks){
  document.getElementById("next-detail").textContent=upcoming?dateText(upcoming.publish_at):(live.length?"Kolejna publikacja zostanie ogłoszona wkrótce.":"Pierwsze Smaczki pojawią się tutaj już wkrótce.");
  document.getElementById("next-date").hidden=!upcoming;
  if(upcoming){const tick=()=>{const left=new Date(upcoming.publish_at)-Date.now();document.getElementById("next-date").innerHTML=left<=0?"Publikacja właśnie trwa…":countdownMarkup(left);};tick();countdownTimer=setInterval(tick,1000);}
- const cards=live.map(a=>'<article class="art-card">'+(a.image_url?'<img loading="lazy" src="'+esc(a.image_url)+'" alt="'+esc(a.title)+'">':'<div class="empty-state">Obraz chwilowo niedostępny</div>')+'<div class="art-info"><h3>'+esc(a.title)+'</h3>'+(a.description?'<p>'+esc(a.description)+'</p>':'')+'<div class="art-meta"><span>'+dateText(a.publish_at)+'</span></div></div></article>');
+ const cards=live.map(a=>'<article class="art-card">'+(a.image_url?'<div class="public-art-image"><img class="public-art-photo" data-artwork-id="'+esc(a.id)+'" loading="lazy" src="'+esc(a.image_url)+'" alt="'+esc(a.title)+'"><div class="public-view-badge" aria-label="Liczba wyświetleń"><svg class="public-view-eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.2 12s3.5-6.2 9.8-6.2 9.8 6.2 9.8 6.2-3.5 6.2-9.8 6.2S2.2 12 2.2 12Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span class="public-view-count">'+(Number(a.views)||0)+'</span></div></div>':'<div class="empty-state">Obraz chwilowo niedostępny</div>')+'<div class="art-info"><h3>'+esc(a.title)+'</h3>'+(a.description?'<p>'+esc(a.description)+'</p>':'')+'<div class="art-meta"><span>'+dateText(a.publish_at)+'</span></div></div></article>');
  document.getElementById("gallery").innerHTML=cards.join("")||'<div class="empty-state">Pierwsze Smaczki pojawią się tutaj już wkrótce.</div>';
+ document.querySelectorAll(".public-art-photo").forEach(img=>{const run=()=>updatePublicViewCounter(img);if(img.complete&&img.naturalWidth)run();else img.addEventListener("load",run,{once:true});});
 }
 updateLuckyNumber();setInterval(updateLuckyNumber,30000);loadGallery();refreshTimer=setInterval(loadGallery,60000);
