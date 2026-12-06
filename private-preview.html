@@ -6,7 +6,7 @@
 <title>Prywatna galeria — SMACZKI</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=New+Rocker&family=Special+Elite&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="private-preview.css?v=4">
+<link rel="stylesheet" href="private-preview.css?v=5">
 </head>
 <body>
 <header class="top"><a href="./" class="brand"><img class="brand-mark" src="logo-smaczki.jpg" alt=""><span>SMACZKI<span class="brand-sub"> / PRYWATNA GALERIA</span></span></a><button id="logout" class="quiet" hidden>Wyloguj</button></header>
@@ -19,8 +19,8 @@
 </section>
 <section id="denied" class="panel" hidden><p class="eyebrow">BRAK UPRAWNIEŃ</p><h1>Ta galeria jest prywatna.</h1><p class="muted">Ten adres e-mail nie ma aktywnego zaproszenia. Skontaktuj się z administratorem.</p><button id="denied-logout" class="primary">Wyloguj</button></section>
 <section id="workspace" hidden>
-<div class="welcome"><div><p class="eyebrow">STREFA DLA ZAPROSZONYCH</p><h1>Galeria SMACZKI</h1><p id="user-email" class="muted"></p></div><div class="orb"><span id="lucky">—</span><small>SZCZĘŚLIWY<br>NUMEREK</small></div></div>
-<section class="next"><p class="eyebrow">NASTĘPNA PUBLIKACJA</p><h2 id="next-title">Następny SMACZEK wkrótce</h2><p id="next-detail" class="muted"></p></section>
+<div id="preview-welcome" class="welcome"><div><p class="eyebrow">STREFA DLA ZAPROSZONYCH</p><h1>Galeria SMACZKI</h1><p id="user-email" class="muted"></p></div><div class="orb"><span id="lucky">—</span><small>SZCZĘŚLIWY<br>NUMEREK</small></div></div>
+<section id="preview-next" class="next"><p class="eyebrow">NASTĘPNA PUBLIKACJA</p><h2 id="next-title">Następny SMACZEK wkrótce</h2><p id="next-detail" class="muted"></p></section>
 <section id="admin" class="panel admin" hidden>
 <div class="section-head"><div><p class="eyebrow">ZARZĄDZANIE</p><h2>Panel administratora</h2></div><span class="admin-tag">ADMIN</span></div>
 <section class="subpanel admin-identity" aria-labelledby="admin-identity-title">
@@ -46,5 +46,5 @@
 </main>
 <footer>© 2026 SMACZKI · Prywatny dostęp</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="private-preview.js?v=4"></script>
+<script src="private-preview.js?v=5"></script>
 </body></html>
