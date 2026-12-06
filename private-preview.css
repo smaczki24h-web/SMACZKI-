@@ -54,3 +54,6 @@ footer{text-align:center;color:#777;font-size:.72rem;letter-spacing:.12em;paddin
 .admin-state.is-active{color:#a8d7a8}
 .admin-identity .secondary{margin-top:14px}
 @media(max-width:700px){main{padding:30px 14px 54px}.top{padding:16px 14px}.brand-mark{width:58px;height:36px}.brand-sub{display:block;margin-top:3px}.login{padding:26px 20px}.panel{padding:20px}.admin-grid{grid-template-columns:1fr}.welcome{align-items:flex-start}.orb{width:88px;height:88px;flex-shrink:0}.orb span{font-size:1.8rem}}
+
+.guest-heading{margin:26px 0 8px;padding-top:18px;border-top:1px solid #38332c}
+#invite-email{resize:vertical;min-height:110px;line-height:1.55}
