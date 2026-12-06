@@ -19,12 +19,18 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Validate JavaScript syntax
+        run: |
+          node --check config.js
+          node --check app.js
+          node --check admin.js
+          node --check private-preview.js
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Prepare private-site artifact
         run: |
           mkdir -p _site
-          rsync -av --exclude='.git/' --exclude='gallery/' --exclude='gallery.json' ./ _site/
+          rsync -av --exclude='.git/' --exclude='_site/' --exclude='gallery/' --exclude='gallery.json' ./ _site/
       - name: Upload website
         uses: actions/upload-pages-artifact@v3
         with:
