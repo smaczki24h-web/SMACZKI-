@@ -8,7 +8,7 @@ async function updatePublicViewCounter(img){
   let result;
   if(!countedThisSession.has(id)){
    result=await publicCounterClient.rpc("record_public_artwork_view",{p_artwork_id:id});
-   if(!result.error)countedThisSession.add(id);
+   if(!result.error){countedThisSession.add(id);publicCounterClient.rpc("record_artwork_view_event",{p_artwork_id:id}).then(({error})=>{if(error)console.warn("Nie udało się zapisać historii odsłony:",error);});}
   }else{
    result=await publicCounterClient.rpc("get_public_artwork_views",{p_artwork_id:id});
   }
