@@ -219,9 +219,9 @@
 }
 @media(prefers-reduced-motion:reduce){.flip-digit span{animation:none}}
 
-.public-art-image{position:relative;overflow:hidden;background:#080808}
+.public-art-image{display:flex;flex-direction:column;align-items:stretch;overflow:hidden;background:#080808}
 .public-art-photo{display:block;width:100%;aspect-ratio:4/5;object-fit:contain;background:#080808}
-.public-view-badge{position:absolute;right:10px;bottom:10px;display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border:1px solid #d8b77b88;border-radius:999px;background:rgba(8,8,8,.84);color:#f2d7a5;box-shadow:0 2px 12px #0008;backdrop-filter:blur(5px);font-size:.76rem;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
-.public-view-eye{width:17px;height:17px;flex:none;transform-origin:center;animation:smaczki-public-eye-blink 4.6s infinite}
+.public-view-badge{position:static;align-self:flex-end;display:inline-flex;align-items:center;gap:4px;margin-top:3px;padding:2px 5px;border:1px solid #d8b77b66;border-radius:7px;background:rgba(8,8,8,.72);color:#f2d7a5;font-size:.62rem;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
+.public-view-eye{width:12px;height:12px;flex:none;transform-origin:center;animation:smaczki-public-eye-blink 4.6s infinite}
 @keyframes smaczki-public-eye-blink{0%,43%,47%,100%{transform:scaleY(1)}45%{transform:scaleY(.12)}}
 @media(prefers-reduced-motion:reduce){.public-view-eye{animation:none}}
