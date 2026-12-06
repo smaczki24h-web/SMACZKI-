@@ -41,3 +41,11 @@
   .gallery{width:100%;grid-template-columns:minmax(0,1fr);gap:24px}
   .art-card img{width:100%;height:auto;aspect-ratio:auto}
 }
+
+
+/* Nagłówek zapowiedzi: zachowaj Metal Mania i dokładną wielkość liter. */
+.next-publication h1#next-title{
+  font-family:'Metal Mania',serif !important;
+  text-transform:none !important;
+  font-variant-caps:normal;
+}
