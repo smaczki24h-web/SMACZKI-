@@ -18,7 +18,7 @@ async function loadViewStats(){
  const status=$("view-stats-status");if(!sb||!status)return;
  status.textContent="Sprawdzam sesję administratora Supabase…";
  const {data:{session}}=await sb.auth.getSession();
- if(!session){status.innerHTML='Aby zobaczyć historię, zaloguj się najpierw kontem administratora w <a href="private-preview.html">prywatnej galerii</a>, a następnie wróć tutaj.';return;}
+ if(!session){status.textContent="Historia odsłon jest zapisywana, ale logowanie do prywatnego panelu zostało wyłączone w trybie publicznym.";return;}
  const {data:isAdmin,error:roleError}=await sb.rpc("is_site_admin");
  if(roleError||!isAdmin){status.textContent="Brak potwierdzonych uprawnień administratora Supabase. Zaloguj się właściwym kontem.";return;}
  const {data,error}=await sb.rpc("admin_list_artwork_view_events",{p_limit:300});
