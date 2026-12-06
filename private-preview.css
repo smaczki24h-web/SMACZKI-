@@ -20,3 +20,6 @@ label{display:block;color:#d4d0c8;font-size:.84rem;margin:17px 0 7px}input,texta
 .view-eye{width:12px;height:12px;flex:none;transform-origin:center;animation:smaczki-eye-blink 4.6s infinite}
 @keyframes smaczki-eye-blink{0%,43%,47%,100%{transform:scaleY(1)}45%{transform:scaleY(.12)}}
 @media(prefers-reduced-motion:reduce){.view-eye{animation:none}}
+
+/* Historia wyświetleń */
+.view-events-panel{margin:22px 0}.view-events-table-wrap{overflow-x:auto}.view-events-table{width:100%;border-collapse:collapse;font-size:.86rem}.view-events-table th,.view-events-table td{text-align:left;padding:11px 10px;border-bottom:1px solid #ffffff18;vertical-align:top}.view-events-table th{color:#d7aaa2;font-weight:600}.view-events-table td{color:#e5ded8;max-width:260px;overflow-wrap:anywhere}.view-events-table tr:hover td{background:#ffffff08}
