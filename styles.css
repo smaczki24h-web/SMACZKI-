@@ -95,3 +95,17 @@
   font-size:.82em;
   -webkit-text-stroke:.5px #f5eee7;
 }
+
+
+/* Litera ę: ten sam krój, rozmiar i linia bazowa; mocniejsza kreska, by pasowała wagą do pozostałych liter. */
+.next-publication h1#next-title .next-ę{
+  font-family:inherit;
+  font-size:1em;
+  font-weight:700;
+  font-style:inherit;
+  line-height:inherit;
+  vertical-align:baseline;
+  -webkit-text-fill-color:currentColor;
+  -webkit-text-stroke:1.35px #f5eee7;
+  text-shadow:0 0 .45px #f5eee7, 3px 4px 0 #9e151b, 6px 7px 0 #321719, 0 0 18px #e20d1838;
+}
