@@ -218,25 +218,3 @@
   .flip-label{font-size:8px;letter-spacing:.1em}
 }
 @media(prefers-reduced-motion:reduce){.flip-digit span{animation:none}}
-
-/* Subtelny puls napisu SMACZKI po lewej stronie oka w logo. */
-.logo{overflow:visible}
-.logo-word-pulse{
-  position:absolute;
-  inset:0;
-  display:block;
-  width:100%;
-  height:auto;
-  object-fit:contain;
-  pointer-events:none;
-  clip-path:polygon(0 70%,0 60%,31% 0,35% 4%,5% 74%);
-  transform-origin:16% 37%;
-  animation:smaczki-word-pulse 4.8s ease-in-out infinite;
-}
-@keyframes smaczki-word-pulse{
-  0%,100%{transform:translateY(0) scale(1)}
-  50%{transform:translateY(-2px) scale(1.025)}
-}
-@media(prefers-reduced-motion:reduce){
-  .logo-word-pulse{animation:none!important;transform:none!important}
-}
