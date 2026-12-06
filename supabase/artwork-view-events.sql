@@ -25,6 +25,10 @@ as $$
 declare
   v_user_agent text;
 begin
+  -- Nie rejestruj odsłon zalogowanego administratora.
+  if auth.uid() is not null and coalesce(public.is_site_admin(), false) then
+    return;
+  end if;
   if not exists (select 1 from public.artworks a where a.id = p_artwork_id) then
     return;
   end if;
