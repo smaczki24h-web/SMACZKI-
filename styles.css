@@ -134,3 +134,19 @@
 @media(max-width:600px){
   .next-publication h1#next-title{font-size:clamp(34px,10vw,58px);letter-spacing:0;line-height:1.15;}
 }
+
+
+/* Codzienny szczęśliwy numerek — kula po prawej stronie etykiety publikacji. */
+.next-publication{position:relative;}
+.publication-topline{width:min(100%,1300px);display:flex;align-items:center;justify-content:center;position:relative;min-height:84px;}
+.publication-topline>.eyebrow{display:block;}
+.lucky-number{position:absolute;right:0;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:10px;text-align:left;}
+.lucky-orb{width:62px;height:62px;flex:0 0 62px;border-radius:50%;display:grid;place-items:center;position:relative;isolation:isolate;background:radial-gradient(circle at 32% 25%,#fff5f2 0%,#ff7b78 8%,#d20c1b 34%,#59040e 68%,#090306 100%);box-shadow:inset -8px -9px 15px #000b,inset 4px 4px 10px #fff8,0 0 12px #ec142b88,0 0 26px #d20c1b55;animation: lucky-float 3.2s ease-in-out infinite;}
+.lucky-orb:before{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid #ff6a70aa;box-shadow:0 0 12px #ed142d66;animation:lucky-ring 7s linear infinite;}
+.lucky-orb:after{content:"";position:absolute;inset:8px 12px 25px 12px;border-radius:50%;background:linear-gradient(145deg,#fff9,transparent 70%);filter:blur(4px);pointer-events:none;}
+.lucky-orb span{position:relative;z-index:1;font-family:'New Rocker',serif;font-size:27px;color:#fff4ec;text-shadow:0 2px 3px #280006,0 0 9px #fff7;}
+.lucky-caption{font-family:'DM Sans',sans-serif;font-size:9px;line-height:1.35;letter-spacing:.11em;font-weight:700;color:#e8d9d4;white-space:nowrap;text-shadow:0 1px 5px #000;}
+@keyframes lucky-float{0%,100%{translate:0 0;filter:brightness(1)}50%{translate:0 -5px;filter:brightness(1.16)}}
+@keyframes lucky-ring{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@media(max-width:700px){.publication-topline{justify-content:flex-start;min-height:72px;padding-right:130px;text-align:left}.publication-topline>.eyebrow{font-size:11px;letter-spacing:.14em}.lucky-number{right:0;gap:7px}.lucky-orb{width:48px;height:48px;flex-basis:48px}.lucky-orb span{font-size:22px}.lucky-caption{font-size:7px;letter-spacing:.07em}}
+@media(prefers-reduced-motion:reduce){.lucky-orb,.lucky-orb:before{animation:none}}
