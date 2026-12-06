@@ -1,20 +1,15 @@
 <!doctype html>
-<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10130e"><title>Panel administratora — SMACZKI</title><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css?v=20261206-10"></head>
-<body><header class="admin-head"><a href="./">← SMACZKI / GALERIA</a><span>PANEL ADMINISTRATORA</span></header>
-<main class="admin-wrap"><div class="admin-panel">
-<span class="eyebrow">ZARZĄDZANIE PUBLIKACJAMI</span><h1>Panel administratora</h1>
-<p>Dodawaj obrazy do publicznej galerii, ustawiaj datę i godzinę publikacji oraz usuwaj materiały. Zmiany zapisują się w repozytorium GitHub.</p>
-<div class="field"><label for="gh-token">Token GitHub z uprawnieniem Contents: Read and write</label><input id="gh-token" type="password" autocomplete="off" placeholder="Wklej token GitHub (ghp_… / github_pat_…)"></div>
-<p class="art-meta">Token jest używany tylko w tej karcie przeglądarki, nie jest zapisywany ani wysyłany do Supabase. Po zakończeniu wyczyść pole.</p>
-<button class="action" id="connect-btn">Połącz z GitHub i wczytaj publikacje</button>
-<p id="admin-status" class="status" role="status" aria-live="polite">Panel gotowy. Najpierw połącz się z GitHub.</p>
-<section id="editor" hidden>
-<h2>Dodaj / zaplanuj obraz</h2>
-<div class="field"><label for="art-title">Tytuł</label><input id="art-title" maxlength="120" placeholder="Tytuł publikacji"></div>
-<div class="field"><label for="art-description">Opis (opcjonalnie)</label><textarea id="art-description" rows="3" placeholder="Opis obrazu"></textarea></div>
-<div class="field"><label for="art-file">Obraz (JPG, PNG, WebP lub GIF)</label><input id="art-file" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></div>
-<div class="field"><label for="art-date">Data i godzina publikacji (czas lokalny urządzenia)</label><input id="art-date" type="datetime-local"></div>
-<button class="action" id="save-art-btn">Dodaj i zaplanuj publikację</button>
-<h2>Zaplanowane i opublikowane obrazy</h2><div id="art-list"><p>Połącz się z GitHub, aby wczytać listę.</p></div>
-<h2>Podgląd strony</h2><iframe title="Podgląd Smaczki24h" src="https://smaczki24h.github.io/SMACZKI-/" style="width:100%;height:520px;border:1px solid #ffffff33;background:#080808"></iframe>
-</section></div></main><script src="admin.js?v=20261206-3"></script></body></html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="refresh" content="0;url=./private-preview.html">
+  <title>Panel administratora — SMACZKI</title>
+</head>
+<body>
+  <p>Panel administratora jest dostępny po zalogowaniu do prywatnej galerii.</p>
+  <p><a href="./private-preview.html">Przejdź do logowania SMACZKI</a></p>
+  <script>window.location.replace("./private-preview.html");</script>
+</body>
+</html>
