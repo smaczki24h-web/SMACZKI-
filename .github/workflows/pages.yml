@@ -1,31 +1,60 @@
-name: Publish SMACZEK website
+name: Publish SMACZKI website
 on:
   push:
+    branches: [main]
+  pull_request:
     branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
-  pages: write
-  id-token: write
 concurrency:
   group: pages
   cancel-in-progress: false
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  validate:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Validate JavaScript syntax
+        run: |
+          node --check config.js
+          node --check app.js
+          node --check admin.js
+          node --check private-preview.js
+      - name: Prepare private-site artifact
+        run: |
+          mkdir -p _site
+          rsync -av --exclude='.git/' --exclude='_site/' --exclude='gallery/' --exclude='gallery.json' ./ _site/
+      - name: Upload website artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: private-site
+          path: _site
+          if-no-files-found: error
+  deploy:
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Download website artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: private-site
+          path: _site
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
-      - name: Upload website
+      - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
-      # If deployment fails, start a fresh workflow run; rerunning this job can duplicate the pages artifact.
+          path: _site
       - name: Deploy website
         id: deployment
         uses: actions/deploy-pages@v4
