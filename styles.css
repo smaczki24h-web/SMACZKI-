@@ -49,3 +49,10 @@
   text-transform:none !important;
   font-variant-caps:normal;
 }
+
+/* Delikatnie zmniejsz tylko wielką literę Ę w pierwszym słowie nagłówka. */
+.next-publication h1#next-title .small-cap-letter{
+  display:inline-block;
+  font-size:0.82em;
+  vertical-align:baseline;
+}
