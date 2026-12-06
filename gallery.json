@@ -8,6 +8,15 @@
       "image_path": "gallery/c28e9cc3-fa13-4518-bac5-f32b9754b5d6.png",
       "publish_at": "2026-12-06T20:21:00.000Z",
       "views": 0
+    },
+    {
+      "id": "ca806a1b-a431-4df1-9579-884bab7699a4",
+      "title": "2",
+      "description": "Jabloń",
+      "image_url": "https://raw.githubusercontent.com/smaczki24h-web/SMACZKI-/main/gallery/ca806a1b-a431-4df1-9579-884bab7699a4.png",
+      "image_path": "gallery/ca806a1b-a431-4df1-9579-884bab7699a4.png",
+      "publish_at": "2026-12-06T20:45:00.000Z",
+      "views": 0
     }
   ]
 }
