@@ -218,15 +218,3 @@
   .flip-label{font-size:8px;letter-spacing:.1em}
 }
 @media(prefers-reduced-motion:reduce){.flip-digit span{animation:none}}
-
-
-/* Subtelne mruganie oka w znaku SMACZKI. */
-.logo-eye-blink{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;}
-.logo-eyelid{transform-box:view-box;transform-origin:770px 285px;transform:scaleY(0);animation:smaczki-eye-blink 6.2s infinite;}
-.logo-eyelid-crease{transform-box:view-box;transform-origin:770px 285px;transform:scaleY(0);animation:smaczki-eye-blink 6.2s infinite;}
-@keyframes smaczki-eye-blink{
-  0%,91%,100%{transform:scaleY(0)}
-  92.2%,94%{transform:scaleY(1)}
-  95.2%{transform:scaleY(0)}
-}
-@media(prefers-reduced-motion:reduce){.logo-eyelid,.logo-eyelid-crease{animation:none!important;transform:scaleY(0)!important}}
