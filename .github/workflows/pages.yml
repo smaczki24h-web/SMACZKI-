@@ -25,6 +25,7 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: .
+      # If deployment fails, start a fresh workflow run; rerunning this job can duplicate the pages artifact.
       - name: Deploy website
         id: deployment
         uses: actions/deploy-pages@v4
