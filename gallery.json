@@ -17,6 +17,15 @@
       "image_path": "gallery/1ba8869f-e45f-45f3-8cc2-f0c8a24efdac.png",
       "publish_at": "2026-12-06T22:00:00.000Z",
       "views": 0
+    },
+    {
+      "id": "a5d59807-f4de-4901-991e-17b18fb40597",
+      "title": "3",
+      "description": "Kłótnia",
+      "image_url": "https://raw.githubusercontent.com/smaczki24h-web/SMACZKI-/main/gallery/a5d59807-f4de-4901-991e-17b18fb40597.png",
+      "image_path": "gallery/a5d59807-f4de-4901-991e-17b18fb40597.png",
+      "publish_at": "2026-12-06T23:55:00.000Z",
+      "views": 0
     }
   ]
 }
