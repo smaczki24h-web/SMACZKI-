@@ -150,3 +150,15 @@
 @keyframes lucky-ring{from{transform:rotate(0)}to{transform:rotate(360deg)}}
 @media(max-width:700px){.publication-topline{justify-content:flex-start;min-height:72px;padding-right:130px;text-align:left}.publication-topline>.eyebrow{font-size:11px;letter-spacing:.14em}.lucky-number{right:0;gap:7px}.lucky-orb{width:48px;height:48px;flex-basis:48px}.lucky-orb span{font-size:22px}.lucky-caption{font-size:7px;letter-spacing:.07em}}
 @media(prefers-reduced-motion:reduce){.lucky-orb,.lucky-orb:before{animation:none}}
+
+
+/* Bramka logowania do prywatnej galerii. */
+.access-gate{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 30%,#30221e 0%,#090707 55%,#050505 100%);}
+.access-card{width:min(100%,520px);padding:38px 30px;border:1px solid #d5d0c344;background:#11100eef;box-shadow:0 24px 80px #000b;text-align:center;}
+.access-card h1{font:400 clamp(34px,7vw,54px) 'New Rocker',serif;color:#f20d16;text-shadow:0 3px 0 #75070c,3px 6px 0 #280306;margin:24px 0 16px;}
+.access-card p{color:#c6c1b6;line-height:1.6;}
+.access-card input{width:100%;margin:16px 0 12px;padding:14px 15px;border:1px solid #ffffff44;background:#050505;color:#fff;font:inherit;}
+.access-card .action{width:100%;}
+.access-foot{font-size:12px;letter-spacing:.04em;margin-top:24px!important;color:#8f897e!important;}
+.text-action{border:0;background:transparent;color:#c5b99d;text-decoration:underline;cursor:pointer;font:inherit;padding:10px;}
+.access-gate[hidden],#site-content[hidden]{display:none!important;}
