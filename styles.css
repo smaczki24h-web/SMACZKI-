@@ -171,3 +171,50 @@
   .next-publication{padding-bottom:6px;}
   .gallery-section{padding-top:6px;}
 }
+
+
+/* Odliczanie w stylu zegara klapkowego. */
+.countdown{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+  margin-top:24px;
+  color:var(--olive);
+  letter-spacing:.12em;
+  font-family:'DM Sans',sans-serif;
+}
+.flip-prefix{font-size:10px;font-weight:700;letter-spacing:.24em;color:#c5b99d;}
+.flip-clock{display:flex;align-items:flex-start;justify-content:center;gap:clamp(5px,1.4vw,14px);width:100%;flex-wrap:wrap;}
+.flip-unit{display:flex;flex-direction:column;align-items:center;gap:7px;}
+.flip-digits{display:flex;gap:3px;}
+.flip-digit{
+  position:relative;
+  display:grid;
+  place-items:center;
+  width:clamp(27px,5.2vw,52px);
+  height:clamp(40px,7.4vw,66px);
+  overflow:hidden;
+  border:1px solid #8e8067;
+  border-radius:5px;
+  background:linear-gradient(180deg,#29251f 0%,#171512 49.5%,#080807 50%,#11100e 100%);
+  box-shadow:inset 0 1px 0 #ffffff20,inset 0 -2px 0 #0009,0 5px 12px #0009,0 0 10px #c5b99d12;
+  color:#f4eee3;
+  font:600 clamp(25px,4.7vw,43px)/1 'DM Sans',sans-serif;
+  font-variant-numeric:tabular-nums;
+  text-shadow:0 2px 4px #000;
+}
+.flip-digit:after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#050505;box-shadow:0 1px 0 #ffffff18;}
+.flip-digit span{animation:flip-number-in .32s ease-out both;}
+.flip-label{font-size:9px;font-weight:700;letter-spacing:.16em;color:#aaa08d;}
+.flip-separator{padding-top:10px;color:#c5b99d;font:600 clamp(22px,4vw,34px)/1 'DM Sans',sans-serif;text-shadow:0 0 12px #c5b99d55;}
+@keyframes flip-number-in{from{transform:translateY(-45%);opacity:.45}to{transform:translateY(0);opacity:1}}
+@media(max-width:480px){
+  .countdown{gap:8px;margin-top:18px}
+  .flip-clock{gap:4px}
+  .flip-digit{width:clamp(23px,6.1vw,30px);height:39px;font-size:24px}
+  .flip-digits{gap:2px}
+  .flip-separator{font-size:20px;padding-top:8px}
+  .flip-label{font-size:8px;letter-spacing:.1em}
+}
+@media(prefers-reduced-motion:reduce){.flip-digit span{animation:none}}
