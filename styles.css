@@ -56,3 +56,22 @@
   font-size:0.82em;
   vertical-align:baseline;
 }
+
+
+/* Nowy nagłówek SMACZKI — gruba, zaokrąglona typografia w stylu załącznika. */
+.next-publication h1#next-title{
+  font-family:'Lilita One',sans-serif !important;
+  color:#ff594d;
+  -webkit-text-fill-color:#ff594d;
+  -webkit-text-stroke:1.6px #fff0d9;
+  paint-order:stroke fill;
+  text-shadow:3px 4px 0 #4b2529,6px 8px 0 #241719,0 12px 18px #0009;
+  letter-spacing:.005em;
+  line-height:1.08;
+  font-size:clamp(38px,7vw,82px);
+  font-weight:400;
+}
+.next-publication h1#next-title .small-cap-letter{
+  font-size:.82em;
+  -webkit-text-stroke:1.6px #fff0d9;
+}
