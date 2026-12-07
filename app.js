@@ -303,14 +303,23 @@ async function checkArtworkIpView(img){
  const wrapper=img.closest(".public-art-image");
  if(!wrapper)return;
  img.style.visibility="hidden";
- const restrictImage=()=>{
+ const applyViewStage=(viewCount)=>{
   if(!img.isConnected)return;
-  wrapper.classList.add("is-ip-restricted");
-  stopChillMusic();
-  if(!wrapper.querySelector(".ip-repeat-overlay")){
-   wrapper.insertAdjacentHTML("beforeend",'<div class="ip-repeat-overlay" role="status"></div>');
+  if(viewCount>=4)wrapper.classList.add("is-ip-grayscale");
+  if(viewCount>=5){
+   wrapper.classList.add("is-bitten");
+   if(!wrapper.querySelector(".artwork-bite-marks")){
+    wrapper.insertAdjacentHTML("beforeend",'<div class="artwork-bite-marks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>');
+   }
   }
-  updateRepeatNotice();
+  if(viewCount>=6){
+   wrapper.classList.add("is-ip-restricted");
+   stopChillMusic();
+   if(!wrapper.querySelector(".ip-repeat-overlay")){
+    wrapper.insertAdjacentHTML("beforeend",'<div class="ip-repeat-overlay" role="status"></div>');
+   }
+   updateRepeatNotice();
+  }
  };
  try{
   const response=await fetch("https://ocmgnflwxkykqsaoexrw.supabase.co/functions/v1/smaczki-ip-view",{
@@ -318,20 +327,15 @@ async function checkArtworkIpView(img){
    headers:{"Content-Type":"application/json","apikey":"sb_publishable_lMhqr6aGQSElQ2VYABkX5A_mXTi1Zkf"},
    body:JSON.stringify({artworkId:img.dataset.artworkId})
   });
-  if(!response.ok)throw new Error("Weryfikacja adresu IP nie powiodła się");
+  if(!response.ok)throw new Error("Nie udało się policzyć wyświetlenia obrazka");
   const result=await response.json();
-  const expiresAt=Date.parse(result.expiresAt);
-  if(!Number.isFinite(expiresAt))throw new Error("Nieprawidłowy termin wygaśnięcia dostępu");
-  const remainingMs=expiresAt-Date.now();
-  if(remainingMs<=0){
-   restrictImage();
-  }else{
-   window.setTimeout(restrictImage,remainingMs);
-  }
+  const viewCount=Number(result.viewCount);
+  if(!Number.isInteger(viewCount)||viewCount<1)throw new Error("Nieprawidłowy licznik wyświetleń");
+  applyViewStage(viewCount);
   localStorage.setItem("smaczki24h-last-seen-artwork",img.dataset.artworkId);
   img.style.visibility="visible";
-  if(img.complete&&img.naturalWidth){updatePublicViewCounter(img);startChillMusic();cacheArtworkImage(img);}
-  else img.addEventListener("load",()=>{updatePublicViewCounter(img);startChillMusic();cacheArtworkImage(img);},{once:true});
+  if(img.complete&&img.naturalWidth){updatePublicViewCounter(img);if(viewCount<6)startChillMusic();cacheArtworkImage(img);}
+  else img.addEventListener("load",()=>{updatePublicViewCounter(img);if(viewCount<6)startChillMusic();cacheArtworkImage(img);},{once:true});
  }catch(error){
   console.warn("Nie udało się zweryfikować limitu wyświetleń:",error);
   wrapper.classList.add("ip-view-error");
