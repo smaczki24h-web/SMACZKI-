@@ -1324,3 +1324,49 @@ body.christmas-theme footer{border-color:#b99a5c66;color:#e0d1ad}
 }
 .christmas-banner span{color:#f1d78f}
 @media(prefers-reduced-motion:reduce){body.christmas-theme:after{animation:none}}
+
+
+/* Ocena Smaczka: serce lub animowana siekiera. */
+.rating-actions{display:flex;align-items:center;justify-content:flex-end;gap:9px;flex-wrap:wrap}
+.like-button,.dislike-button{min-width:76px}
+.dislike-button{
+ display:inline-flex;align-items:center;justify-content:center;gap:9px;
+ min-height:42px;padding:7px 15px;border:1px solid #c5b99d55;border-radius:999px;
+ background:#15130f;color:#eeeae1;font:600 14px 'DM Sans',sans-serif;
+ cursor:pointer;transition:background .2s ease,border-color .2s ease,transform .2s ease;
+}
+.axe-icon{display:inline-block;font-size:23px;line-height:1;transform-origin:70% 85%;animation:axe-chop 1.15s ease-in-out infinite}
+.dislike-button.is-disliked{background:#332018;border-color:#e49b55aa;color:#ffe0bd}
+.dislike-button.is-disliked .axe-icon{animation:axe-hit .42s ease-in-out 2}
+.like-button.is-unselected,.dislike-button.is-unselected{opacity:.42;filter:grayscale(.65)}
+.like-button.rating-pending,.dislike-button.rating-pending{opacity:.65;cursor:wait}
+.dislike-button:disabled,.like-button:disabled{cursor:default}
+.dislike-count{font-variant-numeric:tabular-nums;font-size:15px;min-width:1ch}
+.reaction-required{
+ margin:9px 0 0;padding:9px 12px;border:1px solid #d5a35b88;border-radius:8px;
+ background:#2b1d10;color:#ffe3b4;text-align:center;
+ font:700 12px/1.45 'DM Sans',sans-serif;letter-spacing:.025em;
+}
+.reaction-required[hidden]{display:none!important}
+@keyframes axe-chop{
+ 0%,100%{transform:rotate(-23deg) translateY(-1px)}
+ 48%{transform:rotate(24deg) translateY(2px)}
+ 58%{transform:rotate(5deg) translateY(0)}
+}
+@keyframes axe-hit{
+ 0%,100%{transform:rotate(-25deg) translateY(0)}
+ 45%{transform:rotate(35deg) translateY(3px)}
+ 60%{transform:rotate(-8deg) translateY(-1px)}
+}
+@media(max-width:600px){
+ .rating-actions{gap:6px}
+ .dislike-button{min-width:68px;min-height:39px;padding:6px 11px;font-size:11px;gap:6px}
+ .axe-icon{font-size:21px}
+ .dislike-count{font-size:13px}
+ .reaction-required{font-size:10px;padding:7px 8px}
+}
+body.age-confirmed .gallery .rating-actions{gap:6px}
+body.age-confirmed .gallery .dislike-button{min-height:clamp(30px,4vh,39px);font-size:clamp(10px,1.15vh,12px);padding:4px 10px}
+body.age-confirmed .gallery .axe-icon{font-size:19px}
+body.age-confirmed .gallery .reaction-required{margin:4px 0 0;padding:6px 8px;font-size:10px}
+@media(prefers-reduced-motion:reduce){.axe-icon{animation:none!important}}
