@@ -35,6 +35,15 @@
       "image_path": "gallery/31c5c889-9bc1-4444-a5a1-0d8839c14b55.jpg",
       "publish_at": "2026-12-07T05:13:00.000Z",
       "views": 0
+    },
+    {
+      "id": "d07b5c7c-7f12-4d77-b6de-2e7f37114298",
+      "title": "34",
+      "description": "Bzyk",
+      "image_url": "https://raw.githubusercontent.com/smaczki24h-web/SMACZKI-/main/gallery/d07b5c7c-7f12-4d77-b6de-2e7f37114298.png",
+      "image_path": "gallery/d07b5c7c-7f12-4d77-b6de-2e7f37114298.png",
+      "publish_at": "2026-12-07T05:19:00.000Z",
+      "views": 0
     }
   ]
 }
