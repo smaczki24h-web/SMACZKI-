@@ -18,6 +18,7 @@ const removed = artworks.filter((art) =>
 
 if (removed.length === 0) {
   console.log("No older published images to remove.");
+  if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, "changed=false\\n");
   process.exit(0);
 }
 
@@ -40,4 +41,4 @@ for (const art of removed) {
 
 payload.artworks = artworks.filter((art) => !removed.includes(art));
 fs.writeFileSync(file, JSON.stringify(payload, null, 2) + "\n");
-console.log("Kept current publication:", keepId, "Removed:", removed.length, "image files:", removedPaths.length);
+console.log("Kept current publication:", keepId, "Removed:", removed.length, "image files:", removedPaths.length);\nif (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, "changed=true\\n");
