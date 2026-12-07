@@ -131,6 +131,43 @@ function makePuzzle(img,wrapper){
  wrapper.classList.add("is-puzzle");
 }
 let countdownAudioContext=null,countdownAudioUnlocked=false,lastCountdownSecond=null;
+let chillMusicNodes=[],chillMusicStarted=false;
+function startChillMusic(){
+ if(!countdownAudioUnlocked||!countdownAudioContext||chillMusicStarted)return;
+ try{
+  const ctx=countdownAudioContext;
+  if(ctx.state==="suspended")ctx.resume();
+  const master=ctx.createGain();
+  master.gain.setValueAtTime(.0001,ctx.currentTime);
+  master.gain.exponentialRampToValueAtTime(.035,ctx.currentTime+3);
+  master.connect(ctx.destination);
+  // Oryginalna, delikatna ambientowa harmonia chill — generowana lokalnie.
+  const chord=[130.81,164.81,196.00,246.94,293.66];
+  chord.forEach((frequency,index)=>{
+   const osc=ctx.createOscillator(),gain=ctx.createGain(),pan=ctx.createStereoPanner();
+   osc.type=index===0?"triangle":"sine";
+   osc.frequency.value=frequency;
+   gain.gain.value=index===0?.12:.055;
+   pan.pan.value=(index%2?1:-1)*.28;
+   osc.connect(gain);gain.connect(pan);pan.connect(master);
+   osc.start();
+   chillMusicNodes.push(osc,gain,pan);
+  });
+  chillMusicNodes.push(master);
+  chillMusicStarted=true;
+ }catch(error){console.warn("Muzyka chill jest niedostępna:",error);}
+}
+function stopChillMusic(){
+ if(!chillMusicStarted||!countdownAudioContext)return;
+ const ctx=countdownAudioContext;
+ const master=chillMusicNodes[chillMusicNodes.length-1];
+ try{
+  if(master?.gain){master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(.0001,ctx.currentTime,.5);}
+  const nodes=[...chillMusicNodes];
+  window.setTimeout(()=>nodes.forEach(node=>{try{if(node.stop)node.stop();node.disconnect();}catch(_){}}),2200);
+ }catch(error){console.warn(error);}
+ chillMusicNodes=[];chillMusicStarted=false;
+}
 function unlockCountdownSound(){
  if(countdownAudioUnlocked)return;
  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
@@ -172,6 +209,7 @@ async function checkArtworkIpView(img){
  const restrictImage=()=>{
   if(!img.isConnected)return;
   wrapper.classList.add("is-ip-restricted");
+  stopChillMusic();
   if(!wrapper.querySelector(".ip-repeat-overlay")){
    wrapper.insertAdjacentHTML("beforeend",'<div class="ip-repeat-overlay" role="status"></div>');
   }
@@ -194,8 +232,8 @@ async function checkArtworkIpView(img){
    window.setTimeout(restrictImage,remainingMs);
   }
   img.style.visibility="visible";
-  if(img.complete&&img.naturalWidth)updatePublicViewCounter(img);
-  else img.addEventListener("load",()=>updatePublicViewCounter(img),{once:true});
+  if(img.complete&&img.naturalWidth){updatePublicViewCounter(img);startChillMusic();}
+  else img.addEventListener("load",()=>{updatePublicViewCounter(img);startChillMusic();},{once:true});
  }catch(error){
   console.warn("Nie udało się zweryfikować limitu wyświetleń:",error);
   wrapper.classList.add("ip-view-error");
