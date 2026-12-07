@@ -221,10 +221,12 @@
 
 .public-art-image{display:flex;flex-direction:column;align-items:stretch;overflow:hidden;background:#080808}
 .public-art-photo{display:block;width:100%;aspect-ratio:4/5;object-fit:contain;background:#080808}
-.public-view-badge{position:static;align-self:flex-start;display:inline-flex;align-items:center;gap:4px;margin-top:3px;padding:2px 5px;border:1px solid #d8b77b66;border-radius:7px;background:rgba(8,8,8,.72);color:#f2d7a5;font-size:.62rem;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
-.public-view-eye{width:12px;height:12px;flex:none;transform-origin:center;animation:smaczki-public-eye-blink 4.6s infinite}
-@keyframes smaczki-public-eye-blink{0%,43%,47%,100%{transform:scaleY(1)}45%{transform:scaleY(.12)}}
+.public-view-badge{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:7px 12px;border:1px solid #d8b77b66;border-radius:999px;background:#15130f;color:#f2d7a5;font-size:14px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.public-view-eye{width:22px;height:22px;flex:none;transform-origin:center;animation:smaczki-public-eye-motion 2.8s ease-in-out infinite}
+.public-view-count{min-width:1ch}
+@keyframes smaczki-public-eye-motion{0%,100%{transform:scale(.88,1)}18%{transform:scale(1.12,1.12)}22%{transform:scale(1.12,.12)}26%{transform:scale(1.12,1.12)}52%{transform:scale(1.22,1.22)}76%{transform:scale(.92,.92)}}
 @media(prefers-reduced-motion:reduce){.public-view-eye{animation:none}}
+
 
 /* Administrator: historia odsłon */
 .view-events-table{width:100%;border-collapse:collapse;font-size:.86rem;margin:14px 0}.view-events-table th,.view-events-table td{text-align:left;padding:10px;border-bottom:1px solid #ffffff22;vertical-align:top}.view-events-table th{color:#d8b77b}.view-events-table td{overflow-wrap:anywhere;max-width:260px}
@@ -1361,12 +1363,16 @@ body.christmas-theme footer{border-color:#b99a5c66;color:#e0d1ad}
 @media(max-width:600px){
  .rating-actions{gap:6px}
  .dislike-button{min-width:68px;min-height:39px;padding:6px 11px;font-size:11px;gap:6px}
+ .public-view-badge{min-height:39px;padding:6px 10px;font-size:12px;gap:5px}
+ .public-view-eye{width:19px;height:19px}
  .axe-icon{font-size:21px}
  .dislike-count{font-size:13px}
  .reaction-required{font-size:10px;padding:7px 8px}
 }
 body.age-confirmed .gallery .rating-actions{gap:6px}
 body.age-confirmed .gallery .dislike-button{min-height:clamp(30px,4vh,39px);font-size:clamp(10px,1.15vh,12px);padding:4px 10px}
+body.age-confirmed .gallery .public-view-badge{min-height:clamp(30px,4vh,39px);font-size:clamp(10px,1.15vh,12px);padding:4px 9px;gap:5px}
+body.age-confirmed .gallery .public-view-eye{width:17px;height:17px}
 body.age-confirmed .gallery .axe-icon{font-size:19px}
 body.age-confirmed .gallery .reaction-required{margin:4px 0 0;padding:6px 8px;font-size:10px}
 @media(prefers-reduced-motion:reduce){.axe-icon{animation:none!important}}
