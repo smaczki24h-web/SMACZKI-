@@ -10,7 +10,10 @@ function getVisitorId(){
 function engagementMarkup(artworkId){
  return '<div class="art-engagement" data-artwork-id="'+esc(artworkId)+'">'+
   '<div class="engagement-actions">'+
-   '<button class="comment-toggle" type="button" aria-expanded="false"><span aria-hidden="true">💬</span> KOMENTARZ DO SMACZKA</button>'+
+   '<div class="comment-actions">'+
+    '<button class="comment-toggle" type="button" aria-expanded="false"><span aria-hidden="true">💬</span> KOMENTARZ DO SMACZKA</button>'+
+    '<button class="comments-view-toggle" type="button" aria-expanded="false"><span aria-hidden="true">▤</span> WYŚWIETL KOMENTARZE</button>'+
+   '</div>'+
    '<button class="like-button" type="button" aria-label="Polub ten Smaczek"><span class="like-heart" aria-hidden="true">♥</span><span class="like-count" aria-live="polite">…</span></button>'+
   '</div>'+
   '<section class="comment-panel" hidden>'+
@@ -18,8 +21,8 @@ function engagementMarkup(artworkId){
     '<label>IMIĘ <input name="author_name" type="text" maxlength="40" autocomplete="name" required placeholder="Wpisz swoje imię"></label>'+
     '<label>KOMENTARZ <textarea name="comment" maxlength="1000" required rows="3" placeholder="Napisz komentarz do Smaczka…"></textarea></label>'+
     '<button class="comment-submit" type="submit">DODAJ KOMENTARZ</button><p class="comment-status" role="status" aria-live="polite"></p>'+
-   '</form><div class="comments-list" aria-live="polite"></div>'+
-  '</section></div>';
+   '</form>'+
+  '</section><section class="comments-panel" hidden><div class="comments-list" aria-live="polite"></div></section></div>';
 }
 async function refreshEngagement(container){
  if(!engagementClient||!container)return;
@@ -55,6 +58,11 @@ document.addEventListener("click",async event=>{
   const box=toggle.closest(".art-engagement"),panel=box?.querySelector(".comment-panel");if(!panel)return;
   panel.hidden=!panel.hidden;toggle.setAttribute("aria-expanded",String(!panel.hidden));
   if(!panel.hidden)box.querySelector('input[name="author_name"]')?.focus();
+ }
+ const viewComments=event.target.closest(".comments-view-toggle");
+ if(viewComments){
+  const box=viewComments.closest(".art-engagement"),panel=box?.querySelector(".comments-panel");if(!panel)return;
+  panel.hidden=!panel.hidden;viewComments.setAttribute("aria-expanded",String(!panel.hidden));
  }
 });
 document.addEventListener("submit",async event=>{
