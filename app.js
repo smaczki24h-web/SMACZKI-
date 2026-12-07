@@ -14,8 +14,12 @@ function engagementMarkup(artworkId){
     '<button class="comment-toggle" type="button" aria-expanded="false"><span aria-hidden="true">💬</span> KOMENTARZ DO SMACZKA</button>'+
     '<button class="comments-view-toggle" type="button" aria-expanded="false"><span aria-hidden="true">▤</span> WYŚWIETL KOMENTARZE</button>'+
    '</div>'+
-   '<button class="like-button" type="button" aria-label="Polub ten Smaczek"><span class="like-heart" aria-hidden="true">♥</span><span class="like-count" aria-live="polite">…</span></button>'+
+   '<div class="rating-actions">'+
+    '<button class="like-button" type="button" aria-label="Polub ten Smaczek" title="Podoba mi się"><span class="like-heart" aria-hidden="true">♥</span><span class="like-count" aria-live="polite">…</span></button>'+
+    '<button class="dislike-button" type="button" aria-label="Jestem niezadowolony z tego Smaczka" title="Nie podoba mi się"><span class="axe-icon" aria-hidden="true">🪓</span><span class="dislike-count" aria-live="polite">…</span></button>'+
+   '</div>'+
   '</div>'+
+  '<p class="reaction-required" role="status" hidden>Aby zobaczyć kolejny zaplanowany Smaczek, wybierz serce albo siekierę.</p>'+
   '<section class="comment-panel" hidden>'+
    '<form class="comment-form">'+
     '<label>IMIĘ <input name="author_name" type="text" maxlength="40" autocomplete="name" required placeholder="Wpisz swoje imię"></label>'+
@@ -30,28 +34,69 @@ async function refreshEngagement(container){
  const likeCount=container.querySelector(".like-count"),likeButton=container.querySelector(".like-button");
  const list=container.querySelector(".comments-list");
  try{
-  const [likes,mine,comments]=await Promise.all([
+  const axeButton=container.querySelector(".dislike-button");
+  const axeCount=container.querySelector(".dislike-count");
+  const requiredNotice=container.querySelector(".reaction-required");
+  const [likes,mine,comments,reactions,mineReaction]=await Promise.all([
    engagementClient.from("artwork_likes").select("id",{count:"exact",head:true}).eq("artwork_id",artworkId),
    engagementClient.from("artwork_likes").select("id").eq("artwork_id",artworkId).eq("visitor_id",visitorId).maybeSingle(),
-   engagementClient.from("artwork_comments").select("id,author_name,comment,created_at").eq("artwork_id",artworkId).order("created_at",{ascending:false}).limit(30)
+   engagementClient.from("artwork_comments").select("id,author_name,comment,created_at").eq("artwork_id",artworkId).order("created_at",{ascending:false}).limit(30),
+   engagementClient.from("artwork_reactions").select("reaction",{count:"exact"}).eq("artwork_id",artworkId),
+   engagementClient.from("artwork_reactions").select("reaction").eq("artwork_id",artworkId).eq("visitor_id",visitorId).maybeSingle()
   ]);
   if(likes.error)throw likes.error;
   if(likeCount)likeCount.textContent=String(likes.count??0);
-  if(likeButton&&mine.data){likeButton.classList.add("is-liked");likeButton.disabled=true;likeButton.setAttribute("aria-label","Ten Smaczek został już polubiony");}
+  if(likeButton)likeButton.dataset.alreadyLiked=mine.data?"true":"false";
+  if(reactions.error)throw reactions.error;
+  if(axeCount)axeCount.textContent=String((reactions.data||[]).filter(r=>r.reaction==="dislike").length);
+  if(mineReaction.error)throw mineReaction.error;
+  if(mineReaction.data){
+   const selected=mineReaction.data.reaction;
+   if(likeButton){likeButton.disabled=true;likeButton.classList.toggle("is-liked",selected==="like");likeButton.classList.toggle("is-unselected",selected!=="like");}
+   if(axeButton){axeButton.disabled=true;axeButton.classList.toggle("is-disliked",selected==="dislike");axeButton.classList.toggle("is-unselected",selected!=="dislike");}
+  }
+  if(requiredNotice)requiredNotice.hidden=container.dataset.requiresReaction!=="true";
   if(comments.error)throw comments.error;
   if(list)list.innerHTML=(comments.data||[]).map(c=>'<article class="comment-item"><strong>'+esc(c.author_name)+'</strong><p>'+esc(c.comment)+'</p><time>'+dateText(c.created_at)+'</time></article>').join("")||'<p class="no-comments">Jeszcze nie ma komentarzy. Dodaj pierwszy!</p>';
  }catch(error){console.warn("Nie udało się wczytać polubień lub komentarzy:",error);if(likeCount)likeCount.textContent="—";if(list)list.innerHTML='<p class="no-comments">Nie udało się wczytać komentarzy.</p>';}
 }
 document.addEventListener("click",async event=>{
- const like=event.target.closest(".like-button");
- if(like){
-  const box=like.closest(".art-engagement");if(!box||like.disabled)return;
-  like.disabled=true;like.classList.add("like-pending");
-  const {error}=await engagementClient.from("artwork_likes").insert({artwork_id:box.dataset.artworkId,visitor_id:getVisitorId()});
-  like.classList.remove("like-pending");
-  if(error){like.disabled=false;console.warn("Nie udało się zapisać polubienia:",error);return;}
-  like.classList.add("is-liked");like.setAttribute("aria-label","Ten Smaczek został już polubiony");
-  const count=box.querySelector(".like-count");if(count)count.textContent=String((Number(count.textContent)||0)+1);
+ const rating=event.target.closest(".like-button,.dislike-button");
+ if(rating){
+  const box=rating.closest(".art-engagement");if(!box||rating.disabled||!engagementClient)return;
+  const reaction=rating.classList.contains("dislike-button")?"dislike":"like";
+  const likeButton=box.querySelector(".like-button"),axeButton=box.querySelector(".dislike-button");
+  likeButton.disabled=true;axeButton.disabled=true;
+  rating.classList.add("rating-pending");
+  const {data,error}=await engagementClient.rpc("record_artwork_reaction",{
+   p_artwork_id:box.dataset.artworkId,p_visitor_id:getVisitorId(),p_reaction:reaction
+  });
+  rating.classList.remove("rating-pending");
+  if(error||!data){
+   likeButton.disabled=false;axeButton.disabled=false;
+   console.warn("Nie udało się zapisać oceny:",error);return;
+  }
+  if(reaction==="like"){
+   if(likeButton.dataset.alreadyLiked!=="true"){
+    const {error:likeError}=await engagementClient.from("artwork_likes").insert({artwork_id:box.dataset.artworkId,visitor_id:getVisitorId()});
+    if(!likeError){
+     const count=box.querySelector(".like-count");
+     if(count)count.textContent=String((Number(count.textContent)||0)+1);
+    }
+   }
+   likeButton.classList.add("is-liked");
+   axeButton.classList.add("is-unselected");
+  }else{
+   axeButton.classList.add("is-disliked");
+   likeButton.classList.add("is-unselected");
+   const count=box.querySelector(".dislike-count");
+   if(count)count.textContent=String((Number(count.textContent)||0)+1);
+  }
+  box.querySelector(".reaction-required")?.setAttribute("hidden","");
+  if(box.dataset.requiresReaction==="true"){
+   box.dataset.requiresReaction="false";
+   await loadGallery();
+  }
  }
  const toggle=event.target.closest(".comment-toggle");
  if(toggle){
@@ -238,6 +283,7 @@ async function checkArtworkIpView(img){
   }else{
    window.setTimeout(restrictImage,remainingMs);
   }
+  localStorage.setItem("smaczki24h-last-seen-artwork",img.dataset.artworkId);
   img.style.visibility="visible";
   if(img.complete&&img.naturalWidth){updatePublicViewCounter(img);startChillMusic();}
   else img.addEventListener("load",()=>{updatePublicViewCounter(img);startChillMusic();},{once:true});
@@ -260,26 +306,41 @@ async function loadGallery(){
  try{
   const response=await fetch("gallery.json?v="+Date.now(),{cache:"no-store"});
   if(!response.ok)throw new Error("Nie udało się pobrać galerii");
-  const payload=await response.json();render(payload.artworks||[]);
+  const payload=await response.json();await render(payload.artworks||[]);
  }catch(error){console.error(error);gallery.innerHTML='<div class="empty-state">Nie udało się wczytać galerii. Spróbuj ponownie później.</div>';}
 }
-function render(artworks){
+async function render(artworks){
  const now=Date.now(),upcoming=artworks.filter(a=>new Date(a.publish_at).getTime()>now).sort((a,b)=>new Date(a.publish_at)-new Date(b.publish_at))[0]||null;
  upcomingPublicationAt=upcoming?new Date(upcoming.publish_at).getTime():null;
  const live=artworks.filter(a=>new Date(a.publish_at).getTime()<=now).sort((a,b)=>new Date(b.publish_at)-new Date(a.publish_at));
  const current=live[0]||null;
+ let a=current,requiresReaction=false;
+ const lastSeenId=localStorage.getItem("smaczki24h-last-seen-artwork");
+ if(current&&lastSeenId&&lastSeenId!==String(current.id)&&engagementClient){
+  const previous=live.find(item=>String(item.id)===lastSeenId);
+  if(previous){
+   const {data,error}=await engagementClient.from("artwork_reactions").select("reaction")
+    .eq("artwork_id",lastSeenId).eq("visitor_id",getVisitorId()).maybeSingle();
+   if(error||!data){a=previous;requiresReaction=true;}
+  }else{
+   localStorage.removeItem("smaczki24h-last-seen-artwork");
+  }
+ }
  if(countdownTimer)clearInterval(countdownTimer);
  document.getElementById("next-title").innerHTML='<span class="headline-line">Następny SMACZEK</span><span class="headline-line">wkrótce</span>';
  document.getElementById("next-detail").textContent=upcoming?dateText(upcoming.publish_at):(current?"NASTĘPNY SMACZEK WKRÓTCE...":"NASTĘPNY SMACZEK WKRÓTCE...");
  document.getElementById("next-date").hidden=!upcoming;
  if(!upcoming)updateRepeatNotice();
  if(upcoming){const tick=()=>{const left=new Date(upcoming.publish_at)-Date.now();if(left<=0){clearInterval(countdownTimer);document.getElementById("next-date").innerHTML="Publikacja właśnie trwa…";loadGallery();return;}const second=Math.floor(left/1000);if(lastCountdownSecond!==second){lastCountdownSecond=second;}document.getElementById("next-date").innerHTML=countdownMarkup(left);updateRepeatNotice();};tick();countdownTimer=setInterval(tick,1000);}
- const a=current;
  const galleryRoot=document.getElementById("gallery");
- // Nie przebudowuj DOM, jeśli nadal jest ten sam obraz — zapobiega to miganiu co 15 sekund.
- if((a&&galleryRoot.querySelector(".public-art-photo")?.dataset.artworkId===String(a.id))||(!a&&galleryRoot.querySelector(".empty-state")))return;
+ // Nie przebudowuj DOM, jeśli nadal jest ten sam obraz i ten sam stan blokady.
+ const existingImage=galleryRoot.querySelector(".public-art-photo");
+ if((a&&existingImage?.dataset.artworkId===String(a.id)&&galleryRoot.dataset.requiresReaction===String(requiresReaction))||(!a&&galleryRoot.querySelector(".empty-state")))return;
  const card=a?'<article class="art-card">'+(a.image_url?'<div class="public-art-image"><img class="public-art-photo" data-artwork-id="'+esc(a.id)+'" loading="lazy" src="'+esc(a.image_url)+'" alt="'+esc(a.title)+'"><div class="public-view-badge" aria-label="Liczba wyświetleń"><svg class="public-view-eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.2 12s3.5-6.2 9.8-6.2 9.8 6.2 9.8 6.2-3.5 6.2-9.8 6.2S2.2 12 2.2 12Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span class="public-view-count">'+(Number(a.views)||0)+'</span></div></div>':'<div class="empty-state">Obraz chwilowo niedostępny</div>')+engagementMarkup(a.id)+'<div class="art-info"><h3>'+esc(a.title)+'</h3>'+(a.description?'<p>'+esc(a.description)+'</p>':'')+'<div class="art-meta"><span>'+dateText(a.publish_at)+'</span></div></div></article>':'<div class="empty-state">Pierwsze Smaczki pojawią się tutaj już wkrótce.</div>';
- document.getElementById("gallery").innerHTML=card;
+ galleryRoot.dataset.requiresReaction=String(requiresReaction);
+ galleryRoot.innerHTML=card;
+ const engagement=galleryRoot.querySelector(".art-engagement");
+ if(engagement)engagement.dataset.requiresReaction=String(requiresReaction);
  document.querySelectorAll(".art-engagement").forEach(box=>refreshEngagement(box));
  document.querySelectorAll(".public-art-photo").forEach(img=>checkArtworkIpView(img));
 }
