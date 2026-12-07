@@ -65,6 +65,8 @@ document.addEventListener("DOMContentLoaded",()=>{
    document.body.classList.add("age-confirmed");
    sheet.remove();
    gallery.scrollIntoView({behavior:"smooth",block:"start"});
+   // Po 12 sekundach w galerii odśwież stronę i wróć do ekranu startowego.
+   window.setTimeout(()=>window.location.reload(),12000);
   },900);
  });
 });
