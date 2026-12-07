@@ -10,8 +10,8 @@ function getVisitorId(){
 function engagementMarkup(artworkId){
  return '<div class="art-engagement" data-artwork-id="'+esc(artworkId)+'">'+
   '<div class="engagement-actions">'+
-   '<button class="like-button" type="button" aria-label="Polub ten Smaczek"><span class="like-heart" aria-hidden="true">♥</span><span class="like-count" aria-live="polite">…</span></button>'+
    '<button class="comment-toggle" type="button" aria-expanded="false"><span aria-hidden="true">💬</span> KOMENTARZ DO SMACZKA</button>'+
+   '<button class="like-button" type="button" aria-label="Polub ten Smaczek"><span class="like-heart" aria-hidden="true">♥</span><span class="like-count" aria-live="polite">…</span></button>'+
   '</div>'+
   '<section class="comment-panel" hidden>'+
    '<form class="comment-form">'+
