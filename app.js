@@ -97,30 +97,94 @@ async function updatePublicViewCounter(img){
 }
 
 
+function makePuzzle(img,wrapper){
+ if(!img.isConnected||!img.naturalWidth)return;
+ wrapper.querySelector(".artwork-puzzle")?.remove();
+ wrapper.classList.remove("is-grayscale-reveal");
+ const overlay=document.createElement("div");
+ overlay.className="artwork-puzzle";
+ overlay.setAttribute("role","group");
+ overlay.setAttribute("aria-label","Ułóż obrazek z 16 elementów. Dotknij dwóch elementów, aby zamienić je miejscami.");
+ const instruction=document.createElement("div");
+ instruction.className="puzzle-instruction";
+ instruction.textContent="UŁÓŻ PUZZLE — DOTKNIJ DWÓCH KAFELKÓW, ABY JE ZAMIENIĆ";
+ overlay.appendChild(instruction);
+ const grid=document.createElement("div");
+ grid.className="puzzle-grid";
+ overlay.appendChild(grid);
+ const pieces=Array.from({length:16},(_,i)=>i);
+ for(let i=pieces.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [pieces[i],pieces[j]]=[pieces[j],pieces[i]];
+ }
+ if(pieces.every((value,index)=>value===index)){
+  [pieces[0],pieces[1]]=[pieces[1],pieces[0]];
+ }
+ let selected=null;
+ const status=document.createElement("div");
+ status.className="puzzle-status";
+ status.setAttribute("aria-live","polite");
+ status.textContent="Ułóż wszystkie 16 elementów.";
+ overlay.appendChild(status);
+ function updatePiece(piece,index){
+  const source=Number(piece.dataset.tileIndex);
+  piece.style.backgroundPosition=((source%4)/3*100)+"% "+(Math.floor(source/4)/3*100)+"%";
+  piece.setAttribute("aria-label","Element "+(source+1)+" z 16, pozycja "+(index+1));
+ }
+ function handlePiece(piece){
+  if(selected===null){
+   selected=piece;
+   piece.classList.add("is-selected");
+   status.textContent="Wybierz drugi element, aby zamienić miejscami.";
+   return;
+  }
+  if(selected===piece){
+   selected.classList.remove("is-selected");
+   selected=null;
+   status.textContent="Wybierz pierwszy element.";
+   return;
+  }
+  const first=selected;
+  const firstIndex=Number(first.dataset.tileIndex);
+  const secondIndex=Number(piece.dataset.tileIndex);
+  first.dataset.tileIndex=String(secondIndex);
+  piece.dataset.tileIndex=String(firstIndex);
+  first.classList.remove("is-selected");
+  selected=null;
+  updatePiece(first,Array.from(grid.children).indexOf(first));
+  updatePiece(piece,Array.from(grid.children).indexOf(piece));
+  if(Array.from(grid.children).every((node,index)=>Number(node.dataset.tileIndex)===index)){
+   status.textContent="BRAWO! Odsłaniam obrazek na 10 sekund.";
+   overlay.remove();
+   wrapper.classList.remove("is-puzzle");
+   wrapper.classList.add("is-grayscale-reveal");
+   window.setTimeout(()=>{
+    if(!img.isConnected)return;
+    wrapper.classList.remove("is-grayscale-reveal");
+    makePuzzle(img,wrapper);
+   },10000);
+  }else{
+   status.textContent="Dobrze! Kontynuuj układanie.";
+  }
+ }
+ pieces.forEach((source,index)=>{
+  const piece=document.createElement("button");
+  piece.type="button";
+  piece.className="puzzle-piece";
+  piece.dataset.tileIndex=String(source);
+  piece.style.backgroundImage='url("'+(img.currentSrc||img.src)+'")';
+  updatePiece(piece,index);
+  piece.addEventListener("click",()=>handlePiece(piece));
+  grid.appendChild(piece);
+ });
+ wrapper.appendChild(overlay);
+ wrapper.classList.add("is-puzzle");
+}
 function schedulePuzzleEffect(img,wrapper){
  if(wrapper.dataset.puzzleScheduled==="1")return;
  wrapper.dataset.puzzleScheduled="1";
- window.setTimeout(()=>{
-  if(!img.isConnected||!img.naturalWidth)return;
-  const overlay=document.createElement("div");
-  overlay.className="artwork-puzzle";
-  overlay.setAttribute("aria-label","Obrazek zamieniony w układankę z 16 elementów");
-  overlay.setAttribute("role","img");
-  for(let row=0;row<4;row++){
-   for(let col=0;col<4;col++){
-    const piece=document.createElement("span");
-    piece.className="puzzle-piece";
-    piece.style.backgroundImage='url("'+img.currentSrc.replace(/["\\]/g,"\\async function checkArtworkIpView(img){")+'")';
-    piece.style.backgroundPosition=(col/3*100)+"% "+(row/3*100)+"%";
-    piece.style.setProperty("--piece-index",String(row*4+col));
-    overlay.appendChild(piece);
-   }
-  }
-  wrapper.appendChild(overlay);
-  wrapper.classList.add("is-puzzle");
- },7000);
+ window.setTimeout(()=>makePuzzle(img,wrapper),7000);
 }
-
 async function checkArtworkIpView(img){
  const wrapper=img.closest(".public-art-image");
  if(!wrapper)return;
