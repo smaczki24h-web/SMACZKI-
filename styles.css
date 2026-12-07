@@ -1129,3 +1129,26 @@ body.age-confirmed .gallery .comment-submit{padding:7px 11px;font-size:11px}
 body.age-confirmed .gallery .comments-list{gap:5px;margin-top:7px}
 body.age-confirmed .gallery .comment-item{padding:6px 8px}
 body.age-confirmed .gallery .comment-item p{font-size:11px;margin:3px 0}
+
+/* Osobny, pulsujący przycisk do wyświetlania komentarzy obok formularza. */
+.comment-actions{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px}
+.comments-view-toggle{
+ display:inline-flex;align-items:center;justify-content:center;gap:8px;
+ min-height:42px;padding:8px 15px;border:1px solid #c5b99d66;border-radius:999px;
+ background:#211c15;color:#f0dfbd;font:700 13px 'DM Sans',sans-serif;
+ cursor:pointer;animation:comments-view-pulse 1.7s ease-in-out infinite;
+ transition:background .2s ease,border-color .2s ease;
+}
+.comments-view-toggle span{font-size:17px}
+.comments-view-toggle:hover{background:#33291c;border-color:#e1c99b}
+.comments-panel{margin-top:10px;padding:12px;background:#11100e;border:1px solid #d5d0c333;border-radius:12px;text-align:left}
+.comments-panel[hidden]{display:none!important}
+.comments-panel .comments-list{margin-top:0}
+@keyframes comments-view-pulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 #c5b99d00}50%{transform:scale(.97);box-shadow:0 0 12px 2px #c5b99d35}}
+@media(max-width:600px){
+ .comment-actions{gap:6px}
+ .comments-view-toggle{min-height:39px;padding:7px 9px;font-size:10px;gap:5px;letter-spacing:-.02em}
+}
+@media(prefers-reduced-motion:reduce){.comments-view-toggle{animation:none!important}}
+body.age-confirmed .gallery .comments-view-toggle{min-height:clamp(30px,4vh,39px);font-size:clamp(9px,1.05vh,11px);padding:4px 8px}
+body.age-confirmed .gallery .comments-panel{max-height:23svh;overflow:auto;padding:8px;margin-top:5px}
