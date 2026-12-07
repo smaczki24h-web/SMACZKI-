@@ -387,3 +387,67 @@ main {
     min-height: max(430px, calc(100svh - 260px)) !important;
   }
 }
+
+
+/* Poprawka widoczności nagłówka — logo i hasło nad zegarem publikacji */
+body:has(.next-publication) > .masthead {
+  display: flex !important;
+  visibility: visible !important;
+  position: relative !important;
+  flex: 0 0 auto !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 0 !important;
+  height: auto !important;
+  padding: 10px 16px 8px !important;
+  opacity: 1 !important;
+  overflow: visible !important;
+}
+body:has(.next-publication) > .masthead .logo {
+  display: block !important;
+  visibility: visible !important;
+  width: min(88vw, 430px) !important;
+  max-height: 24vh;
+  margin: 0 auto 5px !important;
+  opacity: 1 !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+body:has(.next-publication) > .masthead .logo img {
+  display: block !important;
+  visibility: visible !important;
+  width: 100% !important;
+  max-height: 24vh;
+  height: auto !important;
+  object-fit: contain !important;
+  opacity: 1 !important;
+  mix-blend-mode: normal !important;
+  filter: none !important;
+}
+body:has(.next-publication) > .masthead .tagline {
+  display: block !important;
+  visibility: visible !important;
+  margin: 0 !important;
+  color: #e4e1d8 !important;
+  opacity: 1 !important;
+  font-size: clamp(13px, 2.2vw, 19px) !important;
+  line-height: 1.35 !important;
+  text-align: center !important;
+}
+body:has(.next-publication) > main {
+  min-height: 0 !important;
+}
+body:has(.next-publication) > main > .next-publication {
+  min-height: max(420px, calc(100svh - 260px)) !important;
+}
+@media (max-width: 600px) {
+  body:has(.next-publication) > .masthead .logo,
+  body:has(.next-publication) > .masthead .logo img {
+    width: min(84vw, 330px) !important;
+    max-height: 20vh;
+  }
+  body:has(.next-publication) > main > .next-publication {
+    min-height: max(400px, calc(100svh - 210px)) !important;
+  }
+}
