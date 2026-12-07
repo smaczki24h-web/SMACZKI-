@@ -1152,3 +1152,11 @@ body.age-confirmed .gallery .comment-item p{font-size:11px;margin:3px 0}
 @media(prefers-reduced-motion:reduce){.comments-view-toggle{animation:none!important}}
 body.age-confirmed .gallery .comments-view-toggle{min-height:clamp(30px,4vh,39px);font-size:clamp(9px,1.05vh,11px);padding:4px 8px}
 body.age-confirmed .gallery .comments-panel{max-height:23svh;overflow:auto;padding:8px;margin-top:5px}
+
+/* Ograniczenie prostego zapisywania i przeciągania opublikowanego obrazu. */
+.public-art-image{position:relative;overflow:hidden}
+.public-art-photo{
+ -webkit-user-drag:none;user-select:none;-webkit-user-select:none;
+ -webkit-touch-callout:none;pointer-events:none;
+}
+.public-art-image{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
