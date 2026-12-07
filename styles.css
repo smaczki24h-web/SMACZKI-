@@ -1258,3 +1258,24 @@ body.age-confirmed .gallery .comments-panel{max-height:23svh;overflow:auto;paddi
 /* Kafelki są wyłącznie dekoracyjne — nie można ich zaznaczać ani układać. */
 .artwork-puzzle,.artwork-puzzle *{pointer-events:none!important;user-select:none!important;-webkit-user-select:none!important}
 .puzzle-piece{cursor:default!important}
+
+
+/* Przy ponownym wejściu ten sam obraz jest rozmyty, a informacja pokazuje termin kolejnej publikacji. */
+.public-art-image.is-ip-restricted .public-art-photo{
+ filter:blur(13px) grayscale(.25) brightness(.48) !important;
+ transform:scale(1.06);
+}
+.public-art-image.is-ip-restricted:after{display:none!important}
+.ip-repeat-overlay{
+ position:absolute!important;z-index:8!important;inset:0!important;
+ display:flex!important;flex-direction:column;align-items:center;justify-content:center;
+ gap:12px;padding:18px!important;
+ background:#08080870!important;border:0!important;
+ color:#fff!important;text-shadow:0 2px 8px #000;
+ font-size:clamp(14px,2.6vw,20px)!important;
+ letter-spacing:.1em;line-height:1.4;
+}
+.ip-repeat-overlay strong{max-width:95%;font-weight:800}
+.repeat-countdown{display:block;width:min(100%,520px);letter-spacing:normal}
+.repeat-countdown .flip-prefix{display:block;margin-bottom:6px;font-size:10px}
+.repeat-countdown .flip-clock{justify-content:center;flex-wrap:wrap}
