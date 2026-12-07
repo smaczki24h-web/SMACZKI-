@@ -817,3 +817,45 @@ body:has(.next-publication) > .masthead .logo img{
   filter:brightness(1.08) contrast(1.04) drop-shadow(0 8px 24px rgba(190,166,120,.16))!important;
   background:transparent!important;
 }
+
+
+/* Jednolite tło logo i hasła z całym ekranem startowym */
+body:has(.next-publication) {
+  background:
+    radial-gradient(ellipse at 50% 20%, rgba(57,52,43,.22) 0%, transparent 42%),
+    radial-gradient(ellipse at 18% 72%, rgba(41,37,31,.18) 0%, transparent 38%),
+    #050505 !important;
+}
+body:has(.next-publication) > .masthead {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  isolation: isolate;
+}
+body:has(.next-publication) > .masthead::before {
+  inset: -55px -15vw -45px !important;
+  background: radial-gradient(ellipse at 50% 48%,
+    rgba(105,91,66,.18) 0%,
+    rgba(60,53,41,.12) 42%,
+    rgba(5,5,5,0) 76%) !important;
+  filter: blur(42px) !important;
+}
+body:has(.next-publication) > .masthead .logo {
+  background: transparent !important;
+  -webkit-mask-image: radial-gradient(ellipse at center,
+    #000 42%, rgba(0,0,0,.96) 58%, rgba(0,0,0,.62) 76%, transparent 100%) !important;
+  mask-image: radial-gradient(ellipse at center,
+    #000 42%, rgba(0,0,0,.96) 58%, rgba(0,0,0,.62) 76%, transparent 100%) !important;
+}
+body:has(.next-publication) > .masthead .logo img {
+  background: transparent !important;
+  mix-blend-mode: screen !important;
+  filter: brightness(1.12) contrast(1.05) drop-shadow(0 8px 22px rgba(190,166,120,.12)) !important;
+}
+body:has(.next-publication) > .masthead .tagline {
+  position: relative;
+  z-index: 2;
+  background: transparent !important;
+  color: #e4e1d8 !important;
+  text-shadow: 0 0 16px rgba(190,166,120,.13), 0 2px 8px rgba(0,0,0,.7) !important;
+}
