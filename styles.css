@@ -649,3 +649,139 @@ body.age-confirmed .gallery > .empty-state{
     padding:5px 7px;
   }
 }
+
+ 
+/* Druga strona: widok zaczyna się dokładnie od KOLEKCJA i mieści całą zawartość. */
+body.age-confirmed{
+  width:100%;
+  height:100svh;
+  min-height:100svh;
+  overflow:hidden!important;
+}
+body.age-confirmed>.masthead,
+body.age-confirmed>footer,
+body.age-confirmed>main>.next-publication{
+  display:none!important;
+}
+body.age-confirmed>main{
+  display:block!important;
+  width:100%;
+  height:100svh;
+  min-height:0!important;
+  overflow:hidden!important;
+}
+body.age-confirmed>main>.gallery-section{
+  display:flex!important;
+  box-sizing:border-box;
+  flex-direction:column;
+  align-items:stretch;
+  justify-content:flex-start;
+  gap:clamp(3px,.7vh,8px);
+  width:100%;
+  height:100svh;
+  min-height:0!important;
+  max-height:100svh;
+  padding:clamp(7px,1.2vh,13px) clamp(8px,2vw,22px)!important;
+  margin:0;
+  overflow:hidden!important;
+  scroll-margin:0!important;
+}
+body.age-confirmed>.main{}
+body.age-confirmed .gallery-section>.eyebrow{
+  display:block;
+  flex:0 0 auto;
+  margin:0;
+  text-align:center;
+  font-size:clamp(9px,1.15vh,12px);
+  line-height:1.2;
+}
+body.age-confirmed .gallery-section>h2{
+  flex:0 0 auto;
+  margin:0!important;
+  font-size:clamp(20px,3vh,32px);
+  line-height:1.05;
+}
+body.age-confirmed .gallery-section>.gallery{
+  display:flex!important;
+  flex:1 1 0;
+  align-items:stretch;
+  justify-content:center;
+  width:100%;
+  min-width:0;
+  min-height:0!important;
+  max-width:none;
+  margin:0;
+  overflow:hidden!important;
+}
+body.age-confirmed .gallery>.art-card{
+  display:flex;
+  flex:1 1 auto;
+  flex-direction:column;
+  width:100%;
+  height:100%;
+  min-width:0;
+  min-height:0!important;
+  max-height:100%;
+  overflow:hidden;
+}
+body.age-confirmed .gallery .public-art-image{
+  display:flex;
+  flex:1 1 0;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  min-height:0!important;
+  overflow:hidden;
+}
+body.age-confirmed .gallery .public-art-photo{
+  display:block;
+  flex:1 1 auto;
+  width:100%;
+  height:100%;
+  min-width:0;
+  min-height:0!important;
+  max-height:100%;
+  aspect-ratio:auto!important;
+  object-fit:contain!important;
+  object-position:center;
+}
+body.age-confirmed .gallery .public-view-badge{
+  flex:0 0 auto;
+  align-self:flex-start;
+  margin:2px 0 0;
+}
+body.age-confirmed .gallery .art-info{
+  flex:0 0 auto;
+  padding:clamp(4px,.8vh,8px) 9px;
+  overflow:hidden;
+}
+body.age-confirmed .gallery .art-info h3{
+  margin:0;
+  font-size:clamp(14px,1.9vh,20px);
+  line-height:1.15;
+}
+body.age-confirmed .gallery .art-info p{
+  margin:3px 0 0;
+  font-size:clamp(9px,1.15vh,12px);
+  line-height:1.25;
+}
+body.age-confirmed .gallery .art-meta{
+  margin:3px 0 0;
+  font-size:clamp(9px,1.1vh,12px);
+  line-height:1.2;
+}
+body.age-confirmed .gallery>.empty-state{
+  width:100%;
+  margin:auto;
+  font-size:clamp(18px,3.5vw,34px);
+}
+@media(max-width:600px){
+  body.age-confirmed>main>.gallery-section{
+    gap:4px;
+    padding:6px 6px!important;
+  }
+  body.age-confirmed .gallery-section>.eyebrow{font-size:10px}
+  body.age-confirmed .gallery-section>h2{font-size:23px}
+  body.age-confirmed .gallery .art-info{padding:4px 6px}
+}
