@@ -169,22 +169,21 @@ document.addEventListener("submit",async event=>{
  await refreshEngagement(box);
 });
 
-const countedThisSession=new Set();
 async function updatePublicViewCounter(img){
  const id=img.dataset.artworkId;
  const count=img.closest(".art-card")?.querySelector(".public-view-count");
  if(!id||!count||!publicCounterClient)return;
  try{
   let result;
-  if(!countedThisSession.has(id)){
+  if(img.dataset.ownerView==="true"||img.dataset.publicViewRecorded==="true"){
+   result=await publicCounterClient.rpc("get_public_artwork_views",{p_artwork_id:id});
+  }else{
    result=await publicCounterClient.rpc("record_public_artwork_view",{p_artwork_id:id});
-   if(!result.error)countedThisSession.add(id);
+   if(!result.error)img.dataset.publicViewRecorded="true";
    else{
     console.warn("Nie udało się zwiększyć licznika wyświetleń:",result.error);
     result=await publicCounterClient.rpc("get_public_artwork_views",{p_artwork_id:id});
    }
-  }else{
-   result=await publicCounterClient.rpc("get_public_artwork_views",{p_artwork_id:id});
   }
   if(!result.error&&result.data!==null)count.textContent=String(result.data);
   else if(result.error)console.warn("Nie udało się odczytać licznika wyświetleń:",result.error);
@@ -334,13 +333,15 @@ async function checkArtworkIpView(img){
   });
   if(!response.ok)throw new Error("Nie udało się policzyć wyświetlenia obrazka");
   const result=await response.json();
+  const isOwner=result.isOwner===true;
   const viewCount=Number(result.viewCount);
-  if(!Number.isInteger(viewCount)||viewCount<1)throw new Error("Nieprawidłowy licznik wyświetleń");
-  applyViewStage(viewCount);
+  if(!isOwner&&(!Number.isInteger(viewCount)||viewCount<1))throw new Error("Nieprawidłowy licznik wyświetleń");
+  if(isOwner)img.dataset.ownerView="true";
+  else applyViewStage(viewCount);
   localStorage.setItem("smaczki24h-last-seen-artwork",img.dataset.artworkId);
   img.style.visibility="visible";
-  if(img.complete&&img.naturalWidth){updatePublicViewCounter(img);if(viewCount<6)startChillMusic();cacheArtworkImage(img);}
-  else img.addEventListener("load",()=>{updatePublicViewCounter(img);if(viewCount<6)startChillMusic();cacheArtworkImage(img);},{once:true});
+  if(img.complete&&img.naturalWidth){updatePublicViewCounter(img);if(isOwner||viewCount<6)startChillMusic();cacheArtworkImage(img);}
+  else img.addEventListener("load",()=>{updatePublicViewCounter(img);if(isOwner||viewCount<6)startChillMusic();cacheArtworkImage(img);},{once:true});
  }catch(error){
   console.warn("Nie udało się zweryfikować limitu wyświetleń:",error);
   wrapper.classList.add("ip-view-error");
