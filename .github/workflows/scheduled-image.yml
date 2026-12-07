@@ -1,0 +1,32 @@
+name: Publish scheduled SMACZKI image
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: scheduled-image-publisher
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Remove the previous published image
+        run: node .github/scripts/publish-scheduled.mjs
+      - name: Commit automatic replacement
+        run: |
+          if git diff --quiet; then
+            echo "No replacement cleanup needed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add gallery.json gallery/
+          git commit -m "Automatically replace previous published image"
+          git push origin HEAD:main
