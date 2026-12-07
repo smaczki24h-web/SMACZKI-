@@ -1406,10 +1406,3 @@ body.age-confirmed .gallery .reaction-required{margin:4px 0 0;padding:6px 8px;fo
  mix-blend-mode:screen;
 }
 @media(prefers-reduced-motion:reduce){.public-art-image.is-torn{scroll-behavior:auto}}
-
-.admin-effect-preview{margin:12px auto;padding:12px;max-width:760px;border:1px solid #c5b99d66;border-radius:12px;background:#17140f;color:#eee4d0;text-align:center;font:12px/1.45 'DM Sans',sans-serif}
-.admin-effect-preview>strong{display:block;margin-bottom:9px;letter-spacing:.08em}
-.admin-effect-preview-buttons{display:flex;justify-content:center;flex-wrap:wrap;gap:7px}
-.admin-effect-preview button{padding:7px 10px;border:1px solid #c5b99d77;border-radius:20px;background:#090807;color:#eee4d0;font:600 11px 'DM Sans',sans-serif;cursor:pointer}
-.admin-effect-preview button[aria-pressed='true']{background:#59452a;border-color:#e4c58c;color:#fff4d8}
-.admin-effect-preview-status{margin:8px 0 0;color:#d7c8a9;font-size:11px}
