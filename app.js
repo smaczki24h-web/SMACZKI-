@@ -106,9 +106,6 @@ async function refreshEngagement(container){
  }catch(error){console.warn("Nie udało się wczytać polubień lub komentarzy:",error);if(likeCount)likeCount.textContent="—";if(list)list.innerHTML='<p class="no-comments">Nie udało się wczytać komentarzy.</p>';}
 }
 document.addEventListener("click",async event=>{
- const previewButton=event.target.closest('.admin-effect-preview button[data-preview-stage]');
- if(previewButton){if(await isAdministrator(document.querySelector('#gallery .public-art-photo')?.dataset.artworkId||'preview'))applyAdminEffectPreview(Number(previewButton.dataset.previewStage));return;}
-
  const rating=event.target.closest(".like-button,.dislike-button");
  if(rating){
   const box=rating.closest(".art-engagement");if(!box||rating.disabled||!engagementClient)return;
@@ -348,18 +345,6 @@ function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt
 function dateText(s){return new Date(s).toLocaleString("pl-PL",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});}
 function countdownMarkup(ms){const t=Math.max(0,Math.floor(ms/1000)),d=Math.floor(t/86400),h=Math.floor(t%86400/3600),m=Math.floor(t%3600/60),s=t%60,p=n=>String(n).padStart(2,"0"),unit=(value,label)=>`<span class="flip-unit"><span class="flip-digits">${String(value).split("").map(digit=>`<span class="flip-digit"><span>${digit}</span></span>`).join("")}</span><span class="flip-label">${label}</span></span>`;return `<span class="flip-prefix">DO PUBLIKACJI</span><span class="flip-clock">${unit(d,"DNI")}<span class="flip-separator" aria-hidden="true">:</span>${unit(p(h),"GODZ.")}<span class="flip-separator" aria-hidden="true">:</span>${unit(p(m),"MIN.")}<span class="flip-separator" aria-hidden="true">:</span>${unit(p(s),"SEK.")}</span>`;}
 let administratorStatus=null;
-let adminEffectPreview=0;
-function applyAdminEffectPreview(stage){
- adminEffectPreview=stage;
- const wrapper=document.querySelector('#gallery .public-art-image');
- if(!wrapper)return;
- wrapper.classList.remove('is-ip-grayscale','is-torn');
- if(stage>=4)wrapper.classList.add('is-ip-grayscale');
- if(stage>=5)wrapper.classList.add('is-torn');
- document.querySelectorAll('.admin-effect-preview button').forEach(button=>button.setAttribute('aria-pressed',String(Number(button.dataset.previewStage)===stage)));
- const status=document.querySelector('.admin-effect-preview-status');
- if(status)status.textContent=stage===0?'Podgląd wyłączony — obraz administratora bez zmian.':stage===1?'Podgląd: 1.–3. wyświetlenie — obraz kolorowy.':stage===4?'Podgląd: 4. wyświetlenie — obraz czarno-biały.':'Podgląd: 5. i kolejne wyświetlenie — efekt przedartego obrazka.';
-}
 
 async function isAdministrator(artworkId){
  if(administratorStatus!==null)return administratorStatus;
@@ -419,8 +404,7 @@ async function render(artworks){
  // Nie przebudowuj DOM, jeśli nadal jest ten sam obraz i ten sam stan blokady.
  const existingImage=galleryRoot.querySelector(".public-art-photo");
  if((a&&existingImage?.dataset.artworkId===String(a.id)&&galleryRoot.dataset.requiresReaction===String(requiresReaction))||(!a&&galleryRoot.querySelector(".empty-state")))return;
- const previewPanel=adminView?'<section class="admin-effect-preview" aria-label="Podgląd efektów obrazka"><strong>PODGLĄD EFEKTÓW (TYLKO ADMINISTRATOR)</strong><div class="admin-effect-preview-buttons"><button type="button" data-preview-stage="0" aria-pressed="true">Wyłącz</button><button type="button" data-preview-stage="1" aria-pressed="false">Kolorowy</button><button type="button" data-preview-stage="4" aria-pressed="false">4. — czarno-biały</button><button type="button" data-preview-stage="5" aria-pressed="false">5+ — przedarty</button></div><p class="admin-effect-preview-status" role="status">Podgląd wyłączony — obraz administratora bez zmian.</p></section>':' ';
-const card=a?'<article class="art-card">'+previewPanel+(a.image_url?'<div class="public-art-image"><img class="public-art-photo" data-artwork-id="'+esc(a.id)+'" loading="lazy" src="'+esc(a.image_url)+'" alt="'+esc(a.title)+'"></div>':'<div class="empty-state">Obraz chwilowo niedostępny</div>')+engagementMarkup(a.id)+'<div class="art-info"><h3>'+esc(a.title)+'</h3>'+(a.description?'<p>'+esc(a.description)+'</p>':'')+'<div class="art-meta"><span>'+dateText(a.publish_at)+'</span></div></div></article>':'<div class="empty-state">Pierwsze Smaczki pojawią się tutaj już wkrótce.</div>';
+const card=a?'<article class="art-card">'+(a.image_url?'<div class="public-art-image"><img class="public-art-photo" data-artwork-id="'+esc(a.id)+'" loading="lazy" src="'+esc(a.image_url)+'" alt="'+esc(a.title)+'"></div>':'<div class="empty-state">Obraz chwilowo niedostępny</div>')+engagementMarkup(a.id)+'<div class="art-info"><h3>'+esc(a.title)+'</h3>'+(a.description?'<p>'+esc(a.description)+'</p>':'')+'<div class="art-meta"><span>'+dateText(a.publish_at)+'</span></div></div></article>':'<div class="empty-state">Pierwsze Smaczki pojawią się tutaj już wkrótce.</div>';
  galleryRoot.dataset.requiresReaction=String(requiresReaction);
  galleryRoot.innerHTML=card;
  const engagement=galleryRoot.querySelector(".art-engagement");
