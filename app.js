@@ -61,6 +61,7 @@ function engagementMarkup(artworkId){
    '<div class="rating-actions">'+
     '<button class="like-button" type="button" aria-label="Polub ten Smaczek" title="Podoba mi się"><span class="like-heart" aria-hidden="true">♥</span><span class="like-count" aria-live="polite">…</span></button>'+
     '<button class="dislike-button" type="button" aria-label="Jestem niezadowolony z tego Smaczka" title="Nie podoba mi się"><span class="axe-icon" aria-hidden="true">🪓</span><span class="dislike-count" aria-live="polite">…</span></button>'+
+    '<span class="public-view-badge" title="Liczba wyświetleń" aria-label="Liczba wyświetleń"><svg class="public-view-eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.2 12s3.5-6.2 9.8-6.2 9.8 6.2 9.8 6.2-3.5 6.2-9.8 6.2S2.2 12 2.2 12Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span class="public-view-count" aria-live="polite">…</span></span>'+
    '</div>'+
   '</div>'+
   '<p class="reaction-required" role="status" hidden>Aby zobaczyć kolejny zaplanowany Smaczek, wybierz serce albo siekierę.</p>'+
@@ -171,7 +172,7 @@ document.addEventListener("submit",async event=>{
 const countedThisSession=new Set();
 async function updatePublicViewCounter(img){
  const id=img.dataset.artworkId;
- const count=img.closest(".public-art-image")?.querySelector(".public-view-count");
+ const count=img.closest(".art-card")?.querySelector(".public-view-count");
  if(!id||!count||!publicCounterClient)return;
  try{
   let result;
@@ -387,7 +388,7 @@ async function render(artworks){
  // Nie przebudowuj DOM, jeśli nadal jest ten sam obraz i ten sam stan blokady.
  const existingImage=galleryRoot.querySelector(".public-art-photo");
  if((a&&existingImage?.dataset.artworkId===String(a.id)&&galleryRoot.dataset.requiresReaction===String(requiresReaction))||(!a&&galleryRoot.querySelector(".empty-state")))return;
- const card=a?'<article class="art-card">'+(a.image_url?'<div class="public-art-image"><img class="public-art-photo" data-artwork-id="'+esc(a.id)+'" loading="lazy" src="'+esc(a.image_url)+'" alt="'+esc(a.title)+'"><div class="public-view-badge" aria-label="Liczba wyświetleń"><svg class="public-view-eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.2 12s3.5-6.2 9.8-6.2 9.8 6.2 9.8 6.2-3.5 6.2-9.8 6.2S2.2 12 2.2 12Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span class="public-view-count">'+(Number(a.views)||0)+'</span></div></div>':'<div class="empty-state">Obraz chwilowo niedostępny</div>')+engagementMarkup(a.id)+'<div class="art-info"><h3>'+esc(a.title)+'</h3>'+(a.description?'<p>'+esc(a.description)+'</p>':'')+'<div class="art-meta"><span>'+dateText(a.publish_at)+'</span></div></div></article>':'<div class="empty-state">Pierwsze Smaczki pojawią się tutaj już wkrótce.</div>';
+ const card=a?'<article class="art-card">'+(a.image_url?'<div class="public-art-image"><img class="public-art-photo" data-artwork-id="'+esc(a.id)+'" loading="lazy" src="'+esc(a.image_url)+'" alt="'+esc(a.title)+'"></div>':'<div class="empty-state">Obraz chwilowo niedostępny</div>')+engagementMarkup(a.id)+'<div class="art-info"><h3>'+esc(a.title)+'</h3>'+(a.description?'<p>'+esc(a.description)+'</p>':'')+'<div class="art-meta"><span>'+dateText(a.publish_at)+'</span></div></div></article>':'<div class="empty-state">Pierwsze Smaczki pojawią się tutaj już wkrótce.</div>';
  galleryRoot.dataset.requiresReaction=String(requiresReaction);
  galleryRoot.innerHTML=card;
  const engagement=galleryRoot.querySelector(".art-engagement");
