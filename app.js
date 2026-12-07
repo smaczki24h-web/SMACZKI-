@@ -130,7 +130,7 @@ function makePuzzle(img,wrapper){
  wrapper.appendChild(overlay);
  wrapper.classList.add("is-puzzle");
 }
-let countdownAudioContext=null,countdownAudioUnlocked=false,lastCountdownSecond=null;
+let countdownAudioContext=null,countdownAudioUnlocked=false,lastCountdownSecond=null,firstPageTickTimer=null;
 let chillMusicNodes=[],chillMusicStarted=false;
 function startChillMusic(){
  if(!countdownAudioUnlocked||!countdownAudioContext||chillMusicStarted)return;
@@ -176,6 +176,13 @@ function unlockCountdownSound(){
   countdownAudioContext=new AudioContextClass();
   if(countdownAudioContext.state==="suspended")countdownAudioContext.resume();
   countdownAudioUnlocked=true;
+  // Dźwięk tykania uruchamia się po pierwszym dotknięciu strony (wymóg przeglądarki).
+  if(firstPageTickTimer===null){
+   firstPageTickTimer=window.setInterval(()=>{
+    if(!document.body.classList.contains("age-confirmed"))playCountdownTick();
+    else{window.clearInterval(firstPageTickTimer);firstPageTickTimer=null;}
+   },1000);
+  }
  }catch(error){console.warn("Dźwięk zegara jest niedostępny:",error);}
 }
 function playCountdownTick(){
@@ -266,7 +273,7 @@ function render(artworks){
  document.getElementById("next-detail").textContent=upcoming?dateText(upcoming.publish_at):(current?"NASTĘPNY SMACZEK WKRÓTCE...":"NASTĘPNY SMACZEK WKRÓTCE...");
  document.getElementById("next-date").hidden=!upcoming;
  if(!upcoming)updateRepeatNotice();
- if(upcoming){const tick=()=>{const left=new Date(upcoming.publish_at)-Date.now();if(left<=0){clearInterval(countdownTimer);document.getElementById("next-date").innerHTML="Publikacja właśnie trwa…";loadGallery();return;}const second=Math.floor(left/1000);if(lastCountdownSecond!==second){if(lastCountdownSecond!==null)playCountdownTick();lastCountdownSecond=second;}document.getElementById("next-date").innerHTML=countdownMarkup(left);updateRepeatNotice();};tick();countdownTimer=setInterval(tick,1000);}
+ if(upcoming){const tick=()=>{const left=new Date(upcoming.publish_at)-Date.now();if(left<=0){clearInterval(countdownTimer);document.getElementById("next-date").innerHTML="Publikacja właśnie trwa…";loadGallery();return;}const second=Math.floor(left/1000);if(lastCountdownSecond!==second){lastCountdownSecond=second;}document.getElementById("next-date").innerHTML=countdownMarkup(left);updateRepeatNotice();};tick();countdownTimer=setInterval(tick,1000);}
  const a=current;
  const galleryRoot=document.getElementById("gallery");
  // Nie przebudowuj DOM, jeśli nadal jest ten sam obraz — zapobiega to miganiu co 15 sekund.
@@ -303,6 +310,9 @@ document.addEventListener("DOMContentLoaded",()=>{
   },900);
  });
 });
+
+// Odblokuj subtelne tykanie po pierwszej interakcji, pozostając na stronie startowej.
+document.addEventListener("pointerdown",()=>{if(!document.body.classList.contains("age-confirmed"))unlockCountdownSound();},{once:true,passive:true});
 
 // Ochrona obrazu przed prostym kopiowaniem i zapisem z menu kontekstowego.
 // To utrudnienie dla zwykłego użytkownika, nie zabezpieczenie przed zrzutami ekranu.
