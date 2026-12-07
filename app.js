@@ -37,18 +37,18 @@ async function refreshEngagement(container){
   const axeButton=container.querySelector(".dislike-button");
   const axeCount=container.querySelector(".dislike-count");
   const requiredNotice=container.querySelector(".reaction-required");
-  const [likes,mine,comments,reactions,mineReaction]=await Promise.all([
+  const [likes,mine,comments,dislikes,mineReaction]=await Promise.all([
    engagementClient.from("artwork_likes").select("id",{count:"exact",head:true}).eq("artwork_id",artworkId),
    engagementClient.from("artwork_likes").select("id").eq("artwork_id",artworkId).eq("visitor_id",visitorId).maybeSingle(),
    engagementClient.from("artwork_comments").select("id,author_name,comment,created_at").eq("artwork_id",artworkId).order("created_at",{ascending:false}).limit(30),
-   engagementClient.from("artwork_reactions").select("reaction",{count:"exact"}).eq("artwork_id",artworkId),
+   engagementClient.from("artwork_reactions").select("reaction",{count:"exact",head:true}).eq("artwork_id",artworkId).eq("reaction","dislike"),
    engagementClient.from("artwork_reactions").select("reaction").eq("artwork_id",artworkId).eq("visitor_id",visitorId).maybeSingle()
   ]);
   if(likes.error)throw likes.error;
   if(likeCount)likeCount.textContent=String(likes.count??0);
   if(likeButton)likeButton.dataset.alreadyLiked=mine.data?"true":"false";
-  if(reactions.error)throw reactions.error;
-  if(axeCount)axeCount.textContent=String((reactions.data||[]).filter(r=>r.reaction==="dislike").length);
+  if(dislikes.error)throw dislikes.error;
+  if(axeCount)axeCount.textContent=String(dislikes.count??0);
   if(mineReaction.error)throw mineReaction.error;
   if(mineReaction.data){
    const selected=mineReaction.data.reaction;
