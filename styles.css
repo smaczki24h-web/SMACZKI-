@@ -859,3 +859,32 @@ body:has(.next-publication) > .masthead .tagline {
   color: #e4e1d8 !important;
   text-shadow: 0 0 16px rgba(190,166,120,.13), 0 2px 8px rgba(0,0,0,.7) !important;
 }
+
+
+/* Ostateczne usunięcie pola tła wokół grafiki logo */
+body:has(.next-publication) {
+  background: #050505 !important;
+}
+body:has(.next-publication) > .masthead {
+  background: #050505 !important;
+}
+body:has(.next-publication) > .masthead::before,
+body:has(.next-publication) > .masthead::after {
+  content: none !important;
+  display: none !important;
+}
+body:has(.next-publication) > .masthead .logo {
+  background: transparent !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  filter: none !important;
+}
+body:has(.next-publication) > .masthead .logo img {
+  background: transparent !important;
+  mix-blend-mode: screen !important;
+  filter: brightness(1.08) contrast(1.04) !important;
+}
+body:has(.next-publication) > .masthead .tagline {
+  background: transparent !important;
+  text-shadow: none !important;
+}
