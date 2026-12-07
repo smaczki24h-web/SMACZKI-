@@ -341,3 +341,49 @@ main {
   }
   .flip-label { font-size: 6px; }
 }
+
+
+/* Przywrócenie logo nad pełnoekranowym zegarem publikacji */
+.masthead {
+  display: flex !important;
+  min-height: 0;
+  width: 100%;
+  padding: 12px 20px 8px;
+  justify-content: flex-start;
+  background:
+    radial-gradient(ellipse at 54% 26%, rgba(57,52,43,.33), transparent 35%),
+    #050505;
+}
+.masthead .logo {
+  width: min(94vw, 520px);
+  margin: 0 auto 4px;
+}
+.masthead .tagline {
+  margin: 0;
+  font-size: clamp(13px, 2vw, 20px);
+  line-height: 1.35;
+}
+main {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.next-publication {
+  flex: 1 0 auto;
+  min-height: max(420px, calc(100svh - 330px)) !important;
+}
+@media (max-width: 600px) {
+  .masthead {
+    padding: 8px 14px 5px;
+  }
+  .masthead .logo {
+    width: min(88vw, 360px);
+    margin-bottom: 2px;
+  }
+  .masthead .tagline {
+    font-size: 13px;
+  }
+  .next-publication {
+    min-height: max(430px, calc(100svh - 260px)) !important;
+  }
+}
