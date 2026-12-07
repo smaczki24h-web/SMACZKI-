@@ -1047,3 +1047,85 @@ body:has(.next-publication) > .masthead .logo img {
     transform: translateY(-1svh);
   }
 }
+
+
+/* Polubienia i komentarze pod publikowanym Smaczkiem. */
+.art-engagement{
+  padding:12px clamp(12px,2.2vw,24px);
+  background:#0b0a09;
+  border-top:1px solid #d5d0c322;
+  border-bottom:1px solid #d5d0c322;
+}
+.engagement-actions{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  width:100%;
+}
+.like-button,.comment-toggle{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  min-height:42px;
+  border:1px solid #c5b99d55;
+  border-radius:999px;
+  background:#15130f;
+  color:#eeeae1;
+  font:600 14px 'DM Sans',sans-serif;
+  cursor:pointer;
+  transition:background .2s ease,border-color .2s ease,transform .2s ease;
+}
+.like-button{padding:7px 15px;color:#f5d9d9}
+.like-heart{display:inline-block;color:#f04455;font-size:25px;line-height:1;transform-origin:center;animation:heart-beat 1.15s ease-in-out infinite}
+.like-button.is-liked{background:#39151b;border-color:#f0445588}
+.like-button.is-liked .like-heart{color:#ff4058}
+.like-button:disabled{cursor:default}
+.like-button.like-pending .like-heart{animation:none;transform:scale(1.25)}
+.like-count{font-variant-numeric:tabular-nums;font-size:15px;min-width:1ch}
+.comment-toggle{padding:8px 17px;color:#e8d8b8;border-color:#c5b99d66;animation:comment-pulse 1.8s ease-in-out infinite}
+.comment-toggle:hover,.like-button:hover:not(:disabled){background:#29231b;border-color:#d8c49b}
+.comment-toggle span{font-size:17px}
+@keyframes heart-beat{0%,100%{transform:scale(1)}14%{transform:scale(1.22)}28%{transform:scale(1)}42%{transform:scale(1.16)}56%{transform:scale(1)}}
+@keyframes comment-pulse{0%,100%{transform:scale(1)}50%{transform:scale(.96)}}
+.comment-panel{margin-top:14px;padding:15px;background:#11100e;border:1px solid #d5d0c333;border-radius:12px;text-align:left}
+.comment-panel[hidden]{display:none!important}
+.comment-form{display:grid;gap:12px}
+.comment-form label{display:grid;gap:6px;color:#c5b99d;font-size:11px;font-weight:700;letter-spacing:.13em}
+.comment-form input,.comment-form textarea{width:100%;padding:11px 12px;border:1px solid #ffffff35;border-radius:7px;background:#080808;color:#f4f0e9;font:14px 'DM Sans',sans-serif;outline:none}
+.comment-form input:focus,.comment-form textarea:focus{border-color:#c5b99d}
+.comment-form textarea{resize:vertical;min-height:78px}
+.comment-submit{justify-self:start;border:0;border-radius:7px;padding:11px 18px;background:#c5b99d;color:#17140f;font-weight:800;letter-spacing:.04em;cursor:pointer}
+.comment-submit:disabled{opacity:.55;cursor:wait}
+.comment-status,.no-comments{margin:0;color:#c5b99d;font-size:13px}
+.comments-list{display:grid;gap:9px;margin-top:14px}
+.comment-item{padding:10px 12px;border-left:2px solid #c5b99d88;background:#090909}
+.comment-item strong{color:#eee4d0;font-size:13px}
+.comment-item p{margin:5px 0;color:#e1ded6;font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+.comment-item time{color:#999488;font-size:11px}
+@media(max-width:600px){
+ .art-engagement{padding:9px 8px}
+ .engagement-actions{gap:7px}
+ .like-button,.comment-toggle{min-height:39px;font-size:11px;gap:6px}
+ .like-button{padding:6px 11px}
+ .comment-toggle{padding:7px 10px;letter-spacing:-.02em}
+ .like-heart{font-size:22px}
+ .comment-panel{padding:11px;margin-top:10px}
+}
+@media(prefers-reduced-motion:reduce){
+ .like-heart,.comment-toggle{animation:none!important}
+}
+body.age-confirmed .gallery .art-engagement{flex:0 0 auto;padding:clamp(4px,.7vh,8px) 9px}
+body.age-confirmed .gallery .engagement-actions{gap:7px}
+body.age-confirmed .gallery .like-button,body.age-confirmed .gallery .comment-toggle{min-height:clamp(30px,4vh,39px);font-size:clamp(10px,1.15vh,12px);padding:4px 10px}
+body.age-confirmed .gallery .like-heart{font-size:19px}
+body.age-confirmed .gallery .comment-panel{max-height:23svh;overflow:auto;padding:8px;margin-top:5px}
+body.age-confirmed .gallery .comment-form{gap:6px}
+body.age-confirmed .gallery .comment-form label{font-size:9px;gap:3px}
+body.age-confirmed .gallery .comment-form input,body.age-confirmed .gallery .comment-form textarea{padding:6px 8px;font-size:12px}
+body.age-confirmed .gallery .comment-form textarea{min-height:42px}
+body.age-confirmed .gallery .comment-submit{padding:7px 11px;font-size:11px}
+body.age-confirmed .gallery .comments-list{gap:5px;margin-top:7px}
+body.age-confirmed .gallery .comment-item{padding:6px 8px}
+body.age-confirmed .gallery .comment-item p{font-size:11px;margin:3px 0}
