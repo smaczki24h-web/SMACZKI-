@@ -355,6 +355,21 @@ function updateLuckyNumber(){const el=document.getElementById("lucky-number-valu
 function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function dateText(s){return new Date(s).toLocaleString("pl-PL",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});}
 function countdownMarkup(ms){const t=Math.max(0,Math.floor(ms/1000)),d=Math.floor(t/86400),h=Math.floor(t%86400/3600),m=Math.floor(t%3600/60),s=t%60,p=n=>String(n).padStart(2,"0"),unit=(value,label)=>`<span class="flip-unit"><span class="flip-digits">${String(value).split("").map(digit=>`<span class="flip-digit"><span>${digit}</span></span>`).join("")}</span><span class="flip-label">${label}</span></span>`;return `<span class="flip-prefix">DO PUBLIKACJI</span><span class="flip-clock">${unit(d,"DNI")}<span class="flip-separator" aria-hidden="true">:</span>${unit(p(h),"GODZ.")}<span class="flip-separator" aria-hidden="true">:</span>${unit(p(m),"MIN.")}<span class="flip-separator" aria-hidden="true">:</span>${unit(p(s),"SEK.")}</span>`;}
+let administratorStatus=null;
+async function isAdministrator(artworkId){
+ if(administratorStatus!==null)return administratorStatus;
+ try{
+  const response=await fetch("https://ocmgnflwxkykqsaoexrw.supabase.co/functions/v1/smaczki-ip-view",{
+   method:"POST",
+   headers:{"Content-Type":"application/json","apikey":"sb_publishable_lMhqr6aGQSElQ2VYABkX5A_mXTi1Zkf"},
+   body:JSON.stringify({artworkId})
+  });
+  if(!response.ok)return false;
+  const result=await response.json();
+  administratorStatus=result.isOwner===true;
+  return administratorStatus;
+ }catch(error){console.warn("Nie udało się rozpoznać administratora:",error);return false;}
+}
 let countdownTimer=null,refreshTimer=null;
 async function loadGallery(){
  const gallery=document.getElementById("gallery");
@@ -371,7 +386,8 @@ async function render(artworks){
  const current=live[0]||null;
  let a=current,requiresReaction=false;
  const lastSeenId=localStorage.getItem("smaczki24h-last-seen-artwork");
- if(current&&lastSeenId&&lastSeenId!==String(current.id)&&engagementClient){
+ const adminView=current?await isAdministrator(current.id):false;
+ if(current&&!adminView&&lastSeenId&&lastSeenId!==String(current.id)&&engagementClient){
   const previous=live.find(item=>String(item.id)===lastSeenId);
   if(previous){
    const {data,error}=await engagementClient.from("artwork_reactions").select("reaction")
