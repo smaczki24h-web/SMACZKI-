@@ -47,15 +47,24 @@ function render(artworks){
 updateLuckyNumber();setInterval(updateLuckyNumber,30000);loadGallery();refreshTimer=setInterval(loadGallery,60000);
 
 
-// Wejście do galerii po potwierdzeniu pełnoletności — animowane odsłonięcie kolekcji.
+// Przewrócenie strony po kliknięciu KLIK i odsłonięcie galerii.
 document.addEventListener("DOMContentLoaded",()=>{
  const entry=document.getElementById("age-entry");
  const gallery=document.getElementById("galeria");
  if(!entry||!gallery)return;
  entry.addEventListener("click",()=>{
-  if(document.body.classList.contains("age-confirmed"))return;
-  document.body.classList.add("age-confirmed");
+  if(document.body.classList.contains("age-turning")||document.body.classList.contains("age-confirmed"))return;
+  const sheet=document.createElement("div");
+  sheet.className="page-turn-sheet";
+  sheet.setAttribute("aria-hidden","true");
+  document.body.appendChild(sheet);
+  document.body.classList.add("age-turning");
   entry.setAttribute("aria-pressed","true");
-  window.setTimeout(()=>gallery.scrollIntoView({behavior:"smooth",block:"start"}),180);
+  window.setTimeout(()=>{
+   document.body.classList.remove("age-turning");
+   document.body.classList.add("age-confirmed");
+   sheet.remove();
+   gallery.scrollIntoView({behavior:"smooth",block:"start"});
+  },900);
  });
 });
