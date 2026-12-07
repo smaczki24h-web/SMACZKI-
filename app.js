@@ -79,6 +79,53 @@ document.addEventListener("submit",async event=>{
  await refreshEngagement(box);
 });
 
+let bubbleOcrPromise=null;
+function loadBubbleOcr(){
+ if(window.Tesseract)return Promise.resolve(window.Tesseract);
+ if(bubbleOcrPromise)return bubbleOcrPromise;
+ bubbleOcrPromise=new Promise((resolve,reject)=>{
+  const script=document.createElement("script");
+  script.src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
+  script.onload=()=>window.Tesseract?resolve(window.Tesseract):reject(new Error("Nie udało się uruchomić OCR"));
+  script.onerror=()=>reject(new Error("Nie udało się pobrać modułu odczytu tekstu"));
+  document.head.appendChild(script);
+ });
+ return bubbleOcrPromise;
+}
+async function readBubbleText(button){
+ const wrapper=button.closest(".public-art-image"),img=wrapper?.querySelector(".public-art-photo");
+ const status=wrapper?.querySelector(".bubble-read-status");
+ if(!img||!status)return;
+ if(!img.complete||!img.naturalWidth){status.textContent="Obrazek jeszcze się ładuje.";return;}
+ if(!("speechSynthesis" in window)){status.textContent="Ta przeglądarka nie obsługuje czytania głosowego.";return;}
+ button.disabled=true;status.textContent="Rozpoznaję tekst w dymku…";
+ try{
+  const canvas=document.createElement("canvas");
+  canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
+  const context=canvas.getContext("2d",{willReadFrequently:true});
+  context.drawImage(img,0,0);
+  const Tesseract=await loadBubbleOcr();
+  const result=await Tesseract.recognize(canvas,"pol+eng");
+  const spoken=(result.data?.text||"").replace(/\s+/g," ").trim();
+  if(!spoken){status.textContent="Nie udało się rozpoznać tekstu w dymku.";return;}
+  window.speechSynthesis.cancel();
+  const utterance=new SpeechSynthesisUtterance(spoken);
+  utterance.lang="pl-PL";utterance.rate=.92;utterance.pitch=1;
+  utterance.onend=()=>{status.textContent="Odczyt zakończony.";button.disabled=false;};
+  utterance.onerror=()=>{status.textContent="Nie udało się odtworzyć głosu.";button.disabled=false;};
+  status.textContent="Czytam: "+spoken;
+  window.speechSynthesis.speak(utterance);
+ }catch(error){
+  console.warn("Odczyt dymku nie powiódł się:",error);
+  status.textContent="Nie udało się odczytać dymku. Sprawdź połączenie z internetem.";
+ }finally{
+  if(!window.speechSynthesis?.speaking)button.disabled=false;
+ }
+}
+document.addEventListener("click",event=>{
+ const button=event.target.closest(".read-bubble-button");
+ if(button)readBubbleText(button);
+});
 const countedThisSession=new Set();
 async function updatePublicViewCounter(img){
  const id=img.dataset.artworkId;
@@ -268,7 +315,7 @@ function render(artworks){
  if(!upcoming)updateRepeatNotice();
  if(upcoming){const tick=()=>{const left=new Date(upcoming.publish_at)-Date.now();if(left<=0){clearInterval(countdownTimer);document.getElementById("next-date").innerHTML="Publikacja właśnie trwa…";loadGallery();return;}const second=Math.floor(left/1000);if(lastCountdownSecond!==second){if(lastCountdownSecond!==null)playCountdownTick();lastCountdownSecond=second;}document.getElementById("next-date").innerHTML=countdownMarkup(left);updateRepeatNotice();};tick();countdownTimer=setInterval(tick,1000);}
  const a=current;
- const card=a?'<article class="art-card">'+(a.image_url?'<div class="public-art-image"><img class="public-art-photo" data-artwork-id="'+esc(a.id)+'" loading="lazy" src="'+esc(a.image_url)+'" alt="'+esc(a.title)+'"><div class="public-view-badge" aria-label="Liczba wyświetleń"><svg class="public-view-eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.2 12s3.5-6.2 9.8-6.2 9.8 6.2 9.8 6.2-3.5 6.2-9.8 6.2S2.2 12 2.2 12Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span class="public-view-count">'+(Number(a.views)||0)+'</span></div></div>':'<div class="empty-state">Obraz chwilowo niedostępny</div>')+engagementMarkup(a.id)+'<div class="art-info"><h3>'+esc(a.title)+'</h3>'+(a.description?'<p>'+esc(a.description)+'</p>':'')+'<div class="art-meta"><span>'+dateText(a.publish_at)+'</span></div></div></article>':'<div class="empty-state">Pierwsze Smaczki pojawią się tutaj już wkrótce.</div>';
+ const card=a?'<article class="art-card">'+(a.image_url?'<div class="public-art-image"><img class="public-art-photo" data-artwork-id="'+esc(a.id)+'" loading="lazy" crossorigin="anonymous" src="'+esc(a.image_url)+'" alt="'+esc(a.title)+'"><button class="read-bubble-button" type="button">🔊 ODCZYTAJ DYMek</button><span class="bubble-read-status" role="status" aria-live="polite"></span><div class="public-view-badge" aria-label="Liczba wyświetleń"><svg class="public-view-eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.2 12s3.5-6.2 9.8-6.2 9.8 6.2 9.8 6.2-3.5 6.2-9.8 6.2S2.2 12 2.2 12Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span class="public-view-count">'+(Number(a.views)||0)+'</span></div></div>':'<div class="empty-state">Obraz chwilowo niedostępny</div>')+engagementMarkup(a.id)+'<div class="art-info"><h3>'+esc(a.title)+'</h3>'+(a.description?'<p>'+esc(a.description)+'</p>':'')+'<div class="art-meta"><span>'+dateText(a.publish_at)+'</span></div></div></article>':'<div class="empty-state">Pierwsze Smaczki pojawią się tutaj już wkrótce.</div>';
  document.getElementById("gallery").innerHTML=card;
  document.querySelectorAll(".art-engagement").forEach(box=>refreshEngagement(box));
  document.querySelectorAll(".public-art-photo").forEach(img=>checkArtworkIpView(img));
