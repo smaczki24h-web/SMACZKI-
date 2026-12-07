@@ -888,3 +888,26 @@ body:has(.next-publication) > .masthead .tagline {
   background: transparent !important;
   text-shadow: none !important;
 }
+
+
+/* Powiększone logo — szerokością i skalą dopasowane do sekcji „NASTĘPNA PUBLIKACJA”. */
+body:has(.next-publication) > .masthead .logo {
+  width: min(96vw, 760px) !important;
+  max-height: 36vh !important;
+  margin-bottom: 5px !important;
+}
+body:has(.next-publication) > .masthead .logo img {
+  width: 100% !important;
+  max-height: 36vh !important;
+  height: auto !important;
+  object-fit: contain !important;
+}
+@media (max-width: 600px) {
+  body:has(.next-publication) > .masthead .logo {
+    width: min(96vw, 520px) !important;
+    max-height: 32vh !important;
+  }
+  body:has(.next-publication) > .masthead .logo img {
+    max-height: 32vh !important;
+  }
+}
