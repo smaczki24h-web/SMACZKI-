@@ -96,6 +96,31 @@ async function updatePublicViewCounter(img){
  }catch(error){console.warn("Nie udało się pobrać licznika wyświetleń:",error);}
 }
 
+
+function schedulePuzzleEffect(img,wrapper){
+ if(wrapper.dataset.puzzleScheduled==="1")return;
+ wrapper.dataset.puzzleScheduled="1";
+ window.setTimeout(()=>{
+  if(!img.isConnected||!img.naturalWidth)return;
+  const overlay=document.createElement("div");
+  overlay.className="artwork-puzzle";
+  overlay.setAttribute("aria-label","Obrazek zamieniony w układankę z 16 elementów");
+  overlay.setAttribute("role","img");
+  for(let row=0;row<4;row++){
+   for(let col=0;col<4;col++){
+    const piece=document.createElement("span");
+    piece.className="puzzle-piece";
+    piece.style.backgroundImage='url("'+img.currentSrc.replace(/["\\]/g,"\\async function checkArtworkIpView(img){")+'")';
+    piece.style.backgroundPosition=(col/3*100)+"% "+(row/3*100)+"%";
+    piece.style.setProperty("--piece-index",String(row*4+col));
+    overlay.appendChild(piece);
+   }
+  }
+  wrapper.appendChild(overlay);
+  wrapper.classList.add("is-puzzle");
+ },7000);
+}
+
 async function checkArtworkIpView(img){
  const wrapper=img.closest(".public-art-image");
  if(!wrapper)return;
@@ -113,6 +138,7 @@ async function checkArtworkIpView(img){
    wrapper.insertAdjacentHTML("beforeend",'<div class="ip-repeat-overlay">TEN SMACZEK ZOSTAŁ JUŻ WYŚWIETLONY Z TEGO ADRESU IP</div>');
   }
   img.style.visibility="visible";
+  schedulePuzzleEffect(img,wrapper);
   if(img.complete&&img.naturalWidth)updatePublicViewCounter(img);
   else img.addEventListener("load",()=>updatePublicViewCounter(img),{once:true});
  }catch(error){
