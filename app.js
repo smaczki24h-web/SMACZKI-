@@ -44,7 +44,7 @@ function render(artworks){
  document.getElementById("gallery").innerHTML=card;
  document.querySelectorAll(".public-art-photo").forEach(img=>{const run=()=>updatePublicViewCounter(img);if(img.complete&&img.naturalWidth)run();else img.addEventListener("load",run,{once:true});});
 }
-updateLuckyNumber();setInterval(updateLuckyNumber,30000);loadGallery();refreshTimer=setInterval(loadGallery,60000);
+updateLuckyNumber();setInterval(updateLuckyNumber,30000);loadGallery();refreshTimer=setInterval(loadGallery,1000);
 
 
 // Przewrócenie strony po kliknięciu KLIK i odsłonięcie galerii.
