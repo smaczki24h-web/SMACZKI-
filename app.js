@@ -116,7 +116,7 @@ function render(artworks){
  document.getElementById("gallery").innerHTML=card;\n document.querySelectorAll(".art-engagement").forEach(box=>refreshEngagement(box));
  document.querySelectorAll(".public-art-photo").forEach(img=>{const run=()=>updatePublicViewCounter(img);if(img.complete&&img.naturalWidth)run();else img.addEventListener("load",run,{once:true});});
 }
-updateLuckyNumber();setInterval(updateLuckyNumber,30000);loadGallery();refreshTimer=setInterval(()=>{if(!document.activeElement?.closest(".comment-form"))loadGallery();},15000);
+updateLuckyNumber();setInterval(updateLuckyNumber,30000);loadGallery();refreshTimer=setInterval(()=>{if(!document.activeElement?.closest(".comment-form")&&!document.querySelector(".comment-panel:not([hidden])"))loadGallery();},15000);
 
 
 // Przewrócenie strony po kliknięciu KLIK i odsłonięcie galerii.
