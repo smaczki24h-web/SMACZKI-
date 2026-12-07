@@ -7,6 +7,50 @@ function getVisitorId(){
  if(!id){id=crypto.randomUUID();localStorage.setItem(key,id);}
  return id;
 }
+let artworkCacheDbPromise=null;
+function openArtworkCache(){
+ if(!("indexedDB" in window))return Promise.reject(new Error("IndexedDB unavailable"));
+ if(!artworkCacheDbPromise){
+  artworkCacheDbPromise=new Promise((resolve,reject)=>{
+   const request=indexedDB.open("smaczki24h-artwork-cache",1);
+   request.onupgradeneeded=()=>{if(!request.result.objectStoreNames.contains("images"))request.result.createObjectStore("images");};
+   request.onsuccess=()=>resolve(request.result);
+   request.onerror=()=>reject(request.error);
+  });
+ }
+ return artworkCacheDbPromise;
+}
+async function cacheArtworkImage(img){
+ try{
+  const id=img.dataset.artworkId;
+  if(!id)return;
+  const response=await fetch(img.currentSrc||img.src,{mode:"cors",cache:"force-cache"});
+  if(!response.ok)return;
+  const blob=await response.blob();
+  const db=await openArtworkCache();
+  await new Promise((resolve,reject)=>{
+   const tx=db.transaction("images","readwrite");
+   tx.objectStore("images").put(blob,id);
+   tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);
+  });
+ }catch(error){console.warn("Nie udało się zapisać kopii obrazka do pamięci przeglądarki:",error);}
+}
+async function getCachedArtwork(id){
+ try{
+  const raw=localStorage.getItem("smaczki24h-last-seen-artwork-data");
+  if(!raw)return null;
+  const metadata=JSON.parse(raw);
+  if(String(metadata.id)!==String(id))return null;
+  const db=await openArtworkCache();
+  const blob=await new Promise((resolve,reject)=>{
+   const request=db.transaction("images","readonly").objectStore("images").get(id);
+   request.onsuccess=()=>resolve(request.result||null);
+   request.onerror=()=>reject(request.error);
+  });
+  metadata.image_url=blob?URL.createObjectURL(blob):null;
+  return metadata;
+ }catch(error){console.warn("Nie udało się odczytać kopii poprzedniego Smaczka:",error);return null;}
+}
 function engagementMarkup(artworkId){
  return '<div class="art-engagement" data-artwork-id="'+esc(artworkId)+'">'+
   '<div class="engagement-actions">'+
@@ -285,8 +329,8 @@ async function checkArtworkIpView(img){
   }
   localStorage.setItem("smaczki24h-last-seen-artwork",img.dataset.artworkId);
   img.style.visibility="visible";
-  if(img.complete&&img.naturalWidth){updatePublicViewCounter(img);startChillMusic();}
-  else img.addEventListener("load",()=>{updatePublicViewCounter(img);startChillMusic();},{once:true});
+  if(img.complete&&img.naturalWidth){updatePublicViewCounter(img);startChillMusic();cacheArtworkImage(img);}
+  else img.addEventListener("load",()=>{updatePublicViewCounter(img);startChillMusic();cacheArtworkImage(img);},{once:true});
  }catch(error){
   console.warn("Nie udało się zweryfikować limitu wyświetleń:",error);
   wrapper.classList.add("ip-view-error");
@@ -323,7 +367,9 @@ async function render(artworks){
     .eq("artwork_id",lastSeenId).eq("visitor_id",getVisitorId()).maybeSingle();
    if(error||!data){a=previous;requiresReaction=true;}
   }else{
-   localStorage.removeItem("smaczki24h-last-seen-artwork");
+   const cached=await getCachedArtwork(lastSeenId);
+   if(cached){a=cached;requiresReaction=true;}
+   else localStorage.removeItem("smaczki24h-last-seen-artwork");
   }
  }
  if(countdownTimer)clearInterval(countdownTimer);
@@ -332,6 +378,11 @@ async function render(artworks){
  document.getElementById("next-date").hidden=!upcoming;
  if(!upcoming)updateRepeatNotice();
  if(upcoming){const tick=()=>{const left=new Date(upcoming.publish_at)-Date.now();if(left<=0){clearInterval(countdownTimer);document.getElementById("next-date").innerHTML="Publikacja właśnie trwa…";loadGallery();return;}const second=Math.floor(left/1000);if(lastCountdownSecond!==second){lastCountdownSecond=second;}document.getElementById("next-date").innerHTML=countdownMarkup(left);updateRepeatNotice();};tick();countdownTimer=setInterval(tick,1000);}
+ if(a&&!requiresReaction){
+  localStorage.setItem("smaczki24h-last-seen-artwork-data",JSON.stringify({
+   id:a.id,title:a.title||"",description:a.description||"",publish_at:a.publish_at,views:Number(a.views)||0
+  }));
+ }
  const galleryRoot=document.getElementById("gallery");
  // Nie przebudowuj DOM, jeśli nadal jest ten sam obraz i ten sam stan blokady.
  const existingImage=galleryRoot.querySelector(".public-art-photo");
