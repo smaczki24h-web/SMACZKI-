@@ -151,3 +151,20 @@ document.addEventListener("DOMContentLoaded",()=>{
   },900);
  });
 });
+
+// Ochrona obrazu przed prostym kopiowaniem i zapisem z menu kontekstowego.
+// To utrudnienie dla zwykłego użytkownika, nie zabezpieczenie przed zrzutami ekranu.
+document.addEventListener("contextmenu",event=>{
+ if(event.target.closest(".public-art-image,.public-art-photo"))event.preventDefault();
+});
+document.addEventListener("dragstart",event=>{
+ if(event.target.closest(".public-art-image,.public-art-photo"))event.preventDefault();
+});
+document.addEventListener("copy",event=>{
+ if(window.getSelection()?.anchorNode?.parentElement?.closest(".public-art-image,.public-art-photo"))event.preventDefault();
+});
+document.addEventListener("keydown",event=>{
+ const key=event.key.toLowerCase(),modifier=event.ctrlKey||event.metaKey;
+ if(modifier&&["s","u","p"].includes(key)){event.preventDefault();return;}
+ if(modifier&&key==="c"&&window.getSelection()?.anchorNode?.parentElement?.closest(".public-art-image,.public-art-photo"))event.preventDefault();
+});
