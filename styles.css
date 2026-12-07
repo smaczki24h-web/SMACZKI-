@@ -1197,3 +1197,24 @@ body.age-confirmed .gallery .comments-panel{max-height:23svh;overflow:auto;paddi
 .public-art-image.ip-view-error{min-height:180px;display:grid;place-items:center}
 .public-art-image.ip-view-error .ip-repeat-overlay{position:static;margin:18px}
 @media(prefers-reduced-motion:reduce){.public-art-image.is-ip-restricted:after{animation:none}}
+
+/* Po 7 sekundach obraz zmienia się w układankę z 16 elementów. */
+.public-art-image.is-puzzle .public-art-photo{opacity:0}
+.artwork-puzzle{
+ position:absolute;z-index:2;inset:0;
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+ grid-template-rows:repeat(4,minmax(0,1fr));
+ gap:3px;padding:3px;overflow:hidden;background:#17130f;
+}
+.puzzle-piece{
+ display:block;min-width:0;min-height:0;
+ background-repeat:no-repeat;background-size:400% 400%;
+ border:1px solid #e8dfcb;border-radius:3px;
+ box-shadow:0 2px 5px #0009,inset 0 0 0 1px #0005;
+ transform:translate(calc((var(--piece-index) % 3 - 1)*1px),calc((var(--piece-index) % 2)*1px));
+ transition:transform .35s ease,filter .35s ease;
+}
+.public-art-image.is-puzzle .puzzle-piece:nth-child(3n){transform:translate(2px,-1px) rotate(.35deg)}
+.public-art-image.is-puzzle .puzzle-piece:nth-child(4n){transform:translate(-1px,2px) rotate(-.35deg)}
+.public-art-image.is-ip-restricted.is-puzzle .puzzle-piece{filter:grayscale(1) contrast(1.12) brightness(.78)}
+@media(prefers-reduced-motion:reduce){.puzzle-piece{transition:none}}
