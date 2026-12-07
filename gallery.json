@@ -8,6 +8,15 @@
       "image_path": "gallery/c28e9cc3-fa13-4518-bac5-f32b9754b5d6.png",
       "publish_at": "2026-12-06T20:21:00.000Z",
       "views": 0
+    },
+    {
+      "id": "a6747e7c-cb54-47c0-aa97-196ffa5b38d2",
+      "title": "2",
+      "description": "Jabloń i ja",
+      "image_url": "https://raw.githubusercontent.com/smaczki24h-web/SMACZKI-/main/gallery/a6747e7c-cb54-47c0-aa97-196ffa5b38d2.png",
+      "image_path": "gallery/a6747e7c-cb54-47c0-aa97-196ffa5b38d2.png",
+      "publish_at": "2026-12-07T00:45:00.000Z",
+      "views": 0
     }
   ]
 }
