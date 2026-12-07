@@ -106,7 +106,7 @@ function makePuzzle(img,wrapper){
  overlay.setAttribute("aria-label","Obrazek rozrzucony na 16 pomieszanych elementów.");
  const instruction=document.createElement("div");
  instruction.className="puzzle-instruction";
- instruction.textContent="SMACZEK ROZBITTY NA POMIESZANE ELEMENTY";
+ instruction.textContent="SMACZEK ROZBITY NA POMIESZANE ELEMENTY";
  overlay.appendChild(instruction);
  const grid=document.createElement("div");
  grid.className="puzzle-grid";
@@ -130,10 +130,15 @@ function makePuzzle(img,wrapper){
  wrapper.appendChild(overlay);
  wrapper.classList.add("is-puzzle");
 }
-function schedulePuzzleEffect(img,wrapper){
- if(wrapper.dataset.puzzleScheduled==="1")return;
- wrapper.dataset.puzzleScheduled="1";
- window.setTimeout(()=>makePuzzle(img,wrapper),7000);
+let upcomingPublicationAt=null;
+function updateRepeatNotice(){
+ document.querySelectorAll(".ip-repeat-overlay").forEach(notice=>{
+  if(upcomingPublicationAt&&upcomingPublicationAt>Date.now()){
+   notice.innerHTML='<strong>NASTĘPNY SMACZEK</strong><span class="repeat-countdown">'+countdownMarkup(upcomingPublicationAt-Date.now())+'</span>';
+  }else{
+   notice.innerHTML='<strong>NASTĘPNY SMACZEK WKRÓTCE...</strong>';
+  }
+ });
 }
 async function checkArtworkIpView(img){
  const wrapper=img.closest(".public-art-image");
@@ -149,10 +154,10 @@ async function checkArtworkIpView(img){
   const result=await response.json();
   if(result.firstView!==true){
    wrapper.classList.add("is-ip-restricted");
-   wrapper.insertAdjacentHTML("beforeend",'<div class="ip-repeat-overlay">TEN SMACZEK ZOSTAŁ JUŻ WYŚWIETLONY Z TEGO ADRESU IP</div>');
+   wrapper.insertAdjacentHTML("beforeend",'<div class="ip-repeat-overlay" role="status"></div>');
+   updateRepeatNotice();
   }
   img.style.visibility="visible";
-  schedulePuzzleEffect(img,wrapper);
   if(img.complete&&img.naturalWidth)updatePublicViewCounter(img);
   else img.addEventListener("load",()=>updatePublicViewCounter(img),{once:true});
  }catch(error){
@@ -179,13 +184,15 @@ async function loadGallery(){
 }
 function render(artworks){
  const now=Date.now(),upcoming=artworks.filter(a=>new Date(a.publish_at).getTime()>now).sort((a,b)=>new Date(a.publish_at)-new Date(b.publish_at))[0]||null;
+ upcomingPublicationAt=upcoming?new Date(upcoming.publish_at).getTime():null;
  const live=artworks.filter(a=>new Date(a.publish_at).getTime()<=now).sort((a,b)=>new Date(b.publish_at)-new Date(a.publish_at));
  const current=live[0]||null;
  if(countdownTimer)clearInterval(countdownTimer);
  document.getElementById("next-title").innerHTML='<span class="headline-line">Następny SMACZEK</span><span class="headline-line">wkrótce</span>';
  document.getElementById("next-detail").textContent=upcoming?dateText(upcoming.publish_at):(current?"NASTĘPNY SMACZEK WKRÓTCE...":"NASTĘPNY SMACZEK WKRÓTCE...");
  document.getElementById("next-date").hidden=!upcoming;
- if(upcoming){const tick=()=>{const left=new Date(upcoming.publish_at)-Date.now();if(left<=0){clearInterval(countdownTimer);document.getElementById("next-date").innerHTML="Publikacja właśnie trwa…";loadGallery();return;}document.getElementById("next-date").innerHTML=countdownMarkup(left);};tick();countdownTimer=setInterval(tick,1000);}
+ if(!upcoming)updateRepeatNotice();
+ if(upcoming){const tick=()=>{const left=new Date(upcoming.publish_at)-Date.now();if(left<=0){clearInterval(countdownTimer);document.getElementById("next-date").innerHTML="Publikacja właśnie trwa…";loadGallery();return;}document.getElementById("next-date").innerHTML=countdownMarkup(left);updateRepeatNotice();};tick();countdownTimer=setInterval(tick,1000);}
  const a=current;
  const card=a?'<article class="art-card">'+(a.image_url?'<div class="public-art-image"><img class="public-art-photo" data-artwork-id="'+esc(a.id)+'" loading="lazy" src="'+esc(a.image_url)+'" alt="'+esc(a.title)+'"><div class="public-view-badge" aria-label="Liczba wyświetleń"><svg class="public-view-eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.2 12s3.5-6.2 9.8-6.2 9.8 6.2 9.8 6.2-3.5 6.2-9.8 6.2S2.2 12 2.2 12Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span class="public-view-count">'+(Number(a.views)||0)+'</span></div></div>':'<div class="empty-state">Obraz chwilowo niedostępny</div>')+engagementMarkup(a.id)+'<div class="art-info"><h3>'+esc(a.title)+'</h3>'+(a.description?'<p>'+esc(a.description)+'</p>':'')+'<div class="art-meta"><span>'+dateText(a.publish_at)+'</span></div></div></article>':'<div class="empty-state">Pierwsze Smaczki pojawią się tutaj już wkrótce.</div>';
  document.getElementById("gallery").innerHTML=card;
