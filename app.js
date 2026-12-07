@@ -144,6 +144,14 @@ async function checkArtworkIpView(img){
  const wrapper=img.closest(".public-art-image");
  if(!wrapper)return;
  img.style.visibility="hidden";
+ const restrictImage=()=>{
+  if(!img.isConnected)return;
+  wrapper.classList.add("is-ip-restricted");
+  if(!wrapper.querySelector(".ip-repeat-overlay")){
+   wrapper.insertAdjacentHTML("beforeend",'<div class="ip-repeat-overlay" role="status"></div>');
+  }
+  updateRepeatNotice();
+ };
  try{
   const response=await fetch("https://ocmgnflwxkykqsaoexrw.supabase.co/functions/v1/smaczki-ip-view",{
    method:"POST",
@@ -152,10 +160,13 @@ async function checkArtworkIpView(img){
   });
   if(!response.ok)throw new Error("Weryfikacja adresu IP nie powiodła się");
   const result=await response.json();
-  if(result.firstView!==true){
-   wrapper.classList.add("is-ip-restricted");
-   wrapper.insertAdjacentHTML("beforeend",'<div class="ip-repeat-overlay" role="status"></div>');
-   updateRepeatNotice();
+  const expiresAt=Date.parse(result.expiresAt);
+  if(!Number.isFinite(expiresAt))throw new Error("Nieprawidłowy termin wygaśnięcia dostępu");
+  const remainingMs=expiresAt-Date.now();
+  if(remainingMs<=0){
+   restrictImage();
+  }else{
+   window.setTimeout(restrictImage,remainingMs);
   }
   img.style.visibility="visible";
   if(img.complete&&img.naturalWidth)updatePublicViewCounter(img);
