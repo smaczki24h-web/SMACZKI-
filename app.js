@@ -311,18 +311,7 @@ async function checkArtworkIpView(img){
   if(!img.isConnected)return;
   if(viewCount>=4)wrapper.classList.add("is-ip-grayscale");
   if(viewCount>=5){
-   wrapper.classList.add("is-bitten");
-   if(!wrapper.querySelector(".artwork-bite-marks")){
-    wrapper.insertAdjacentHTML("beforeend",'<div class="artwork-bite-marks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>');
-   }
-  }
-  if(viewCount>=6){
-   wrapper.classList.add("is-ip-restricted");
-   stopChillMusic();
-   if(!wrapper.querySelector(".ip-repeat-overlay")){
-    wrapper.insertAdjacentHTML("beforeend",'<div class="ip-repeat-overlay" role="status"></div>');
-   }
-   updateRepeatNotice();
+   wrapper.classList.add("is-torn");
   }
  };
  try{
