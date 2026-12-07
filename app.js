@@ -329,8 +329,12 @@ async function checkArtworkIpView(img){
   else applyViewStage(viewCount);
   localStorage.setItem("smaczki24h-last-seen-artwork",img.dataset.artworkId);
   img.style.visibility="visible";
-  if(img.complete&&img.naturalWidth){updatePublicViewCounter(img);if(isOwner||viewCount<6)startChillMusic();cacheArtworkImage(img);}
-  else img.addEventListener("load",()=>{updatePublicViewCounter(img);if(isOwner||viewCount<6)startChillMusic();cacheArtworkImage(img);},{once:true});
+  // Rejestruj odsłonę w liczniku oka w tym samym momencie co odsłonę IP,
+  // niezależnie od tego, czy przeglądarka zdążyła już pobrać obraz (lazy loading).
+  await updatePublicViewCounter(img);
+  const onImageReady=()=>{if(isOwner||viewCount<6)startChillMusic();cacheArtworkImage(img);};
+  if(img.complete&&img.naturalWidth)onImageReady();
+  else img.addEventListener("load",onImageReady,{once:true});
  }catch(error){
   console.warn("Nie udało się zweryfikować limitu wyświetleń:",error);
   wrapper.classList.add("ip-view-error");
