@@ -1254,3 +1254,7 @@ body.age-confirmed .gallery .comments-panel{max-height:23svh;overflow:auto;paddi
 }
 .public-art-image.is-ip-restricted.is-puzzle .puzzle-piece{filter:grayscale(1) contrast(1.12) brightness(.78)}
 @media(prefers-reduced-motion:reduce){.puzzle-piece{transition:none}}
+
+/* Kafelki są wyłącznie dekoracyjne — nie można ich zaznaczać ani układać. */
+.artwork-puzzle,.artwork-puzzle *{pointer-events:none!important;user-select:none!important;-webkit-user-select:none!important}
+.puzzle-piece{cursor:default!important}
