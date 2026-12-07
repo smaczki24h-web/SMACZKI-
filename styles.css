@@ -228,3 +228,116 @@
 
 /* Administrator: historia odsłon */
 .view-events-table{width:100%;border-collapse:collapse;font-size:.86rem;margin:14px 0}.view-events-table th,.view-events-table td{text-align:left;padding:10px;border-bottom:1px solid #ffffff22;vertical-align:top}.view-events-table th{color:#d8b77b}.view-events-table td{overflow-wrap:anywhere;max-width:260px}
+
+
+/* SMACZKI24h: pełnoekranowy ekran odliczania do publikacji */
+body:has(.next-publication) {
+  min-height: 100svh;
+  overflow-x: hidden;
+}
+.masthead,
+.gallery-section,
+footer {
+  display: none !important;
+}
+main {
+  min-height: 100svh;
+  width: 100%;
+}
+.next-publication {
+  width: 100%;
+  min-height: 100svh !important;
+  padding: clamp(28px, 6vh, 72px) clamp(16px, 5vw, 64px) !important;
+  border: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 3vh, 34px);
+  background:
+    radial-gradient(ellipse at 50% 44%, #332a245c 0%, #11100d35 38%, transparent 72%),
+    #050505;
+}
+.publication-topline {
+  width: min(100%, 1200px);
+  min-height: 70px;
+}
+.next-publication h1#next-title {
+  width: 100%;
+  margin: 0 auto;
+  font-size: clamp(42px, 8vw, 108px);
+  line-height: 1.12;
+}
+.next-publication > p {
+  max-width: 900px;
+  margin: 0 auto;
+  font-size: clamp(18px, 2.5vw, 28px);
+}
+.next-publication .countdown:not([hidden]) {
+  width: min(100%, 1120px);
+  margin: clamp(18px, 4vh, 44px) auto 0;
+  gap: 18px;
+}
+.flip-prefix {
+  font-size: clamp(12px, 1.6vw, 17px);
+}
+.flip-clock {
+  gap: clamp(8px, 2vw, 22px);
+  flex-wrap: nowrap;
+}
+.flip-unit {
+  gap: 12px;
+}
+.flip-digit {
+  width: clamp(34px, 7vw, 82px);
+  height: clamp(54px, 10vw, 112px);
+  border-radius: 8px;
+  font-size: clamp(34px, 6.5vw, 76px);
+}
+.flip-digits {
+  gap: clamp(3px, .6vw, 7px);
+}
+.flip-label {
+  font-size: clamp(9px, 1.1vw, 13px);
+}
+.flip-separator {
+  padding-top: clamp(12px, 2vw, 24px);
+  font-size: clamp(28px, 5vw, 54px);
+}
+@media (max-width: 600px) {
+  .next-publication {
+    padding: 28px 12px !important;
+    gap: 18px;
+  }
+  .publication-topline {
+    padding-right: 122px;
+  }
+  .next-publication h1#next-title {
+    font-size: clamp(35px, 10vw, 58px);
+  }
+  .flip-clock {
+    gap: 3px;
+  }
+  .flip-digit {
+    width: clamp(21px, 6.2vw, 34px);
+    height: clamp(38px, 11vw, 52px);
+    font-size: clamp(21px, 6vw, 32px);
+  }
+  .flip-digits { gap: 2px; }
+  .flip-separator {
+    padding-top: 9px;
+    font-size: clamp(18px, 5vw, 26px);
+  }
+  .flip-label {
+    font-size: 7px;
+    letter-spacing: .06em;
+  }
+}
+@media (max-width: 360px) {
+  .flip-clock { gap: 2px; }
+  .flip-digit {
+    width: 20px;
+    height: 36px;
+    font-size: 20px;
+  }
+  .flip-label { font-size: 6px; }
+}
