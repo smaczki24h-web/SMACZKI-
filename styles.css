@@ -785,3 +785,35 @@ body.age-confirmed .gallery>.empty-state{
   body.age-confirmed .gallery-section>h2{font-size:23px}
   body.age-confirmed .gallery .art-info{padding:4px 6px}
 }
+
+
+/* Logo bez widocznej ramki — jego poświata przechodzi płynnie w tło strony. */
+body:has(.next-publication) > .masthead{
+  background:transparent!important;
+  isolation:isolate;
+}
+body:has(.next-publication) > .masthead:before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:-35px -12vw -25px;
+  width:auto;
+  height:auto;
+  filter:blur(34px);
+  transform:none;
+  background:
+    radial-gradient(ellipse at 50% 45%,rgba(116,99,70,.20) 0%,rgba(65,57,43,.13) 38%,transparent 73%);
+}
+body:has(.next-publication) > .masthead:after{
+  content:none;
+}
+body:has(.next-publication) > .masthead .logo{
+  background:transparent!important;
+  -webkit-mask-image:radial-gradient(ellipse at center,#000 48%,rgba(0,0,0,.94) 61%,rgba(0,0,0,.55) 78%,transparent 100%)!important;
+  mask-image:radial-gradient(ellipse at center,#000 48%,rgba(0,0,0,.94) 61%,rgba(0,0,0,.55) 78%,transparent 100%)!important;
+}
+body:has(.next-publication) > .masthead .logo img{
+  mix-blend-mode:screen!important;
+  filter:brightness(1.08) contrast(1.04) drop-shadow(0 8px 24px rgba(190,166,120,.16))!important;
+  background:transparent!important;
+}
