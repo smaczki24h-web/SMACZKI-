@@ -100,14 +100,13 @@ async function updatePublicViewCounter(img){
 function makePuzzle(img,wrapper){
  if(!img.isConnected||!img.naturalWidth)return;
  wrapper.querySelector(".artwork-puzzle")?.remove();
- wrapper.classList.remove("is-grayscale-reveal");
  const overlay=document.createElement("div");
  overlay.className="artwork-puzzle";
- overlay.setAttribute("role","group");
- overlay.setAttribute("aria-label","Ułóż obrazek z 16 elementów. Dotknij dwóch elementów, aby zamienić je miejscami.");
+ overlay.setAttribute("role","img");
+ overlay.setAttribute("aria-label","Obrazek rozrzucony na 16 pomieszanych elementów.");
  const instruction=document.createElement("div");
  instruction.className="puzzle-instruction";
- instruction.textContent="UŁÓŻ PUZZLE — DOTKNIJ DWÓCH KAFELKÓW, ABY JE ZAMIENIĆ";
+ instruction.textContent="SMACZEK ROZBITTY NA POMIESZANE ELEMENTY";
  overlay.appendChild(instruction);
  const grid=document.createElement("div");
  grid.className="puzzle-grid";
@@ -120,61 +119,12 @@ function makePuzzle(img,wrapper){
  if(pieces.every((value,index)=>value===index)){
   [pieces[0],pieces[1]]=[pieces[1],pieces[0]];
  }
- let selected=null;
- const status=document.createElement("div");
- status.className="puzzle-status";
- status.setAttribute("aria-live","polite");
- status.textContent="Ułóż wszystkie 16 elementów.";
- overlay.appendChild(status);
- function updatePiece(piece,index){
-  const source=Number(piece.dataset.tileIndex);
-  piece.style.backgroundPosition=((source%4)/3*100)+"% "+(Math.floor(source/4)/3*100)+"%";
-  piece.setAttribute("aria-label","Element "+(source+1)+" z 16, pozycja "+(index+1));
- }
- function handlePiece(piece){
-  if(selected===null){
-   selected=piece;
-   piece.classList.add("is-selected");
-   status.textContent="Wybierz drugi element, aby zamienić miejscami.";
-   return;
-  }
-  if(selected===piece){
-   selected.classList.remove("is-selected");
-   selected=null;
-   status.textContent="Wybierz pierwszy element.";
-   return;
-  }
-  const first=selected;
-  const firstIndex=Number(first.dataset.tileIndex);
-  const secondIndex=Number(piece.dataset.tileIndex);
-  first.dataset.tileIndex=String(secondIndex);
-  piece.dataset.tileIndex=String(firstIndex);
-  first.classList.remove("is-selected");
-  selected=null;
-  updatePiece(first,Array.from(grid.children).indexOf(first));
-  updatePiece(piece,Array.from(grid.children).indexOf(piece));
-  if(Array.from(grid.children).every((node,index)=>Number(node.dataset.tileIndex)===index)){
-   status.textContent="BRAWO! Odsłaniam obrazek na 10 sekund.";
-   overlay.remove();
-   wrapper.classList.remove("is-puzzle");
-   wrapper.classList.add("is-grayscale-reveal");
-   window.setTimeout(()=>{
-    if(!img.isConnected)return;
-    wrapper.classList.remove("is-grayscale-reveal");
-    makePuzzle(img,wrapper);
-   },10000);
-  }else{
-   status.textContent="Dobrze! Kontynuuj układanie.";
-  }
- }
- pieces.forEach((source,index)=>{
-  const piece=document.createElement("button");
-  piece.type="button";
+ pieces.forEach((source)=>{
+  const piece=document.createElement("div");
   piece.className="puzzle-piece";
-  piece.dataset.tileIndex=String(source);
+  piece.setAttribute("aria-hidden","true");
   piece.style.backgroundImage='url("'+(img.currentSrc||img.src)+'")';
-  updatePiece(piece,index);
-  piece.addEventListener("click",()=>handlePiece(piece));
+  piece.style.backgroundPosition=((source%4)/3*100)+"% "+(Math.floor(source/4)/3*100)+"%";
   grid.appendChild(piece);
  });
  wrapper.appendChild(overlay);
