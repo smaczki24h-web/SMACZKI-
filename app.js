@@ -1,4 +1,76 @@
 const publicCounterClient=window.supabase?.createClient("https://ocmgnflwxkykqsaoexrw.supabase.co","sb_publishable_lMhqr6aGQSElQ2VYABkX5A_mXTi1Zkf");
+
+const engagementClient=publicCounterClient;
+function getVisitorId(){
+ const key="smaczki24h-visitor-id";
+ let id=localStorage.getItem(key);
+ if(!id){id=crypto.randomUUID();localStorage.setItem(key,id);}
+ return id;
+}
+function engagementMarkup(artworkId){
+ return '<div class="art-engagement" data-artwork-id="'+esc(artworkId)+'">'+
+  '<div class="engagement-actions">'+
+   '<button class="like-button" type="button" aria-label="Polub ten Smaczek"><span class="like-heart" aria-hidden="true">♥</span><span class="like-count" aria-live="polite">…</span></button>'+
+   '<button class="comment-toggle" type="button" aria-expanded="false"><span aria-hidden="true">💬</span> KOMENTARZ DO SMACZKA</button>'+
+  '</div>'+
+  '<section class="comment-panel" hidden>'+
+   '<form class="comment-form">'+
+    '<label>IMIĘ <input name="author_name" type="text" maxlength="40" autocomplete="name" required placeholder="Wpisz swoje imię"></label>'+
+    '<label>KOMENTARZ <textarea name="comment" maxlength="1000" required rows="3" placeholder="Napisz komentarz do Smaczka…"></textarea></label>'+
+    '<button class="comment-submit" type="submit">DODAJ KOMENTARZ</button><p class="comment-status" role="status" aria-live="polite"></p>'+
+   '</form><div class="comments-list" aria-live="polite"></div>'+
+  '</section></div>';
+}
+async function refreshEngagement(container){
+ if(!engagementClient||!container)return;
+ const artworkId=container.dataset.artworkId,visitorId=getVisitorId();
+ const likeCount=container.querySelector(".like-count"),likeButton=container.querySelector(".like-button");
+ const list=container.querySelector(".comments-list");
+ try{
+  const [likes,mine,comments]=await Promise.all([
+   engagementClient.from("artwork_likes").select("id",{count:"exact",head:true}).eq("artwork_id",artworkId),
+   engagementClient.from("artwork_likes").select("id").eq("artwork_id",artworkId).eq("visitor_id",visitorId).maybeSingle(),
+   engagementClient.from("artwork_comments").select("id,author_name,comment,created_at").eq("artwork_id",artworkId).order("created_at",{ascending:false}).limit(30)
+  ]);
+  if(likes.error)throw likes.error;
+  if(likeCount)likeCount.textContent=String(likes.count??0);
+  if(likeButton&&mine.data){likeButton.classList.add("is-liked");likeButton.disabled=true;likeButton.setAttribute("aria-label","Ten Smaczek został już polubiony");}
+  if(comments.error)throw comments.error;
+  if(list)list.innerHTML=(comments.data||[]).map(c=>'<article class="comment-item"><strong>'+esc(c.author_name)+'</strong><p>'+esc(c.comment)+'</p><time>'+dateText(c.created_at)+'</time></article>').join("")||'<p class="no-comments">Jeszcze nie ma komentarzy. Dodaj pierwszy!</p>';
+ }catch(error){console.warn("Nie udało się wczytać polubień lub komentarzy:",error);if(likeCount)likeCount.textContent="—";if(list)list.innerHTML='<p class="no-comments">Nie udało się wczytać komentarzy.</p>';}
+}
+document.addEventListener("click",async event=>{
+ const like=event.target.closest(".like-button");
+ if(like){
+  const box=like.closest(".art-engagement");if(!box||like.disabled)return;
+  like.disabled=true;like.classList.add("like-pending");
+  const {error}=await engagementClient.from("artwork_likes").insert({artwork_id:box.dataset.artworkId,visitor_id:getVisitorId()});
+  like.classList.remove("like-pending");
+  if(error){like.disabled=false;console.warn("Nie udało się zapisać polubienia:",error);return;}
+  like.classList.add("is-liked");like.setAttribute("aria-label","Ten Smaczek został już polubiony");
+  const count=box.querySelector(".like-count");if(count)count.textContent=String((Number(count.textContent)||0)+1);
+ }
+ const toggle=event.target.closest(".comment-toggle");
+ if(toggle){
+  const box=toggle.closest(".art-engagement"),panel=box?.querySelector(".comment-panel");if(!panel)return;
+  panel.hidden=!panel.hidden;toggle.setAttribute("aria-expanded",String(!panel.hidden));
+  if(!panel.hidden)box.querySelector('input[name="author_name"]')?.focus();
+ }
+});
+document.addEventListener("submit",async event=>{
+ const form=event.target.closest(".comment-form");if(!form)return;
+ event.preventDefault();
+ const box=form.closest(".art-engagement"),status=form.querySelector(".comment-status"),button=form.querySelector(".comment-submit");
+ const name=form.elements.author_name.value.trim(),comment=form.elements.comment.value.trim();
+ if(!name||!comment){form.reportValidity();return;}
+ button.disabled=true;status.textContent="Zapisywanie komentarza…";
+ const {error}=await engagementClient.from("artwork_comments").insert({artwork_id:box.dataset.artworkId,visitor_id:getVisitorId(),author_name:name,comment});
+ button.disabled=false;
+ if(error){status.textContent="Nie udało się zapisać komentarza. Spróbuj ponownie.";console.warn(error);return;}
+ form.elements.comment.value="";status.textContent="Dziękujemy! Komentarz został dodany.";
+ await refreshEngagement(box);
+});
+
 const countedThisSession=new Set();
 async function updatePublicViewCounter(img){
  const id=img.dataset.artworkId;
@@ -41,10 +113,10 @@ function render(artworks){
  if(upcoming){const tick=()=>{const left=new Date(upcoming.publish_at)-Date.now();if(left<=0){clearInterval(countdownTimer);document.getElementById("next-date").innerHTML="Publikacja właśnie trwa…";loadGallery();return;}document.getElementById("next-date").innerHTML=countdownMarkup(left);};tick();countdownTimer=setInterval(tick,1000);}
  const a=current;
  const card=a?'<article class="art-card">'+(a.image_url?'<div class="public-art-image"><img class="public-art-photo" data-artwork-id="'+esc(a.id)+'" loading="lazy" src="'+esc(a.image_url)+'" alt="'+esc(a.title)+'"><div class="public-view-badge" aria-label="Liczba wyświetleń"><svg class="public-view-eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.2 12s3.5-6.2 9.8-6.2 9.8 6.2 9.8 6.2-3.5 6.2-9.8 6.2S2.2 12 2.2 12Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span class="public-view-count">'+(Number(a.views)||0)+'</span></div></div>':'<div class="empty-state">Obraz chwilowo niedostępny</div>')+'<div class="art-info"><h3>'+esc(a.title)+'</h3>'+(a.description?'<p>'+esc(a.description)+'</p>':'')+'<div class="art-meta"><span>'+dateText(a.publish_at)+'</span></div></div></article>':'<div class="empty-state">Pierwsze Smaczki pojawią się tutaj już wkrótce.</div>';
- document.getElementById("gallery").innerHTML=card;
+ document.getElementById("gallery").innerHTML=card;\n document.querySelectorAll(".art-engagement").forEach(box=>refreshEngagement(box));
  document.querySelectorAll(".public-art-photo").forEach(img=>{const run=()=>updatePublicViewCounter(img);if(img.complete&&img.naturalWidth)run();else img.addEventListener("load",run,{once:true});});
 }
-updateLuckyNumber();setInterval(updateLuckyNumber,30000);loadGallery();refreshTimer=setInterval(loadGallery,1000);
+updateLuckyNumber();setInterval(updateLuckyNumber,30000);loadGallery();refreshTimer=setInterval(()=>{if(!document.activeElement?.closest(".comment-form"))loadGallery();},15000);
 
 
 // Przewrócenie strony po kliknięciu KLIK i odsłonięcie galerii.
