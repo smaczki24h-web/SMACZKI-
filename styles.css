@@ -1376,3 +1376,30 @@ body.age-confirmed .gallery .public-view-eye{width:17px;height:17px}
 body.age-confirmed .gallery .axe-icon{font-size:19px}
 body.age-confirmed .gallery .reaction-required{margin:4px 0 0;padding:6px 8px;font-size:10px}
 @media(prefers-reduced-motion:reduce){.axe-icon{animation:none!important}}
+
+
+/* Etapy ponownego oglądania tego samego Smaczka przez ten sam adres IP. */
+.public-art-image.is-ip-grayscale .public-art-photo{
+ filter:grayscale(1) contrast(1.08) brightness(.92);
+}
+.public-art-image.is-bitten{overflow:hidden}
+.artwork-bite-marks{
+ position:absolute;z-index:6;top:0;right:0;width:clamp(38px,9vw,76px);height:100%;
+ pointer-events:none;
+}
+.artwork-bite-marks i{
+ position:absolute;right:-12px;display:block;
+ width:clamp(28px,6.2vw,52px);height:clamp(28px,6.2vw,52px);
+ border-radius:50%;background:#080808;
+ box-shadow:inset 4px 0 7px #0009,0 0 2px #000;
+}
+.artwork-bite-marks i:nth-child(1){top:12%}
+.artwork-bite-marks i:nth-child(2){top:34%;right:-18px;width:clamp(35px,7vw,60px);height:clamp(35px,7vw,60px)}
+.artwork-bite-marks i:nth-child(3){top:59%;right:-10px}
+.artwork-bite-marks i:nth-child(4){top:81%;right:-20px;width:clamp(32px,6.5vw,56px);height:clamp(32px,6.5vw,56px)}
+.public-art-image.is-ip-restricted .public-art-photo{filter:grayscale(1) blur(2px) brightness(.48)!important}
+.public-art-image.is-ip-restricted .artwork-bite-marks{display:none}
+.public-art-image.is-ip-restricted .ip-repeat-overlay{
+ inset:0!important;bottom:0!important;display:flex!important;align-items:center;justify-content:center;
+}
+@media(prefers-reduced-motion:reduce){.artwork-bite-marks i{transition:none}}
