@@ -130,6 +130,31 @@ function makePuzzle(img,wrapper){
  wrapper.appendChild(overlay);
  wrapper.classList.add("is-puzzle");
 }
+let countdownAudioContext=null,countdownAudioUnlocked=false,lastCountdownSecond=null;
+function unlockCountdownSound(){
+ if(countdownAudioUnlocked)return;
+ const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+ if(!AudioContextClass)return;
+ try{
+  countdownAudioContext=new AudioContextClass();
+  if(countdownAudioContext.state==="suspended")countdownAudioContext.resume();
+  countdownAudioUnlocked=true;
+ }catch(error){console.warn("Dźwięk zegara jest niedostępny:",error);}
+}
+function playCountdownTick(){
+ if(!countdownAudioUnlocked||!countdownAudioContext)return;
+ try{
+  const oscillator=countdownAudioContext.createOscillator();
+  const gain=countdownAudioContext.createGain();
+  oscillator.type="sine";
+  oscillator.frequency.setValueAtTime(880,countdownAudioContext.currentTime);
+  gain.gain.setValueAtTime(.0001,countdownAudioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(.035,countdownAudioContext.currentTime+.006);
+  gain.gain.exponentialRampToValueAtTime(.0001,countdownAudioContext.currentTime+.055);
+  oscillator.connect(gain);gain.connect(countdownAudioContext.destination);
+  oscillator.start();oscillator.stop(countdownAudioContext.currentTime+.06);
+ }catch(error){console.warn("Nie udało się odtworzyć tykania zegara:",error);}
+}
 let upcomingPublicationAt=null;
 function updateRepeatNotice(){
  document.querySelectorAll(".ip-repeat-overlay").forEach(notice=>{
@@ -203,7 +228,7 @@ function render(artworks){
  document.getElementById("next-detail").textContent=upcoming?dateText(upcoming.publish_at):(current?"NASTĘPNY SMACZEK WKRÓTCE...":"NASTĘPNY SMACZEK WKRÓTCE...");
  document.getElementById("next-date").hidden=!upcoming;
  if(!upcoming)updateRepeatNotice();
- if(upcoming){const tick=()=>{const left=new Date(upcoming.publish_at)-Date.now();if(left<=0){clearInterval(countdownTimer);document.getElementById("next-date").innerHTML="Publikacja właśnie trwa…";loadGallery();return;}document.getElementById("next-date").innerHTML=countdownMarkup(left);updateRepeatNotice();};tick();countdownTimer=setInterval(tick,1000);}
+ if(upcoming){const tick=()=>{const left=new Date(upcoming.publish_at)-Date.now();if(left<=0){clearInterval(countdownTimer);document.getElementById("next-date").innerHTML="Publikacja właśnie trwa…";loadGallery();return;}const second=Math.floor(left/1000);if(lastCountdownSecond!==second){if(lastCountdownSecond!==null)playCountdownTick();lastCountdownSecond=second;}document.getElementById("next-date").innerHTML=countdownMarkup(left);updateRepeatNotice();};tick();countdownTimer=setInterval(tick,1000);}
  const a=current;
  const card=a?'<article class="art-card">'+(a.image_url?'<div class="public-art-image"><img class="public-art-photo" data-artwork-id="'+esc(a.id)+'" loading="lazy" src="'+esc(a.image_url)+'" alt="'+esc(a.title)+'"><div class="public-view-badge" aria-label="Liczba wyświetleń"><svg class="public-view-eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.2 12s3.5-6.2 9.8-6.2 9.8 6.2 9.8 6.2-3.5 6.2-9.8 6.2S2.2 12 2.2 12Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span class="public-view-count">'+(Number(a.views)||0)+'</span></div></div>':'<div class="empty-state">Obraz chwilowo niedostępny</div>')+engagementMarkup(a.id)+'<div class="art-info"><h3>'+esc(a.title)+'</h3>'+(a.description?'<p>'+esc(a.description)+'</p>':'')+'<div class="art-meta"><span>'+dateText(a.publish_at)+'</span></div></div></article>':'<div class="empty-state">Pierwsze Smaczki pojawią się tutaj już wkrótce.</div>';
  document.getElementById("gallery").innerHTML=card;
@@ -219,6 +244,7 @@ document.addEventListener("DOMContentLoaded",()=>{
  const gallery=document.getElementById("galeria");
  if(!entry||!gallery)return;
  entry.addEventListener("click",()=>{
+  unlockCountdownSound();
   if(document.body.classList.contains("age-turning")||document.body.classList.contains("age-confirmed"))return;
   const sheet=document.createElement("div");
   sheet.className="page-turn-sheet";
