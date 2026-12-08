@@ -452,7 +452,7 @@ async function render(artworks){
   }
  }
  if(countdownTimer)clearInterval(countdownTimer);
- document.getElementById("next-title").innerHTML='<span class="headline-line next-bottle-line"><span class="next-word">Następny</span><span class="next-bottle-scene" aria-hidden="true"><span class="next-bottle-spill"></span><img class="next-bottle-image" src="assets/dzika-kaczka-bottle.svg?v=20261208-2" alt=""></span> SMACZEK</span><span class="headline-line">wkrótce</span>';
+ document.getElementById("next-title").innerHTML='<span class="headline-line">Następny SMACZEK</span><span class="headline-line">wkrótce</span>';
  const nextDetail=document.getElementById("next-detail");const publishDate=upcoming?dateText(upcoming.publish_at):"";nextDetail.textContent="";if(publishDate){nextDetail.innerHTML=Array.from(publishDate).map((character,index)=>/\\d/.test(character)?`<span class="publish-date-digit" style="--digit-index:${index}">${character}</span>`:character).join("");}else{nextDetail.textContent=current?"NASTĘPNY SMACZEK WKRÓTCE...":"NASTĘPNY SMACZEK WKRÓTCE...";}nextDetail.dataset.current=publishDate;
  document.getElementById("next-date").hidden=!upcoming;
  if(!upcoming)updateRepeatNotice();
