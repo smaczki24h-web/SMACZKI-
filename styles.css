@@ -2771,3 +2771,15 @@ body:has(.next-publication):not(.age-confirmed)>main>.next-publication>#next-det
     line-height:1.3!important;
   }
 }
+
+/* Usunięcie pozostałości papierowego tła i obramowania z etykiety oraz pola tytułu. */
+body:has(.next-publication) .upcoming-artwork-title-label,
+body:has(.next-publication) .upcoming-artwork-title strong {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  background-blend-mode: normal !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
