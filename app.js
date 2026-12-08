@@ -474,6 +474,31 @@ const card=a?'<article class="art-card">'+(a.image_url?'<div class="public-art-i
  document.querySelectorAll(".art-engagement").forEach(box=>refreshEngagement(box));
  document.querySelectorAll(".public-art-photo").forEach(img=>checkArtworkIpView(img));
 }
+function createLogoCosmos(){
+ const masthead=document.querySelector(".masthead");
+ if(!masthead||masthead.querySelector(".logo-cosmos"))return;
+ const layer=document.createElement("div");
+ layer.className="logo-cosmos";
+ layer.setAttribute("aria-hidden","true");
+ for(let i=0;i<34;i++){
+  const star=document.createElement("i");
+  star.className="cosmos-star";
+  star.style.left=((i*37+11)%97)+"%";
+  star.style.top=((i*53+7)%94)+"%";
+  star.style.setProperty("--twinkle",(2.1+(i%7)*.43)+"s");
+  star.style.setProperty("--delay",(-((i*0.37)%6))+"s");
+  if(i%5===0){star.style.width="3px";star.style.height="3px";}
+  layer.appendChild(star);
+ }
+ for(let i=0;i<8;i++){
+  const planet=document.createElement("i");
+  planet.className="cosmos-planet";
+  planet.style.setProperty("--orbit-delay",(-i*3.7)+"s");
+  layer.appendChild(planet);
+ }
+ masthead.prepend(layer);
+}
+createLogoCosmos();
 updateLuckyNumber();setInterval(updateLuckyNumber,30000);loadGallery();setInterval(()=>document.querySelectorAll(".public-art-photo").forEach(updateArtworkAgeState),30000);refreshTimer=setInterval(()=>{if(!document.activeElement?.closest(".comment-form")&&!document.querySelector(".comment-panel:not([hidden])"))loadGallery();},15000);
 
 
