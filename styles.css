@@ -1948,15 +1948,14 @@ body:has(.next-publication) > .masthead > .daily-curiosity p{
 }
 
 
-/* Miniaturowy wędrowiec z butelką DZIKA KACZKA obok napisu SMACZKI w logo. */
-.masthead>.logo .tiny-walker{
-  display:block;
-  position:absolute;
-  right:8%;
-  bottom:20%;
+/* Miniaturowy wędrowiec z butelką DZIKA KACZKA za słowem ZOSTAJĄ. */
+.masthead>.tagline-first .tiny-walker{
+  display:inline-block;
+  position:relative;
+  vertical-align:middle;
   width:clamp(35px,5.2vw,48px);
   height:clamp(36px,5.4vw,50px);
-  margin:0;
+  margin:0 0 0 6px;
   overflow:visible;
   z-index:3;
   animation:tiny-walker-travel 3.8s ease-in-out infinite;
@@ -1966,24 +1965,22 @@ body:has(.next-publication) > .masthead > .daily-curiosity p{
 .tiny-walker .walker-body{transform-origin:28px 48px;animation:tiny-walker-bob .42s ease-in-out infinite alternate;}
 .tiny-walker .walker-leg-a{transform-origin:22px 39px;animation:tiny-walker-step .42s ease-in-out infinite alternate;}
 .tiny-walker .walker-leg-b{transform-origin:33px 39px;animation:tiny-walker-step .42s ease-in-out infinite alternate-reverse;}
-.tiny-walker .walker-bottle{transform-origin:5px 12px;animation:tiny-walker-bottle 4.2s ease-in-out infinite;}
+.tiny-walker .walker-bottle{transform-origin:5px 12px;animation:tiny-walker-bottle-sway 2.4s ease-in-out infinite;}
 @keyframes tiny-walker-travel{
   0%,100%{translate:0 0;}
   50%{translate:9px 0;}
 }
 @keyframes tiny-walker-bob{from{translate:0 0;}to{translate:0 -1.7px;}}
 @keyframes tiny-walker-step{from{rotate:-19deg;}to{rotate:19deg;}}
-@keyframes tiny-walker-bottle{
-  0%,72%,100%{rotate:0deg;}
-  78%{rotate:32deg;}
-  84%{rotate:48deg;}
-  90%{rotate:12deg;}
+@keyframes tiny-walker-bottle-sway{
+  0%,100%{rotate:-4deg;}
+  50%{rotate:5deg;}
 }
 @media(max-width:600px){
- .masthead>.logo .tiny-walker{width:34px;height:36px;right:6%;bottom:18%;}
+ .masthead>.tagline-first .tiny-walker{width:34px;height:36px;margin-left:3px;}
 }
 @media(prefers-reduced-motion:reduce){
- .masthead>.logo .tiny-walker,
+ .masthead>.tagline-first .tiny-walker,
  .tiny-walker .walker-body,.tiny-walker .walker-leg-a,
  .tiny-walker .walker-leg-b,.tiny-walker .walker-bottle{animation:none!important;}
 }
