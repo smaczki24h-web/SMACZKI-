@@ -395,7 +395,7 @@ async function render(artworks){
  }
  if(countdownTimer)clearInterval(countdownTimer);
  document.getElementById("next-title").innerHTML='<span class="headline-line">Następny SMACZEK</span><span class="headline-line">wkrótce</span>';
- document.getElementById("next-detail").textContent=upcoming?dateText(upcoming.publish_at):(current?"NASTĘPNY SMACZEK WKRÓTCE...":"NASTĘPNY SMACZEK WKRÓTCE...");
+ const nextDetail=document.getElementById("next-detail");const publishDate=upcoming?dateText(upcoming.publish_at):"";nextDetail.textContent=publishDate||(current?"NASTĘPNY SMACZEK WKRÓTCE...":"NASTĘPNY SMACZEK WKRÓTCE...");nextDetail.dataset.current=publishDate;
  document.getElementById("next-date").hidden=!upcoming;
  if(!upcoming)updateRepeatNotice();
  if(upcoming){const tick=()=>{const left=new Date(upcoming.publish_at)-Date.now();if(left<=0){clearInterval(countdownTimer);document.getElementById("next-date").innerHTML="Publikacja właśnie trwa…";loadGallery();return;}const second=Math.floor(left/1000);if(lastCountdownSecond!==second){lastCountdownSecond=second;}document.getElementById("next-date").innerHTML=countdownMarkup(left);updateRepeatNotice();};tick();countdownTimer=setInterval(tick,1000);}
