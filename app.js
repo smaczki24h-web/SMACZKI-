@@ -475,36 +475,6 @@ const card=a?'<article class="art-card">'+(a.image_url?'<div class="public-art-i
  document.querySelectorAll(".public-art-photo").forEach(img=>checkArtworkIpView(img));
 }
 
-function addTinyWalkingMan(){
- const tagline=document.querySelector(".masthead>.tagline-first");
- if(!tagline||tagline.querySelector(".tiny-walker"))return;
- const walker=document.createElement("span");
- walker.className="tiny-walker";
- walker.setAttribute("role","img");
- walker.setAttribute("aria-label","Miniaturowy mężczyzna idący z butelką DZIKA KACZKA");
- walker.innerHTML='<svg viewBox="0 0 58 58" aria-hidden="true" focusable="false">'+
-  '<ellipse cx="27" cy="53" rx="17" ry="3" fill="#000" opacity=".45"/>'+
-  '<g class="walker-body">'+
-   '<path d="M22 25 L16 39 L37 39 L33 24 Z" fill="#25252b" stroke="#b6a58c" stroke-width="1"/>'+
-   '<path d="M20 27 L14 34 L10 31" fill="none" stroke="#d7b18b" stroke-width="3" stroke-linecap="round"/>'+
-   '<path d="M33 27 L39 33" fill="none" stroke="#d7b18b" stroke-width="3" stroke-linecap="round"/>'+
-   '<path d="M22 39 L19 49" fill="none" stroke="#24242a" stroke-width="4" stroke-linecap="round" class="walker-leg walker-leg-a"/>'+
-   '<path d="M33 39 L37 49" fill="none" stroke="#24242a" stroke-width="4" stroke-linecap="round" class="walker-leg walker-leg-b"/>'+
-   '<path d="M15 50 L21 50 M34 50 L41 50" stroke="#a77c51" stroke-width="3" stroke-linecap="round"/>'+
-   '<circle cx="28" cy="17" r="7" fill="#d6aa83"/>'+
-   '<path d="M20 16 Q20 7 29 8 Q37 9 36 16 L33 14 L22 14 Z" fill="#353039" stroke="#c8b99c" stroke-width="1"/>'+
-   '<path d="M21 21 Q28 26 35 21" fill="none" stroke="#68412f" stroke-width="2"/>'+
-   '<path d="M36 29 L42 23" stroke="#d6aa83" stroke-width="3" stroke-linecap="round"/>'+
-   '<g class="walker-bottle" transform="translate(40 10) rotate(12)">'+
-    '<path d="M4 0 H9 V5 L11 8 V25 Q11 28 8 28 H3 Q0 28 0 25 V8 L2 5 V0 Z" fill="#47743c" stroke="#d7c89b" stroke-width="1"/>'+
-    '<rect x="1" y="13" width="9" height="9" rx="1" fill="#f1dfb5"/>'+
-    '<text x="5.5" y="17" text-anchor="middle" font-size="2.8" font-weight="bold" fill="#402b1d">DZIKA</text>'+
-    '<text x="5.5" y="20.5" text-anchor="middle" font-size="2.6" font-weight="bold" fill="#402b1d">KACZKA</text>'+
-    '<rect x="3" y="-2" width="7" height="3" rx="1" fill="#bba77a"/>'+
-   '</g>'+
-  '</g></svg>';
- tagline.appendChild(walker);
-}
 function createLogoCosmos(){
  const masthead=document.querySelector(".masthead");
  if(!masthead||masthead.querySelector(".logo-cosmos"))return;
@@ -530,7 +500,6 @@ function createLogoCosmos(){
  masthead.prepend(layer);
 }
 createLogoCosmos();
-addTinyWalkingMan();
 updateLuckyNumber();setInterval(updateLuckyNumber,30000);loadGallery();setInterval(()=>document.querySelectorAll(".public-art-photo").forEach(updateArtworkAgeState),30000);refreshTimer=setInterval(()=>{if(!document.activeElement?.closest(".comment-form")&&!document.querySelector(".comment-panel:not([hidden])"))loadGallery();},15000);
 
 
