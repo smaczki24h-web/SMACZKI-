@@ -2517,3 +2517,27 @@ body:has(.next-publication):not(.age-confirmed)>.masthead .logo img{
     max-height:13svh!important;
   }
 }
+
+
+/* Kosmiczne logo SMACZKI — proporcje kwadratowe i dopasowanie do gwiezdnego nagłówka */
+.masthead .logo{
+  width:min(88vw, 650px);
+  aspect-ratio:1;
+  height:auto;
+  margin:0 auto 10px;
+  display:block;
+  -webkit-mask-image:none;
+  mask-image:none;
+  background:radial-gradient(circle,rgba(115,91,57,.16),transparent 72%);
+}
+.masthead .logo img{
+  width:100%;
+  height:auto;
+  aspect-ratio:1;
+  object-fit:contain;
+  mix-blend-mode:normal;
+  filter:drop-shadow(0 0 24px rgba(212,177,111,.22));
+}
+@media(max-width:600px){
+  .masthead .logo{width:min(94vw,480px);margin-bottom:8px}
+}
