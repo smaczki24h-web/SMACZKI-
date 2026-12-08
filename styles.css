@@ -1547,3 +1547,15 @@ body:has(.next-publication) > .masthead .logo img{
 .next-publication .lucky-number,
 .next-publication .lucky-orb{z-index:3;}
 .next-publication .lucky-number{isolation:isolate;}
+
+
+/* Hasło „OBRAZY, KTÓRE ZOSTAJĄ W PAMIĘCI” bez żadnego pola tła. */
+body:has(.next-publication) > .masthead .tagline{
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
