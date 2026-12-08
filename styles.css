@@ -2623,3 +2623,22 @@ body:has(.next-publication) > .masthead .logo img{
   background:transparent!important;
   filter:brightness(1.04) contrast(1.06) saturate(.9) drop-shadow(0 7px 18px rgba(185,168,132,.12))!important;
 }
+
+
+/* FIX: czarne tło JPG znika przez tryb LIGHTEN, który zachowuje tło nagłówka dokładnie pod obrazem.
+   Bez rozjaśniania całego JPG i bez maski, która mogła zostawiać widoczny kontur. */
+body:has(.next-publication) > .masthead > .logo{
+  background:transparent!important;
+  background-image:none!important;
+  -webkit-mask-image:none!important;
+  mask-image:none!important;
+  isolation:auto!important;
+}
+body:has(.next-publication) > .masthead > .logo img{
+  display:block!important;
+  background:transparent!important;
+  mix-blend-mode:lighten!important;
+  filter:drop-shadow(0 8px 18px rgba(185,168,132,.10))!important;
+  -webkit-mask-image:none!important;
+  mask-image:none!important;
+}
