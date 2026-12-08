@@ -320,6 +320,37 @@ function playCountdownTick(){
  }catch(error){console.warn("Nie udało się odtworzyć tykania zegara:",error);}
 }
 let upcomingPublicationAt=null;
+function updateArtworkAgeState(img){
+ if(!img?.isConnected)return;
+ const wrapper=img.closest(".public-art-image");
+ if(!wrapper)return;
+ const publishedAt=new Date(img.dataset.publishAt||"").getTime();
+ if(!Number.isFinite(publishedAt))return;
+ const age=Date.now()-publishedAt;
+ const grayscale=age>=24*60*60*1000;
+ const blurred=age>=25*60*60*1000;
+ wrapper.classList.toggle("is-age-grayscale",grayscale);
+ wrapper.classList.toggle("is-age-blurred",blurred);
+ let notice=wrapper.querySelector(".age-publication-overlay");
+ if(!blurred){notice?.remove();return;}
+ if(!notice){
+  notice=document.createElement("div");
+  notice.className="age-publication-overlay";
+  notice.setAttribute("role","status");
+  wrapper.appendChild(notice);
+ }
+ notice.replaceChildren();
+ const heading=document.createElement("strong");
+ heading.textContent="NASTĘPNY SMACZEK";
+ const detail=document.createElement("span");
+ if(upcomingPublicationAt&&upcomingPublicationAt>Date.now()){
+  detail.textContent=dateText(upcomingPublicationAt);
+ }else{
+  heading.textContent="KOLEJNY SMACZEK";
+  detail.textContent="Data publikacji nie została jeszcze podana.";
+ }
+ notice.append(heading,detail);
+}
 function updateRepeatNotice(){
  document.querySelectorAll(".ip-repeat-overlay").forEach(notice=>{
   if(upcomingPublicationAt&&upcomingPublicationAt>Date.now()){
@@ -355,6 +386,7 @@ async function checkArtworkIpView(img){
   else applyViewStage(viewCount);
   localStorage.setItem("smaczki24h-last-seen-artwork",img.dataset.artworkId);
   img.style.visibility="visible";
+  updateArtworkAgeState(img);
   // Rejestruj odsłonę w liczniku oka w tym samym momencie co odsłonę IP,
   // niezależnie od tego, czy przeglądarka zdążyła już pobrać obraz (lazy loading).
   await updatePublicViewCounter(img);
@@ -434,7 +466,7 @@ async function render(artworks){
  // Nie przebudowuj DOM, jeśli nadal jest ten sam obraz i ten sam stan blokady.
  const existingImage=galleryRoot.querySelector(".public-art-photo");
  if((a&&existingImage?.dataset.artworkId===String(a.id)&&galleryRoot.dataset.requiresReaction===String(requiresReaction))||(!a&&galleryRoot.querySelector(".empty-state")))return;
-const card=a?'<article class="art-card">'+(a.image_url?'<div class="public-art-image"><img class="public-art-photo" data-artwork-id="'+esc(a.id)+'" loading="lazy" src="'+esc(a.image_url)+'" alt="'+esc(a.title)+'"></div>':'<div class="empty-state">Obraz chwilowo niedostępny</div>')+engagementMarkup(a.id)+'<div class="art-info"><h3>'+esc(a.title)+'</h3>'+(a.description?'<p>'+esc(a.description)+'</p>':'')+'<div class="art-meta"><span>'+dateText(a.publish_at)+'</span></div></div></article>':'<div class="empty-state">Pierwsze Smaczki pojawią się tutaj już wkrótce.</div>';
+const card=a?'<article class="art-card">'+(a.image_url?'<div class="public-art-image"><img class="public-art-photo" data-artwork-id="'+esc(a.id)+'" data-publish-at="'+esc(a.publish_at)+'" loading="lazy" src="'+esc(a.image_url)+'" alt="'+esc(a.title)+'"></div>':'<div class="empty-state">Obraz chwilowo niedostępny</div>')+engagementMarkup(a.id)+'<div class="art-info"><h3>'+esc(a.title)+'</h3>'+(a.description?'<p>'+esc(a.description)+'</p>':'')+'<div class="art-meta"><span>'+dateText(a.publish_at)+'</span></div></div></article>':'<div class="empty-state">Pierwsze Smaczki pojawią się tutaj już wkrótce.</div>';
  galleryRoot.dataset.requiresReaction=String(requiresReaction);
  galleryRoot.innerHTML=card;
  const engagement=galleryRoot.querySelector(".art-engagement");
@@ -442,7 +474,7 @@ const card=a?'<article class="art-card">'+(a.image_url?'<div class="public-art-i
  document.querySelectorAll(".art-engagement").forEach(box=>refreshEngagement(box));
  document.querySelectorAll(".public-art-photo").forEach(img=>checkArtworkIpView(img));
 }
-updateLuckyNumber();setInterval(updateLuckyNumber,30000);loadGallery();refreshTimer=setInterval(()=>{if(!document.activeElement?.closest(".comment-form")&&!document.querySelector(".comment-panel:not([hidden])"))loadGallery();},15000);
+updateLuckyNumber();setInterval(updateLuckyNumber,30000);loadGallery();setInterval(()=>document.querySelectorAll(".public-art-photo").forEach(updateArtworkAgeState),30000);refreshTimer=setInterval(()=>{if(!document.activeElement?.closest(".comment-form")&&!document.querySelector(".comment-panel:not([hidden])"))loadGallery();},15000);
 
 
 // Przewrócenie strony po kliknięciu KLIK i odsłonięcie galerii.
