@@ -2494,6 +2494,10 @@ body:has(.next-publication):not(.age-confirmed)>.masthead .logo{
   padding:0!important;
   flex:0 1 auto!important;
 }
+body:has(.next-publication):not(.age-confirmed)>.masthead .logo{
+  isolation:isolate!important;
+  background:transparent!important;
+}
 body:has(.next-publication):not(.age-confirmed)>.masthead .logo img{
   display:block!important;
   width:100%!important;
@@ -2503,7 +2507,9 @@ body:has(.next-publication):not(.age-confirmed)>.masthead .logo img{
   object-position:center!important;
   background:transparent!important;
   mix-blend-mode:screen!important;
-  filter:brightness(1.08) contrast(1.04) drop-shadow(0 5px 16px rgba(185,168,132,.18))!important;
+  -webkit-mask-image:radial-gradient(ellipse 82% 86% at 50% 50%,#000 58%,rgba(0,0,0,.96) 68%,rgba(0,0,0,.72) 78%,transparent 100%)!important;
+  mask-image:radial-gradient(ellipse 82% 86% at 50% 50%,#000 58%,rgba(0,0,0,.96) 68%,rgba(0,0,0,.72) 78%,transparent 100%)!important;
+  filter:brightness(1.12) contrast(1.08) drop-shadow(0 0 9px rgba(185,168,132,.13))!important;
 }
 @media(max-height:700px){
   body:has(.next-publication):not(.age-confirmed)>.masthead .logo,
