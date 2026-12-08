@@ -1639,3 +1639,12 @@ body:has(.next-publication) > .masthead > .logo{order:1!important;}
 @media(max-width:700px){
   .next-publication > .lucky-number{margin:0 auto 9px!important;}
 }
+
+
+/* Dodatkowo unieś szczęśliwy numerek nad rubryką CIEKAWOSTKI. */
+.next-publication > .lucky-number{
+  transform:translateY(-18px)!important;
+}
+@media(max-width:700px){
+  .next-publication > .lucky-number{transform:translateY(-14px)!important;}
+}
