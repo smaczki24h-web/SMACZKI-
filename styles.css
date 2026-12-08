@@ -1643,18 +1643,12 @@ body:has(.next-publication) > .masthead > .logo{order:1!important;}
 
 
 
-/* Numerek umieszczony bezpośrednio nad rubryką CIEKAWOSTKI — bez przesunięcia poza układ. */
+
+
+/* Dodatkowo unieś szczęśliwy numerek nad rubryką CIEKAWOSTKI. */
 .next-publication > .lucky-number{
-  position:relative!important;
-  top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;
-  transform:none!important;
-  order:0!important;
-  align-self:center!important;
-  display:flex!important;
-  margin:0 auto 10px!important;
-  z-index:4!important;
+  transform:translateY(-18px)!important;
 }
-.next-publication > .daily-curiosity{order:1!important;}
 @media(max-width:700px){
-  .next-publication > .lucky-number{margin:0 auto 9px!important;}
+  .next-publication > .lucky-number{transform:translateY(-14px)!important;}
 }
