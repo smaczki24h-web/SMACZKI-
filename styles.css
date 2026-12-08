@@ -1755,3 +1755,52 @@ body:has(.next-publication) > .masthead > .daily-curiosity p{
     height:58svh!important;
   }
 }
+
+
+/* Codzienny SZCZĘŚLIWY NUMER pod logo — wspólny dla wszystkich, losowany z daty w Polsce. */
+.masthead>.daily-lucky{
+  order:2!important;
+  position:relative;
+  z-index:5;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:11px;
+  margin:2px auto 8px;
+  min-height:54px;
+  color:#f1e7dc;
+}
+.daily-lucky-orb{
+  width:46px;height:46px;flex:0 0 46px;
+  display:grid;place-items:center;position:relative;isolation:isolate;
+  border-radius:50%;
+  background:radial-gradient(circle at 30% 23%,#fff9e9 0%,#ffb0a1 9%,#e01828 35%,#740713 70%,#100306 100%);
+  border:1px solid #ff7b78aa;
+  box-shadow:inset -6px -7px 12px #000b,inset 3px 3px 8px #fff8,0 0 14px #f0193488,0 0 28px #d20c1b55;
+  animation:daily-lucky-bob 2.4s ease-in-out infinite;
+}
+.daily-lucky-orb:before{
+  content:"";position:absolute;inset:-5px;border:1px solid #ff777799;border-radius:50%;
+  box-shadow:0 0 12px #ed142d66;animation:daily-lucky-spin 5s linear infinite;
+}
+.daily-lucky-orb:after{
+  content:"";position:absolute;inset:5px 9px 20px;border-radius:50%;
+  background:linear-gradient(145deg,#fff9,transparent 75%);filter:blur(3px);
+}
+.daily-lucky-orb span{
+  position:relative;z-index:1;font:700 22px 'New Rocker',serif;color:#fff8ee;
+  text-shadow:0 2px 4px #280006,0 0 9px #fff8;
+}
+.daily-lucky-label{
+  font:700 11px/1.3 'DM Sans',sans-serif;letter-spacing:.16em;
+  color:#f0d8d1;text-shadow:0 1px 6px #000,0 0 12px #ec142b66;
+}
+@keyframes daily-lucky-bob{0%,100%{transform:translateY(0) rotate(-3deg);filter:brightness(1)}50%{transform:translateY(-6px) rotate(3deg);filter:brightness(1.2)}}
+@keyframes daily-lucky-spin{to{transform:rotate(360deg)}}
+@media(max-width:600px){
+ .masthead>.daily-lucky{gap:9px;margin:0 auto 6px;min-height:46px}
+ .daily-lucky-orb{width:40px;height:40px;flex-basis:40px}
+ .daily-lucky-orb span{font-size:19px}
+ .daily-lucky-label{font-size:10px;letter-spacing:.13em}
+}
+@media(prefers-reduced-motion:reduce){.daily-lucky-orb,.daily-lucky-orb:before{animation:none!important}}
