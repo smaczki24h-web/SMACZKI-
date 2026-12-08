@@ -2673,3 +2673,33 @@ body:has(.next-publication) > .masthead::before,
 body:has(.next-publication) > .masthead::after {
   display: none !important;
 }
+
+
+/* Czarna ramka-maskownica wokół samego logo. Nie nachodzi na hasła pod logo. */
+body:has(.next-publication):not(.age-confirmed) > .masthead > .logo{
+  position:relative!important;
+  box-sizing:border-box!important;
+  padding:clamp(7px,1.4vw,14px)!important;
+  border:clamp(5px,1.1vw,10px) solid #000!important;
+  border-radius:clamp(18px,4vw,34px)!important;
+  background:#000!important;
+  box-shadow:0 0 0 clamp(4px,.9vw,8px) #000, inset 0 0 0 2px #000!important;
+  overflow:hidden!important;
+  isolation:isolate!important;
+  -webkit-mask-image:none!important;
+  mask-image:none!important;
+}
+body:has(.next-publication):not(.age-confirmed) > .masthead > .logo img{
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  border-radius:clamp(12px,3vw,24px)!important;
+  clip-path:inset(0 round clamp(12px,3vw,24px))!important;
+  mix-blend-mode:lighten!important;
+  filter:none!important;
+}
+/* Ramka pozostaje wewnątrz pola logo; teksty tagline zachowują własne miejsce poniżej. */
+body:has(.next-publication):not(.age-confirmed) > .masthead > .tagline{
+  position:relative!important;
+  z-index:2!important;
+}
