@@ -521,28 +521,3 @@ document.addEventListener("keydown",event=>{
  if(modifier&&["s","u","p"].includes(key)){event.preventDefault();return;}
  if(modifier&&key==="c"&&window.getSelection()?.anchorNode?.parentElement?.closest(".public-art-image,.public-art-photo"))event.preventDefault();
 });
-
-
-// SMACZKI_DAILY_CHRISTMAS_THEME — codzienny motyw bożonarodzeniowy 08:00–08:15 czasu polskiego.
-(function(){
- const zone="Europe/Warsaw";
- function updateChristmasTheme(){
-  const parts=new Intl.DateTimeFormat("en-GB",{timeZone:zone,hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date());
-  const values=Object.fromEntries(parts.map(part=>[part.type,part.value]));
-  const minutes=Number(values.hour)*60+Number(values.minute);
-  const active=minutes>=480&&minutes<495;
-  document.body.classList.toggle("christmas-theme",active);
-  let banner=document.querySelector(".christmas-banner");
-  if(active&&!banner){
-   banner=document.createElement("div");
-   banner.className="christmas-banner";
-   banner.setAttribute("aria-label","Świąteczny motyw bożonarodzeniowy");
-   banner.innerHTML='<span>✦</span> MAGIA ŚWIĄT <span>✦</span>';
-   const masthead=document.querySelector(".masthead");
-   if(masthead)masthead.appendChild(banner);
-  }else if(!active&&banner){banner.remove();}
- }
- updateChristmasTheme();
- window.setInterval(updateChristmasTheme,10000);
- document.addEventListener("visibilitychange",()=>{if(!document.hidden)updateChristmasTheme();});
-})();
