@@ -1484,3 +1484,7 @@ body.age-confirmed .gallery .reaction-required{margin:4px 0 0;padding:6px 8px;fo
 
 /* Delikatne uniesienie rubryki CIEKAWOSTKI. */
 .next-publication .daily-curiosity{transform:translateY(-8px);}
+
+
+/* Jeden wiersz odstępu między rubryką CIEKAWOSTKI a nagłówkiem NASTĘPNY SMACZEK WKRÓTCE. */
+.next-publication .daily-curiosity{margin-bottom:1em!important;}
