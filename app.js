@@ -476,8 +476,8 @@ const card=a?'<article class="art-card">'+(a.image_url?'<div class="public-art-i
 }
 
 function addTinyWalkingMan(){
- const tagline=document.querySelector(".tagline-first");
- if(!tagline||tagline.querySelector(".tiny-walker"))return;
+ const logo=document.querySelector(".masthead>.logo");
+ if(!logo||logo.querySelector(".tiny-walker"))return;
  const walker=document.createElement("span");
  walker.className="tiny-walker";
  walker.setAttribute("role","img");
