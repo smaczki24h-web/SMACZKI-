@@ -2263,3 +2263,13 @@ body:has(.next-publication) > .masthead > .daily-curiosity p{
 /* Zaokrąglenie rogów rubryki tytułu bez zmiany jej wcześniejszego wyglądu. */
 .upcoming-artwork-title{border-radius:14px;overflow:hidden;}
 .upcoming-artwork-title strong{border-radius:9px;}
+
+
+/* Delikatne przesunięcie rubryki tytułu w prawo, bez utraty miejsca przy prawej krawędzi. */
+@media(max-height:1000px){
+  body:has(.next-publication):not(.age-confirmed) .upcoming-artwork-title{
+    width:calc(100% - 8px)!important;
+    margin-left:8px!important;
+    margin-right:0!important;
+  }
+}
