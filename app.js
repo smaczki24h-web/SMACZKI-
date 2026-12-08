@@ -453,7 +453,7 @@ async function render(artworks){
  }
  if(countdownTimer)clearInterval(countdownTimer);
  document.getElementById("next-title").innerHTML='<span class="headline-line">Następny SMACZEK</span><span class="headline-line">wkrótce</span>';
- const upcomingTitleBox=document.getElementById("upcoming-artwork-title");const upcomingTitle=String(upcoming?.description||"").trim();if(upcomingTitleBox){upcomingTitleBox.hidden=!upcomingTitle;const titleValue=document.getElementById("upcoming-artwork-title-value");if(titleValue)titleValue.textContent=upcomingTitle;}
+ const upcomingTitleBox=document.getElementById("upcoming-artwork-title");const upcomingTitle=String(upcoming?.description||"").trim();if(upcomingTitleBox){upcomingTitleBox.hidden=false;const titleValue=document.getElementById("upcoming-artwork-title-value");if(titleValue){titleValue.textContent=upcomingTitle||"TYTUŁ WKRÓTCE";titleValue.hidden=false;}}
  const nextDetail=document.getElementById("next-detail");const publishDate=upcoming?dateText(upcoming.publish_at):"";nextDetail.textContent="";if(publishDate){nextDetail.innerHTML=Array.from(publishDate).map((character,index)=>/\\d/.test(character)?`<span class="publish-date-digit" style="--digit-index:${index}">${character}</span>`:character).join("");}else{nextDetail.textContent=current?"NASTĘPNY SMACZEK WKRÓTCE...":"NASTĘPNY SMACZEK WKRÓTCE...";}nextDetail.dataset.current=publishDate;
  document.getElementById("next-date").hidden=!upcoming;
  if(!upcoming)updateRepeatNotice();
