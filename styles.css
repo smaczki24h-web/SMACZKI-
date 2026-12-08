@@ -2032,3 +2032,175 @@ body:has(.next-publication) > .masthead > .daily-curiosity p{
   .upcoming-artwork-title-label{font-size:10px;letter-spacing:.18em;}
   .upcoming-artwork-title strong{font-size:clamp(14px,4vw,19px);padding:10px 12px;}
 }
+
+
+/* Dopasowanie całej pierwszej strony do wysokości ekranu — bez ucinania elementów. */
+@media(max-height:1000px){
+  body:has(.next-publication):not(.age-confirmed){
+    display:flex!important;
+    flex-direction:column!important;
+    height:100svh!important;
+    min-height:100svh!important;
+    overflow:hidden!important;
+  }
+  body:has(.next-publication):not(.age-confirmed)>.masthead{
+    flex:0 0 32svh!important;
+    height:32svh!important;
+    min-height:0!important;
+    max-height:32svh!important;
+    box-sizing:border-box!important;
+    padding:3px 8px 2px!important;
+    gap:0!important;
+    overflow:visible!important;
+    justify-content:center!important;
+  }
+  body:has(.next-publication):not(.age-confirmed)>.masthead .logo,
+  body:has(.next-publication):not(.age-confirmed)>.masthead .logo img{
+    width:min(64vw,260px)!important;
+    height:auto!important;
+    max-height:12svh!important;
+    object-fit:contain!important;
+    margin:0 auto 1px!important;
+  }
+  body:has(.next-publication):not(.age-confirmed)>.masthead>.tagline{
+    font-size:clamp(10px,1.45vh,14px)!important;
+    line-height:1.12!important;
+    margin:0!important;
+  }
+  body:has(.next-publication):not(.age-confirmed)>.masthead>.lucky-number{
+    margin:1px auto!important;
+    transform:scale(.82)!important;
+    transform-origin:center!important;
+  }
+  body:has(.next-publication):not(.age-confirmed)>.masthead>.daily-curiosity{
+    width:min(94vw,680px)!important;
+    max-height:10svh!important;
+    margin:2px auto!important;
+    padding:4px 7px!important;
+    overflow:hidden!important;
+  }
+  body:has(.next-publication):not(.age-confirmed)>.masthead>.daily-curiosity h2{
+    margin:0 0 2px!important;
+    padding:1px 5px!important;
+    font-size:9px!important;
+  }
+  body:has(.next-publication):not(.age-confirmed)>.masthead>.daily-curiosity p{
+    font-size:clamp(8px,1.05vh,10px)!important;
+    line-height:1.2!important;
+  }
+  body:has(.next-publication):not(.age-confirmed)>main{
+    flex:1 1 68svh!important;
+    width:100%!important;
+    height:68svh!important;
+    min-height:0!important;
+    max-height:68svh!important;
+    overflow:visible!important;
+  }
+  body:has(.next-publication):not(.age-confirmed)>main>.next-publication{
+    box-sizing:border-box!important;
+    display:flex!important;
+    width:100%!important;
+    height:100%!important;
+    min-height:0!important;
+    max-height:100%!important;
+    flex:1 1 auto!important;
+    justify-content:center!important;
+    gap:clamp(4px,1vh,9px)!important;
+    padding:5px 10px!important;
+    overflow:visible!important;
+  }
+  body:has(.next-publication):not(.age-confirmed)>.masthead .publication-topline,
+  body:has(.next-publication):not(.age-confirmed)>main>.next-publication>.publication-topline{
+    min-height:clamp(8px,1.5vh,16px)!important;
+    height:auto!important;
+  }
+  body:has(.next-publication):not(.age-confirmed) .upcoming-artwork-title{
+    width:min(100%,900px)!important;
+    margin:0 auto!important;
+    padding:0!important;
+    gap:3px!important;
+  }
+  body:has(.next-publication):not(.age-confirmed) .upcoming-artwork-title-label{
+    font-size:9px!important;
+    line-height:1.15!important;
+  }
+  body:has(.next-publication):not(.age-confirmed) .upcoming-artwork-title strong{
+    padding:5px 9px!important;
+    font-size:clamp(11px,1.7vh,16px)!important;
+    line-height:1.15!important;
+  }
+  body:has(.next-publication):not(.age-confirmed)>main>.next-publication h1#next-title{
+    width:100%!important;
+    margin:0!important;
+    font-size:clamp(25px,5.3vh,52px)!important;
+    line-height:1.02!important;
+  }
+  body:has(.next-publication):not(.age-confirmed)>main>.next-publication>#next-detail{
+    margin:0!important;
+    font-size:clamp(12px,1.8vh,18px)!important;
+    line-height:1.15!important;
+  }
+  body:has(.next-publication):not(.age-confirmed)>main>.next-publication>.countdown:not([hidden]){
+    width:min(100%,900px)!important;
+    margin:clamp(3px,.8vh,8px) auto 0!important;
+    gap:clamp(3px,.7vh,7px)!important;
+  }
+  body:has(.next-publication):not(.age-confirmed) .flip-prefix{
+    font-size:clamp(8px,1.1vh,11px)!important;
+    line-height:1.1!important;
+  }
+  body:has(.next-publication):not(.age-confirmed) .flip-clock{
+    gap:clamp(2px,.5vw,6px)!important;
+    flex-wrap:nowrap!important;
+  }
+  body:has(.next-publication):not(.age-confirmed) .flip-unit{gap:3px!important;}
+  body:has(.next-publication):not(.age-confirmed) .flip-digit{
+    width:clamp(20px,4.2vw,43px)!important;
+    height:clamp(29px,5.2vh,49px)!important;
+    font-size:clamp(18px,3.8vh,34px)!important;
+  }
+  body:has(.next-publication):not(.age-confirmed) .flip-label{
+    font-size:clamp(6px,.9vh,9px)!important;
+  }
+  body:has(.next-publication):not(.age-confirmed) .age-entry-wrap{
+    margin:clamp(3px,.8vh,8px) auto 0!important;
+    gap:4px!important;
+  }
+  body:has(.next-publication):not(.age-confirmed) .age-entry{
+    min-width:min(82vw,300px)!important;
+    padding:6px 12px!important;
+    gap:10px!important;
+  }
+  body:has(.next-publication):not(.age-confirmed) .age-entry-icon{
+    width:clamp(34px,5vh,46px)!important;
+    height:clamp(34px,5vh,46px)!important;
+    font-size:clamp(15px,2.4vh,20px)!important;
+  }
+  body:has(.next-publication):not(.age-confirmed) .age-entry-label,
+  body:has(.next-publication):not(.age-confirmed) .age-entry-label strong{
+    font-size:clamp(10px,1.6vh,14px)!important;
+  }
+  body:has(.next-publication):not(.age-confirmed) .age-entry-click{
+    min-width:54px!important;
+    min-height:34px!important;
+    padding:4px 8px!important;
+    font-size:13px!important;
+  }
+  body:has(.next-publication):not(.age-confirmed) .age-entry-hint{
+    max-width:94vw!important;
+    font-size:clamp(8px,1.1vh,10px)!important;
+    line-height:1.15!important;
+  }
+}
+@media(max-height:700px){
+  body:has(.next-publication):not(.age-confirmed)>.masthead{
+    flex-basis:29svh!important;height:29svh!important;max-height:29svh!important;
+  }
+  body:has(.next-publication):not(.age-confirmed)>main{
+    flex-basis:71svh!important;height:71svh!important;max-height:71svh!important;
+  }
+  body:has(.next-publication):not(.age-confirmed)>.masthead .logo,
+  body:has(.next-publication):not(.age-confirmed)>.masthead .logo img{max-height:10svh!important;}
+  body:has(.next-publication):not(.age-confirmed)>.masthead>.daily-curiosity{max-height:8svh!important;}
+  body:has(.next-publication):not(.age-confirmed)>main>.next-publication{gap:3px!important;padding:3px 8px!important;}
+}
