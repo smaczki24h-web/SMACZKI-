@@ -1869,3 +1869,18 @@ body:has(.next-publication) > .masthead > .daily-curiosity p{
 @media(prefers-reduced-motion:reduce){
   #next-detail{animation:none!important;transform:none!important;will-change:auto;}
 }
+
+/* Każda cyfra daty i godziny pulsuje niezależnie, z lekkim przesunięciem rytmu. */
+#next-detail .publish-date-digit{
+  display:inline-block;
+  transform-origin:center center;
+  animation:smaczki-date-digit-pulse 1.15s ease-in-out infinite;
+  animation-delay:calc(var(--digit-index, 0) * 85ms);
+}
+@keyframes smaczki-date-digit-pulse{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.38);}
+}
+@media(prefers-reduced-motion:reduce){
+  #next-detail .publish-date-digit{animation:none!important;transform:none!important;}
+}
