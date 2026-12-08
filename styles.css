@@ -2265,21 +2265,13 @@ body:has(.next-publication) > .masthead > .daily-curiosity p{
 .upcoming-artwork-title strong{border-radius:9px;}
 
 
-/* Delikatne przesunięcie rubryki tytułu w prawo, bez utraty miejsca przy prawej krawędzi. */
-@media(max-height:1000px){
-  body:has(.next-publication):not(.age-confirmed) .upcoming-artwork-title{
-    width:calc(100% - 8px)!important;
-    margin-left:8px!important;
-    margin-right:0!important;
-  }
-}
-
-
-/* Dalsze przesunięcie rubryki tytułu w prawo. */
-@media(max-height:1000px){
-  body:has(.next-publication):not(.age-confirmed) .upcoming-artwork-title{
-    width:calc(100% - 24px)!important;
-    margin-left:24px!important;
-    margin-right:0!important;
-  }
+/* Wyraźne przesunięcie rubryki tytułu w prawo — również po otwarciu galerii. */
+.upcoming-artwork-title{
+  position:relative!important;
+  left:32px!important;
+  width:calc(100% - 32px)!important;
+  max-width:calc(100% - 32px)!important;
+  margin-left:0!important;
+  margin-right:0!important;
+  box-sizing:border-box!important;
 }
