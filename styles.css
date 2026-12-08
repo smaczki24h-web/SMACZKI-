@@ -2482,3 +2482,30 @@ body:has(.next-publication):not(.age-confirmed) .upcoming-artwork-title-label{
   word-break:normal!important;
   text-align:left!important;
 }
+
+/* Logo harmonijnie dopasowane do proporcji ekranu startowego. */
+body:has(.next-publication):not(.age-confirmed)>.masthead .logo{
+  display:block!important;
+  width:min(70vw,290px)!important;
+  max-width:82vw!important;
+  height:auto!important;
+  max-height:13svh!important;
+  margin:0 auto 2px!important;
+  padding:0!important;
+  flex:0 1 auto!important;
+}
+body:has(.next-publication):not(.age-confirmed)>.masthead .logo img{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  max-height:13svh!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  filter:brightness(1.08) contrast(1.04) drop-shadow(0 5px 16px rgba(185,168,132,.18))!important;
+}
+@media(max-height:700px){
+  body:has(.next-publication):not(.age-confirmed)>.masthead .logo,
+  body:has(.next-publication):not(.age-confirmed)>.masthead .logo img{
+    max-height:10.5svh!important;
+  }
+}
