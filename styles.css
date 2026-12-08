@@ -2609,3 +2609,17 @@ body:has(.next-publication):not(.age-confirmed) > main{
 @media(prefers-reduced-motion:reduce){
   body:has(.next-publication):not(.age-confirmed) > .masthead .logo img{scroll-behavior:auto}
 }
+
+
+/* Usunięcie kwadratowej poświaty tła pliku logo: obraz ma mieszać się bezpośrednio z tłem nagłówka. */
+body:has(.next-publication) > .masthead .logo{
+  isolation:auto!important;
+  -webkit-mask-image:radial-gradient(ellipse 78% 76% at 50% 50%,#000 62%,rgba(0,0,0,.96) 72%,transparent 100%)!important;
+  mask-image:radial-gradient(ellipse 78% 76% at 50% 50%,#000 62%,rgba(0,0,0,.96) 72%,transparent 100%)!important;
+  background:transparent!important;
+}
+body:has(.next-publication) > .masthead .logo img{
+  mix-blend-mode:screen!important;
+  background:transparent!important;
+  filter:brightness(1.04) contrast(1.06) saturate(.9) drop-shadow(0 7px 18px rgba(185,168,132,.12))!important;
+}
