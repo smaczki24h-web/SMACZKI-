@@ -1537,3 +1537,13 @@ body:has(.next-publication) > .masthead .logo img{
   }
   .lucky-orb span{font-size:18px!important;}
 }
+
+
+/* Kula szczęśliwego numerka ma być zawsze widoczna ponad dolną krawędzią logo. */
+.masthead{position:relative;z-index:0;overflow:visible;}
+.masthead .logo{z-index:0;}
+.next-publication{position:relative;z-index:1;}
+.next-publication .publication-topline,
+.next-publication .lucky-number,
+.next-publication .lucky-orb{z-index:3;}
+.next-publication .lucky-number{isolation:isolate;}
