@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 415 415" role="img" aria-labelledby="title desc">
+<title id="title">SMACZKI — animowane logo oka</title>
+<desc id="desc">Oryginalne logo SMACZKI z załącznika; oko delikatnie mruga.</desc>
+<defs>
+  <linearGradient id="lid" x1="0" y1="0" x2="0.15" y2="1">
+    <stop offset="0" stop-color="#8d8171"/>
+    <stop offset=".32" stop-color="#51483e"/>
+    <stop offset=".7" stop-color="#211e1a"/>
+    <stop offset="1" stop-color="#080808"/>
+  </linearGradient>
+  <filter id="soft" x="-20%" y="-30%" width="140%" height="160%">
+    <feGaussianBlur stdDeviation="2.1"/>
+  </filter>
+  <clipPath id="eyeArea">
+    <path d="M126 184 C145 135 176 112 209 112 C245 112 276 138 291 184 C273 224 244 246 208 246 C172 246 143 224 126 184Z"/>
+  </clipPath>
+</defs>
+<image href="logo-smaczki.jpg" x="0" y="0" width="415" height="415" preserveAspectRatio="xMidYMid meet"/>
+<g clip-path="url(#eyeArea)" style="transform-box:fill-box;transform-origin:50% 50%;animation:eye-blink 4.8s infinite">
+  <path d="M112 184 C143 123 176 102 209 102 C247 102 281 128 305 184 C280 240 247 257 208 257 C169 257 137 235 112 184Z" fill="url(#lid)" stroke="#171512" stroke-width="8"/>
+  <path d="M126 184 C158 159 181 151 209 151 C239 151 266 163 291 184" fill="none" stroke="#b3a28b" stroke-width="5" opacity=".8" filter="url(#soft)"/>
+  <path d="M126 184 C158 159 181 151 209 151 C239 151 266 163 291 184" fill="none" stroke="#211c17" stroke-width="3"/>
+</g>
+<style>
+@keyframes eye-blink{
+  0%, 2%, 4%, 100% { transform:scaleY(0); }
+  3% { transform:scaleY(1); }
+}
+@media (prefers-reduced-motion: reduce){g[clip-path]{animation:none!important;transform:scaleY(0)!important}}
+</style>
+</svg>
