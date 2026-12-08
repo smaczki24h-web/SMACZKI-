@@ -2265,13 +2265,14 @@ body:has(.next-publication) > .masthead > .daily-curiosity p{
 .upcoming-artwork-title strong{border-radius:9px;}
 
 
-/* Wyraźne przesunięcie rubryki tytułu w prawo — również po otwarciu galerii. */
+/* Wyśrodkowanie całej rubryki tytułu następnego Smaczka. */
 .upcoming-artwork-title{
-  position:relative!important;
-  left:32px!important;
-  width:calc(100% - 32px)!important;
-  max-width:calc(100% - 32px)!important;
-  margin-left:0!important;
-  margin-right:0!important;
+  position:static!important;
+  left:auto!important;
+  transform:none!important;
+  width:min(100%,1100px)!important;
+  max-width:1100px!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
   box-sizing:border-box!important;
 }
