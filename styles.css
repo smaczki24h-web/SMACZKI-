@@ -1884,3 +1884,47 @@ body:has(.next-publication) > .masthead > .daily-curiosity p{
 @media(prefers-reduced-motion:reduce){
   #next-detail .publish-date-digit{animation:none!important;transform:none!important;}
 }
+
+
+/* Automatyczne starzenie się Smaczka: po 24 h monochromatyczny, po 25 h rozmyty z komunikatem. */
+.public-art-image.is-age-grayscale .public-art-photo{
+ filter:grayscale(1) contrast(1.08) brightness(.92)!important;
+}
+.public-art-image.is-age-blurred .public-art-photo{
+ filter:grayscale(1) blur(8px) brightness(.58)!important;
+ transform:scale(1.035);
+}
+.public-art-image.is-age-blurred{
+ position:relative;
+ overflow:hidden;
+ isolation:isolate;
+}
+.public-art-image .age-publication-overlay{
+ position:absolute;
+ z-index:8;
+ inset:0;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:10px;
+ padding:clamp(14px,4vw,28px);
+ box-sizing:border-box;
+ color:#fff4d2;
+ text-align:center;
+ font-family:'Special Elite',monospace;
+ background:linear-gradient(135deg,rgba(8,7,5,.82),rgba(30,22,10,.72));
+ text-shadow:0 2px 8px #000;
+ pointer-events:none;
+}
+.public-art-image .age-publication-overlay strong{
+ font-size:clamp(15px,3.8vw,22px);
+ letter-spacing:.09em;
+ line-height:1.35;
+}
+.public-art-image .age-publication-overlay span{
+ max-width:100%;
+ font-size:clamp(13px,3.2vw,18px);
+ line-height:1.5;
+ overflow-wrap:anywhere;
+}
