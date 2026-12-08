@@ -2453,3 +2453,32 @@ body:has(.next-publication) > .masthead > .daily-curiosity p{
     max-height:7svh!important;
   }
 }
+
+
+/* Pełna, responsywna etykieta tytułu — bez obcinania lewej krawędzi. */
+body:has(.next-publication):not(.age-confirmed) .upcoming-artwork-title{
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+  padding-left:2px!important;
+  padding-right:2px!important;
+  overflow:visible!important;
+}
+body:has(.next-publication):not(.age-confirmed) .upcoming-artwork-title-label{
+  display:block!important;
+  align-self:stretch!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+  padding:0 2px!important;
+  margin:0!important;
+  font-size:clamp(7px,2.1vw,10px)!important;
+  letter-spacing:clamp(.02em,.35vw,.08em)!important;
+  line-height:1.2!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
+  text-align:left!important;
+}
