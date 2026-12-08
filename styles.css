@@ -2501,6 +2501,8 @@ body:has(.next-publication):not(.age-confirmed)>.masthead .logo img{
   max-height:18svh!important;
   object-fit:contain!important;
   object-position:center!important;
+  background:transparent!important;
+  mix-blend-mode:screen!important;
   filter:brightness(1.08) contrast(1.04) drop-shadow(0 5px 16px rgba(185,168,132,.18))!important;
 }
 @media(max-height:700px){
