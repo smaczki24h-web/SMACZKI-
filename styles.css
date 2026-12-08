@@ -2541,3 +2541,8 @@ body:has(.next-publication):not(.age-confirmed)>.masthead .logo img{
 @media(max-width:600px){
   .masthead .logo{width:min(94vw,480px);margin-bottom:8px}
 }
+
+
+/* Usunięcie dekoracyjnych gwiazd i drobinek z tła strony */
+body:before{display:none!important;content:none!important}
+.space-dust{display:none!important}
