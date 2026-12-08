@@ -1599,3 +1599,23 @@ body:has(.next-publication) > .masthead > .lucky-number{
 body:has(.next-publication) > .masthead > .logo{
   order:1;
 }
+
+
+/* Numerek pod hasłem, przesunięty w lewo o ok. 2 cm. */
+body:has(.next-publication) > .masthead > .lucky-number{
+  order:3!important;
+  position:relative!important;
+  top:auto!important;
+  right:auto!important;
+  left:-2cm!important;
+  transform:none!important;
+  align-self:center!important;
+  margin:5px auto 0!important;
+}
+body:has(.next-publication) > .masthead > .tagline{order:2!important;}
+body:has(.next-publication) > .masthead > .logo{order:1!important;}
+@media(max-width:600px){
+  body:has(.next-publication) > .masthead > .lucky-number{
+    left:-2cm!important;
+  }
+}
