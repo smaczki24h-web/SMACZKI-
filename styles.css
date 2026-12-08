@@ -2801,3 +2801,46 @@ body > main > .next-publication {
   border: 1px solid rgba(54, 112, 166, 0.62) !important;
   box-shadow: 0 6px 18px rgba(34, 57, 78, 0.16) !important;
 }
+
+
+/* Subtelne błyskawice w tle od górnej krawędzi strony do nagłówka następnej publikacji.
+   Warstwy dekoracyjne nie przechwytują kliknięć i pozostają za treścią. */
+@keyframes smaczki-lightning-flash {
+  0%, 72%, 76%, 100% { opacity: .10; filter: drop-shadow(0 0 2px #70cfff); }
+  73% { opacity: .62; filter: drop-shadow(0 0 8px #8bdcff) drop-shadow(0 0 18px #3daeff); }
+  74% { opacity: .16; }
+  75% { opacity: .48; filter: drop-shadow(0 0 7px #8bdcff) drop-shadow(0 0 15px #3daeff); }
+}
+.masthead {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 700'%3E%3Cg fill='none' stroke='%237bcfff' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M160 0 128 115 174 103 104 260 121 150 82 164Z' stroke-width='2.2' opacity='.42'/%3E%3Cpath d='M1010 0 972 92 1012 84 950 220 967 124 930 136Z' stroke-width='2' opacity='.38'/%3E%3Cpath d='M720 0 700 66 728 59 690 142' stroke-width='1.5' opacity='.3'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 54% 26%,rgba(57,52,43,.33),transparent 35%),
+    radial-gradient(ellipse at 18% 72%,rgba(41,37,31,.33),transparent 35%),
+    radial-gradient(ellipse at 82% 68%,rgba(36,34,29,.27),transparent 33%),
+    #050505;
+  background-repeat: no-repeat;
+  background-size: 100% 100%, auto, auto, auto, auto;
+}
+.next-publication {
+  isolation: isolate;
+}
+.next-publication::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: clamp(270px, 42vw, 390px);
+  opacity: .10;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 430'%3E%3Cg fill='none' stroke='%237bcfff' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M270 0 235 116 278 105 205 270 223 151 184 164Z' stroke-width='2.4' opacity='.55'/%3E%3Cpath d='M930 0 895 96 934 87 874 230 888 126 850 138Z' stroke-width='2.2' opacity='.48'/%3E%3Cpath d='M610 0 590 64 618 57 580 138' stroke-width='1.6' opacity='.35'/%3E%3C/g%3E%3C/svg%3E") center top / 100% 100% no-repeat;
+  animation: smaczki-lightning-flash 6.8s steps(1,end) infinite;
+}
+.next-publication > * {
+  position: relative;
+  z-index: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .next-publication::before { animation: none; opacity: .12; }
+}
