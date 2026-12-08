@@ -1471,3 +1471,7 @@ body.age-confirmed .gallery .reaction-required{margin:4px 0 0;padding:6px 8px;fo
   .next-publication .daily-curiosity{width:100%;padding:9px 10px 11px}
   .next-publication .daily-curiosity p{font-size:12px;line-height:1.5}
 }
+
+
+/* Przenieś rubrykę ciekawostek o jeden wiersz wyżej — nad pasek publikacji. */
+.next-publication .daily-curiosity{order:-1!important;}
