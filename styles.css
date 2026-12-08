@@ -2642,3 +2642,34 @@ body:has(.next-publication) > .masthead > .logo img{
   -webkit-mask-image:none!important;
   mask-image:none!important;
 }
+
+
+/* Jednolite tło całej strony dopasowane do czarnego tła pliku logo. */
+html, body {
+  background: #000000 !important;
+  background-color: #000000 !important;
+  background-image: none !important;
+}
+body::before {
+  background-image: none !important;
+  opacity: 0 !important;
+}
+body > .masthead,
+body:has(.next-publication) > .masthead,
+body > main > .next-publication,
+body > main > .gallery-section,
+body > footer,
+body.age-confirmed > .masthead,
+body.age-confirmed > footer,
+body.age-confirmed > main > .next-publication,
+body.age-confirmed > main > .gallery-section {
+  background: #000000 !important;
+  background-color: #000000 !important;
+  background-image: none !important;
+}
+body > .masthead::before,
+body > .masthead::after,
+body:has(.next-publication) > .masthead::before,
+body:has(.next-publication) > .masthead::after {
+  display: none !important;
+}
