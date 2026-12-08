@@ -224,7 +224,7 @@ function makePuzzle(img,wrapper){
  wrapper.appendChild(overlay);
  wrapper.classList.add("is-puzzle");
 }
-let countdownAudioContext=null,countdownAudioUnlocked=false,lastCountdownSecond=null,firstPageTickTimer=null;
+let countdownAudioContext=null,countdownAudioUnlocked=false,lastCountdownSecond=null,firstPageTickTimer=null,rockingSqueakTimer=null;
 let chillMusicNodes=[],chillMusicStarted=false;
 function startChillMusic(){
  if(!countdownAudioUnlocked||!countdownAudioContext||chillMusicStarted)return;
@@ -262,6 +262,24 @@ function stopChillMusic(){
  }catch(error){console.warn(error);}
  chillMusicNodes=[];chillMusicStarted=false;
 }
+function playRockingSqueak(){
+ if(!countdownAudioUnlocked||!countdownAudioContext||!document.getElementById("next-detail")?.dataset.current)return;
+ if(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches)return;
+ try{
+  const ctx=countdownAudioContext,now=ctx.currentTime;
+  const oscillator=ctx.createOscillator(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();
+  oscillator.type="sawtooth";
+  oscillator.frequency.setValueAtTime(720,now);
+  oscillator.frequency.exponentialRampToValueAtTime(1120,now+.12);
+  oscillator.frequency.exponentialRampToValueAtTime(610,now+.34);
+  filter.type="bandpass";filter.frequency.setValueAtTime(1350,now);filter.Q.value=5;
+  gain.gain.setValueAtTime(.0001,now);
+  gain.gain.exponentialRampToValueAtTime(.018,now+.035);
+  gain.gain.exponentialRampToValueAtTime(.0001,now+.38);
+  oscillator.connect(filter);filter.connect(gain);gain.connect(ctx.destination);
+  oscillator.start(now);oscillator.stop(now+.4);
+ }catch(error){console.warn("Dźwięk skrzypienia jest niedostępny:",error);}
+}
 function unlockCountdownSound(){
  if(countdownAudioUnlocked)return;
  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
@@ -270,6 +288,14 @@ function unlockCountdownSound(){
   countdownAudioContext=new AudioContextClass();
   if(countdownAudioContext.state==="suspended")countdownAudioContext.resume();
   countdownAudioUnlocked=true;
+  // Skrzypienie synchronizowane z bujaniem daty — dopiero po pierwszej interakcji użytkownika.
+  if(rockingSqueakTimer===null){
+   rockingSqueakTimer=window.setInterval(()=>{
+    if(document.body.classList.contains("age-confirmed")){
+     window.clearInterval(rockingSqueakTimer);rockingSqueakTimer=null;
+    }else playRockingSqueak();
+   },3200);
+  }
   // Dźwięk tykania uruchamia się po pierwszym dotknięciu strony (wymóg przeglądarki).
   if(firstPageTickTimer===null){
    firstPageTickTimer=window.setInterval(()=>{
