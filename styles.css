@@ -1518,3 +1518,22 @@ body:has(.next-publication) > .masthead .logo img{
     max-height:16vh!important;
   }
 }
+
+
+/* Mniejsza czerwona kula szczęśliwego numerka. */
+.lucky-orb{
+  width:50px!important;
+  height:50px!important;
+  flex-basis:50px!important;
+}
+.lucky-orb:before{inset:-3px!important;}
+.lucky-orb:after{inset:7px 10px 20px 10px!important;}
+.lucky-orb span{font-size:22px!important;}
+@media(max-width:700px){
+  .lucky-orb{
+    width:40px!important;
+    height:40px!important;
+    flex-basis:40px!important;
+  }
+  .lucky-orb span{font-size:18px!important;}
+}
