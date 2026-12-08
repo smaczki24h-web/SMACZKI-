@@ -2703,3 +2703,15 @@ body:has(.next-publication):not(.age-confirmed) > .masthead > .tagline{
   position:relative!important;
   z-index:2!important;
 }
+
+
+/* Powiększenie etykiety „TYTUŁ NASTĘPNEGO SMACZKA” na ekranie głównym. */
+body:has(.next-publication):not(.age-confirmed) .upcoming-artwork-title-label{
+  font-size:clamp(12px,2.7vw,16px)!important;
+  line-height:1.25!important;
+}
+@media(max-width:600px){
+  body:has(.next-publication):not(.age-confirmed) .upcoming-artwork-title-label{
+    font-size:clamp(12px,3.5vw,14px)!important;
+  }
+}
