@@ -1796,3 +1796,47 @@ body:has(.next-publication) > .masthead > .daily-curiosity p{
   .masthead>.tagline-first,
   .masthead>.tagline-memory{animation:none!important;translate:none!important;rotate:none!important;}
 }
+
+
+/* SMACZKI — świetlisty impuls elektryczny przesuwający się przez litery hasła. */
+.masthead>.tagline-first,
+.masthead>.tagline-memory{position:relative!important;isolation:isolate;}
+.masthead>.tagline-first::after,
+.masthead>.tagline-memory::after{
+  content:attr(data-current);
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  color:transparent;
+  -webkit-text-fill-color:transparent;
+  background:linear-gradient(105deg,
+    transparent 0%,
+    transparent 39%,
+    rgba(120,225,255,.08) 44%,
+    rgba(180,245,255,.95) 48%,
+    #ffffff 50%,
+    rgba(120,225,255,.95) 52%,
+    rgba(120,225,255,.08) 56%,
+    transparent 62%,
+    transparent 100%);
+  background-size:260% 100%;
+  background-position:130% 0;
+  -webkit-background-clip:text;
+  background-clip:text;
+  filter:drop-shadow(0 0 3px rgba(100,220,255,.75)) drop-shadow(0 0 7px rgba(80,190,255,.38));
+  animation:smaczki-electric-current 3.4s linear infinite;
+}
+.masthead>.tagline-memory::after{animation-delay:1.15s;}
+@keyframes smaczki-electric-current{
+  0%{background-position:130% 0;opacity:0;}
+  8%{opacity:1;}
+  82%{opacity:1;}
+  100%{background-position:-130% 0;opacity:0;}
+}
+@media(prefers-reduced-motion:reduce){
+  .masthead>.tagline-first::after,
+  .masthead>.tagline-memory::after{animation:none!important;opacity:0!important;}
+}
