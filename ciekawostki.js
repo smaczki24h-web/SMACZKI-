@@ -98,14 +98,60 @@
  const root=document.getElementById("daily-curiosity");
  const output=document.getElementById("daily-curiosity-text");
  if(!root||!output||!facts.length)return;
- let previous=-1;
- function showRandomFact(){
-  let index=Math.floor(Math.random()*facts.length);
-  if(facts.length>1&&index===previous)index=(index+1+Math.floor(Math.random()*(facts.length-1)))%facts.length;
-  previous=index;
-  output.textContent=facts[index];
-  root.setAttribute("aria-label","Ciekawostka: "+facts[index]);
+
+ // Historia jest zapisywana osobno u każdego odwiedzającego.
+ const HISTORY_KEY="smaczki24h-curiosity-history-v2";
+ const LAST_KEY="smaczki24h-curiosity-last-v2";
+ const readHistory=()=>{try{return JSON.parse(localStorage.getItem(HISTORY_KEY)||"[]")}catch(e){return []}};
+ const saveHistory=a=>{try{localStorage.setItem(HISTORY_KEY,JSON.stringify(a.slice(-6000)))}catch(e){}};
+ const seen=new Set(readHistory());
+ let bag=[];
+ let last=localStorage.getItem(LAST_KEY)||"";
+ let remoteBusy=false;
+
+ function refillBag(){
+  bag=facts.map((_,i)=>i).filter(i=>!seen.has("local:"+i));
+  // Po pokazaniu całej polskiej puli zaczyna się nowy cykl.
+  if(!bag.length){facts.forEach((_,i)=>seen.delete("local:"+i));bag=facts.map((_,i)=>i)}
+  for(let i=bag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]]}
  }
- showRandomFact();
- window.setInterval(showRandomFact,5*60*1000);
+ function showLocalFact(){
+  if(!bag.length)refillBag();
+  let idx=bag.pop();
+  if(facts.length>1&&"local:"+idx===last&&bag.length){bag.unshift(idx);idx=bag.pop()}
+  const id="local:"+idx;
+  seen.add(id);saveHistory([...seen]);last=id;
+  try{localStorage.setItem(LAST_KEY,id)}catch(e){}
+  output.textContent=facts[idx];
+  root.setAttribute("aria-label","Ciekawostka: "+facts[idx]);
+ }
+ async function fetchFreshPolishFact(){
+  if(remoteBusy)return false;
+  remoteBusy=true;
+  try{
+   const url="https://pl.wikipedia.org/w/api.php?action=query&list=random&rnnamespace=0&rnlimit=1&prop=extracts&exintro=1&explaintext=1&format=json&origin=*";
+   const response=await fetch(url,{headers:{"Accept":"application/json"}});
+   if(!response.ok)throw new Error("Źródło niedostępne");
+   const data=await response.json();
+   const page=data?.query?.random?.[0];
+   const title=page?.title;
+   if(!title||seen.has("wiki:"+title))return false;
+   const extract=String(page.extract||"").replace(/\s+/g," ").trim();
+   const sentence=(extract.match(/^.*?[.!?](?=\s|$)/)||[])[0]||extract;
+   if(sentence.length<55||sentence.length>360)return false;
+   seen.add("wiki:"+title);saveHistory([...seen]);last="wiki:"+title;
+   try{localStorage.setItem(LAST_KEY,last)}catch(e){}
+   output.textContent=sentence;
+   root.setAttribute("aria-label","Ciekawostka z Wikipedii: "+title);
+   return true;
+  }catch(e){return false}
+  finally{remoteBusy=false}
+ }
+ async function showNext(){
+  // Najpierw próbujemy znaleźć nowy polskojęzyczny temat, potem korzystamy z puli redakcyjnej.
+  const got=await fetchFreshPolishFact();
+  if(!got)showLocalFact();
+ }
+ showNext();
+ window.setInterval(showNext,5*60*1000);
 })();
