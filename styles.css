@@ -1840,3 +1840,11 @@ body:has(.next-publication) > .masthead > .daily-curiosity p{
   .masthead>.tagline-first::after,
   .masthead>.tagline-memory::after{animation:none!important;opacity:0!important;}
 }
+
+
+/* Nieco większa data publikacji następnego SMACZKA na stronie głównej. */
+#next-date{
+  font-size:clamp(16px,2.1vw,21px)!important;
+  line-height:1.45!important;
+  letter-spacing:.08em!important;
+}
