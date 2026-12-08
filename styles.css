@@ -1473,5 +1473,10 @@ body.age-confirmed .gallery .reaction-required{margin:4px 0 0;padding:6px 8px;fo
 }
 
 
-/* Przenieś rubrykę ciekawostek o jeden wiersz wyżej — nad pasek publikacji. */
-.next-publication .daily-curiosity{order:-1!important;}
+/* CIEKAWOSTKI wyśrodkowane pomiędzy szczęśliwym numerkiem a nagłówkiem następnego Smaczka. */
+.next-publication .daily-curiosity{
+  order:0!important;
+  align-self:center;
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
