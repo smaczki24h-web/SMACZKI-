@@ -1559,3 +1559,21 @@ body:has(.next-publication) > .masthead .tagline{
   -webkit-backdrop-filter:none!important;
   backdrop-filter:none!important;
 }
+
+
+/* Szczęśliwy numerek przeniesiony na lewą stronę wiersza. */
+.next-publication .lucky-number{
+  right:auto!important;
+  left:0!important;
+}
+@media(max-width:700px){
+  .next-publication .publication-topline{
+    justify-content:flex-start!important;
+    padding-left:0!important;
+    padding-right:0!important;
+  }
+  .next-publication .lucky-number{
+    left:0!important;
+    right:auto!important;
+  }
+}
