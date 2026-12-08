@@ -2483,13 +2483,13 @@ body:has(.next-publication):not(.age-confirmed) .upcoming-artwork-title-label{
   text-align:left!important;
 }
 
-/* Logo lekko powiększone, nadal proporcjonalne do układu strony. */
+/* Logo powiększone tak, by optycznie zbliżało się do tytułu kolejnego Smaczka. */
 body:has(.next-publication):not(.age-confirmed)>.masthead .logo{
   display:block!important;
-  width:min(74vw,315px)!important;
-  max-width:84vw!important;
+  width:min(86vw,365px)!important;
+  max-width:90vw!important;
   height:auto!important;
-  max-height:15svh!important;
+  max-height:18svh!important;
   margin:0 auto 2px!important;
   padding:0!important;
   flex:0 1 auto!important;
@@ -2498,7 +2498,7 @@ body:has(.next-publication):not(.age-confirmed)>.masthead .logo img{
   display:block!important;
   width:100%!important;
   height:auto!important;
-  max-height:15svh!important;
+  max-height:18svh!important;
   object-fit:contain!important;
   object-position:center!important;
   filter:brightness(1.08) contrast(1.04) drop-shadow(0 5px 16px rgba(185,168,132,.18))!important;
@@ -2506,6 +2506,6 @@ body:has(.next-publication):not(.age-confirmed)>.masthead .logo img{
 @media(max-height:700px){
   body:has(.next-publication):not(.age-confirmed)>.masthead .logo,
   body:has(.next-publication):not(.age-confirmed)>.masthead .logo img{
-    max-height:11.5svh!important;
+    max-height:13svh!important;
   }
 }
