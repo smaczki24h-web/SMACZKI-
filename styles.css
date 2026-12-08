@@ -2276,3 +2276,180 @@ body:has(.next-publication) > .masthead > .daily-curiosity p{
   margin-right:auto!important;
   box-sizing:border-box!important;
 }
+
+
+/* Końcowe, responsywne dopasowanie ekranu startowego — wszystkie elementy mieszczą się w widoku. */
+@media(max-height:1000px){
+  body:has(.next-publication):not(.age-confirmed){
+    height:100svh!important;
+    min-height:100svh!important;
+    overflow:hidden!important;
+  }
+  body:has(.next-publication):not(.age-confirmed)>.masthead{
+    flex:0 0 33svh!important;
+    height:33svh!important;
+    min-height:0!important;
+    max-height:33svh!important;
+    padding:3px 8px!important;
+    gap:1px!important;
+    justify-content:center!important;
+  }
+  body:has(.next-publication):not(.age-confirmed)>.masthead .logo,
+  body:has(.next-publication):not(.age-confirmed)>.masthead .logo img{
+    width:min(66vw,270px)!important;
+    max-height:12svh!important;
+    height:auto!important;
+    margin:0 auto!important;
+    object-fit:contain!important;
+  }
+  body:has(.next-publication):not(.age-confirmed)>.masthead>.tagline{
+    max-width:96vw!important;
+    margin:0!important;
+    font-size:clamp(9px,1.4vh,14px)!important;
+    line-height:1.08!important;
+    letter-spacing:.08em!important;
+  }
+  body:has(.next-publication):not(.age-confirmed)>.masthead>.lucky-number{
+    margin:0 auto!important;
+    transform:scale(.76)!important;
+    transform-origin:center!important;
+  }
+  body:has(.next-publication):not(.age-confirmed)>.masthead>.daily-curiosity{
+    width:min(94vw,680px)!important;
+    max-height:9svh!important;
+    margin:1px auto!important;
+    padding:3px 6px!important;
+    overflow:hidden!important;
+  }
+  body:has(.next-publication):not(.age-confirmed)>.masthead>.daily-curiosity h2{
+    margin:0 0 1px!important;
+    padding:0 4px!important;
+    font-size:8px!important;
+    line-height:1.05!important;
+  }
+  body:has(.next-publication):not(.age-confirmed)>.masthead>.daily-curiosity p{
+    font-size:clamp(7px,.95vh,9px)!important;
+    line-height:1.12!important;
+    margin:0!important;
+  }
+  body:has(.next-publication):not(.age-confirmed)>main{
+    flex:1 1 67svh!important;
+    width:100%!important;
+    height:67svh!important;
+    min-height:0!important;
+    max-height:67svh!important;
+    overflow:hidden!important;
+  }
+  body:has(.next-publication):not(.age-confirmed)>main>.next-publication{
+    display:flex!important;
+    width:100%!important;
+    height:100%!important;
+    min-height:0!important;
+    max-height:100%!important;
+    box-sizing:border-box!important;
+    padding:3px 9px!important;
+    gap:clamp(3px,.55vh,6px)!important;
+    justify-content:center!important;
+    overflow:visible!important;
+  }
+  body:has(.next-publication):not(.age-confirmed)>main>.next-publication>.publication-topline{
+    min-height:clamp(8px,1.1vh,12px)!important;
+    height:auto!important;
+  }
+  body:has(.next-publication):not(.age-confirmed) .upcoming-artwork-title{
+    width:min(100%,900px)!important;
+    margin:0 auto!important;
+    padding:0!important;
+    gap:2px!important;
+  }
+  body:has(.next-publication):not(.age-confirmed) .upcoming-artwork-title-label{
+    font-size:clamp(7px,.95vh,9px)!important;
+    line-height:1.1!important;
+  }
+  body:has(.next-publication):not(.age-confirmed) .upcoming-artwork-title strong{
+    padding:4px 8px!important;
+    font-size:clamp(10px,1.5vh,15px)!important;
+    line-height:1.12!important;
+  }
+  body:has(.next-publication):not(.age-confirmed)>main>.next-publication h1#next-title{
+    width:100%!important;
+    margin:0!important;
+    font-size:clamp(22px,4.8vh,48px)!important;
+    line-height:1.02!important;
+  }
+  body:has(.next-publication):not(.age-confirmed)>main>.next-publication>#next-detail{
+    margin:0!important;
+    font-size:clamp(10px,1.5vh,15px)!important;
+    line-height:1.12!important;
+  }
+  body:has(.next-publication):not(.age-confirmed)>main>.next-publication>.countdown:not([hidden]){
+    width:min(100%,900px)!important;
+    margin:2px auto 0!important;
+    gap:3px!important;
+  }
+  body:has(.next-publication):not(.age-confirmed) .flip-prefix{
+    font-size:clamp(7px,.95vh,9px)!important;
+    line-height:1.05!important;
+  }
+  body:has(.next-publication):not(.age-confirmed) .flip-clock{
+    gap:clamp(2px,.4vw,5px)!important;
+    flex-wrap:nowrap!important;
+  }
+  body:has(.next-publication):not(.age-confirmed) .flip-unit{gap:2px!important;}
+  body:has(.next-publication):not(.age-confirmed) .flip-digit{
+    width:clamp(19px,4vw,40px)!important;
+    height:clamp(27px,4.7vh,44px)!important;
+    font-size:clamp(17px,3.4vh,31px)!important;
+  }
+  body:has(.next-publication):not(.age-confirmed) .flip-label{
+    font-size:clamp(6px,.8vh,8px)!important;
+  }
+  body:has(.next-publication):not(.age-confirmed) .age-entry-wrap{
+    margin:2px auto 0!important;
+    gap:3px!important;
+  }
+  body:has(.next-publication):not(.age-confirmed) .age-entry{
+    min-width:min(78vw,290px)!important;
+    padding:5px 10px!important;
+    gap:9px!important;
+  }
+  body:has(.next-publication):not(.age-confirmed) .age-entry-icon{
+    width:clamp(31px,4.4vh,42px)!important;
+    height:clamp(31px,4.4vh,42px)!important;
+    font-size:clamp(14px,2.1vh,18px)!important;
+  }
+  body:has(.next-publication):not(.age-confirmed) .age-entry-label,
+  body:has(.next-publication):not(.age-confirmed) .age-entry-label strong{
+    font-size:clamp(9px,1.35vh,13px)!important;
+  }
+  body:has(.next-publication):not(.age-confirmed) .age-entry-click{
+    min-width:48px!important;
+    min-height:30px!important;
+    padding:3px 7px!important;
+    font-size:12px!important;
+  }
+  body:has(.next-publication):not(.age-confirmed) .age-entry-hint{
+    max-width:94vw!important;
+    font-size:clamp(7px,.95vh,9px)!important;
+    line-height:1.08!important;
+  }
+}
+@media(max-height:700px){
+  body:has(.next-publication):not(.age-confirmed)>.masthead{
+    flex-basis:29svh!important;
+    height:29svh!important;
+    max-height:29svh!important;
+  }
+  body:has(.next-publication):not(.age-confirmed)>main{
+    flex-basis:71svh!important;
+    height:71svh!important;
+    max-height:71svh!important;
+  }
+  body:has(.next-publication):not(.age-confirmed)>.masthead .logo,
+  body:has(.next-publication):not(.age-confirmed)>.masthead .logo img{
+    max-height:10svh!important;
+  }
+  body:has(.next-publication):not(.age-confirmed)>.masthead>.daily-curiosity{
+    max-height:7svh!important;
+  }
+}
