@@ -2550,3 +2550,62 @@ body:before{display:none!important;content:none!important}
 
 /* Usunięcie wyłącznie migających gwiazd — pozostałe elementy bez zmian. */
 .logo-cosmos .cosmos-star{display:none!important}
+
+
+/* Finalne dopasowanie: większe logo, spójne tło i pełny ekran bez obcinania treści. */
+body:has(.next-publication):not(.age-confirmed) > .masthead{
+  flex:0 0 36svh!important;
+  height:36svh!important;
+  min-height:0!important;
+  max-height:36svh!important;
+  padding:5px 12px 3px!important;
+  justify-content:center!important;
+  gap:2px!important;
+  background:
+    radial-gradient(ellipse at 50% 48%,rgba(57,52,43,.32),transparent 55%),
+    #050505!important;
+}
+body:has(.next-publication):not(.age-confirmed) > .masthead .logo{
+  width:min(97vw,820px)!important;
+  height:28svh!important;
+  max-height:28svh!important;
+  margin:0 auto!important;
+  background:transparent!important;
+}
+body:has(.next-publication):not(.age-confirmed) > .masthead .logo img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-height:28svh!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  background:transparent!important;
+  mix-blend-mode:screen!important;
+  filter:brightness(1.12) contrast(1.04) saturate(.88) drop-shadow(0 8px 20px rgba(185,168,132,.16))!important;
+}
+body:has(.next-publication):not(.age-confirmed) > .masthead .tagline{
+  margin:0!important;
+  line-height:1.12!important;
+  font-size:clamp(10px,1.9vh,18px)!important;
+  color:#e4e1d8!important;
+}
+body:has(.next-publication):not(.age-confirmed) > main{
+  flex:1 1 64svh!important;
+  height:64svh!important;
+  min-height:0!important;
+}
+@media(max-height:700px){
+  body:has(.next-publication):not(.age-confirmed) > .masthead{
+    flex-basis:34svh!important;height:34svh!important;max-height:34svh!important;
+  }
+  body:has(.next-publication):not(.age-confirmed) > .masthead .logo,
+  body:has(.next-publication):not(.age-confirmed) > .masthead .logo img{
+    height:25svh!important;max-height:25svh!important;
+  }
+  body:has(.next-publication):not(.age-confirmed) > main{
+    flex-basis:66svh!important;height:66svh!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  body:has(.next-publication):not(.age-confirmed) > .masthead .logo img{scroll-behavior:auto}
+}
