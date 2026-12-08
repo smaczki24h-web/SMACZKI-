@@ -1439,3 +1439,35 @@ body.age-confirmed .gallery .reaction-required{margin:4px 0 0;padding:6px 8px;fo
   .daily-curiosity{width:calc(100% - 20px);padding:9px 10px 11px}
   .daily-curiosity p{font-size:11px;line-height:1.55}
 }
+
+
+/* Ciekawostki w widocznej części ekranu odliczania — pełna treść, bez obcinania. */
+.next-publication .daily-curiosity{
+  order:1;
+  width:min(100%,900px);
+  margin:0 auto!important;
+  padding:10px 14px 12px;
+  flex:0 0 auto;
+  display:block!important;
+  height:auto!important;
+  max-height:none!important;
+  overflow:visible!important;
+  text-align:left;
+}
+.next-publication .daily-curiosity h2{display:inline-block;margin:0 0 7px}
+.next-publication .daily-curiosity p{
+  display:block!important;
+  height:auto!important;
+  max-height:none!important;
+  overflow:visible!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere;
+  line-height:1.55;
+  font-size:clamp(12px,1.5vw,15px);
+  -webkit-line-clamp:unset!important;
+  line-clamp:unset!important;
+}
+@media(max-width:600px){
+  .next-publication .daily-curiosity{width:100%;padding:9px 10px 11px}
+  .next-publication .daily-curiosity p{font-size:12px;line-height:1.5}
+}
