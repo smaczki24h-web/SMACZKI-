@@ -1982,3 +1982,7 @@ body:has(.next-publication) > .masthead > .daily-curiosity p{
     padding:10px 12px;
   }
 }
+
+/* Zmniejszenie napisu nagłówka o połowę. */
+.upcoming-artwork-title-label{font-size:clamp(8px,1.1vw,12px);line-height:1.28;padding:12px 18px;}
+@media(max-width:600px){.upcoming-artwork-title-label{font-size:clamp(7px,2vw,9.5px);padding:10px 12px;}}
