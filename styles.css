@@ -3019,3 +3019,9 @@ body:has(.next-publication):not(.age-confirmed) .upcoming-artwork-title strong{
   box-shadow:0 5px 16px #0007,inset 0 0 18px #8a613322!important;text-shadow:none!important;
 }
 @media(max-width:600px){#upcoming-artwork-title-value{padding:11px 12px!important;}}
+
+
+/* Delikatnie większa etykieta tytułu następnego Smaczka. */
+#upcoming-artwork-title .upcoming-artwork-title-label{
+  font-size:clamp(11px,2.8vw,15px)!important;
+}
