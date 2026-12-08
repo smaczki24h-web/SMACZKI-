@@ -2017,3 +2017,34 @@ body:has(.next-publication) > .masthead > .daily-curiosity p{
   .next-bottle-image,.next-bottle-spill{animation:none!important;}
   .next-bottle-image{transform:none!important;}
 }
+
+
+/* Korekta widoczności butelki przy nagłówku publikacji. */
+.next-publication h1#next-title .next-bottle-line{
+  padding-top:clamp(112px,15vw,150px)!important;
+  overflow:visible!important;
+}
+.next-publication h1#next-title .next-bottle-scene{
+  left:50%!important;
+  top:0!important;
+  width:82px!important;
+  height:132px!important;
+  transform:translateX(-50%);
+  overflow:visible!important;
+}
+.next-publication h1#next-title .next-bottle-image{
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  opacity:1!important;
+  visibility:visible!important;
+}
+@media(max-width:600px){
+  .next-publication h1#next-title .next-bottle-line{padding-top:102px!important;}
+  .next-publication h1#next-title .next-bottle-scene{
+    left:50%!important;
+    top:0!important;
+    width:66px!important;
+    height:104px!important;
+  }
+}
