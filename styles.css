@@ -2801,38 +2801,3 @@ body > main > .next-publication {
   border: 1px solid rgba(54, 112, 166, 0.62) !important;
   box-shadow: 0 6px 18px rgba(34, 57, 78, 0.16) !important;
 }
-
-
-/* Błyskawice w tle górnej części strony — warstwy dekoracyjne pod treścią. */
-@keyframes smaczki-lightning-pulse {
-  0%, 68%, 72%, 100% { opacity: .16; }
-  69% { opacity: .72; }
-  70% { opacity: .24; }
-  71% { opacity: .56; }
-}
-.masthead { isolation: isolate; }
-.masthead::before {
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 520'%3E%3Cg fill='none' stroke='%237bd7ff' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M115 0 86 104 126 94 65 226 80 135 45 147' stroke-width='2.4' opacity='.72'/%3E%3Cpath d='M1080 0 1045 108 1087 98 1020 238 1038 140 998 151' stroke-width='2.2' opacity='.65'/%3E%3Cpath d='M340 0 324 58 349 52 320 118' stroke-width='1.5' opacity='.34'/%3E%3Cpath d='M860 0 842 62 868 55 835 126' stroke-width='1.5' opacity='.34'/%3E%3C/g%3E%3C/svg%3E"),
-    radial-gradient(ellipse at 50% 50%,#c4b38a30 0%,#8d806b24 22%,#514b4020 45%,transparent 73%);
-  background-repeat: no-repeat;
-  background-position: center top, center;
-  background-size: 100% 100%, 100% 100%;
-  animation: smaczki-lightning-pulse 7.4s steps(1,end) infinite;
-}
-.next-publication { position: relative; isolation: isolate; }
-.next-publication::before {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  pointer-events: none;
-  top: 0; left: 0; right: 0;
-  height: 205px;
-  opacity: .16;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 260'%3E%3Cg fill='none' stroke='%237bd7ff' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M180 0 148 88 188 78 125 205 142 116 104 128' stroke-width='2.2' opacity='.58'/%3E%3Cpath d='M1015 0 984 84 1022 75 962 195 978 108 940 120' stroke-width='2' opacity='.54'/%3E%3C/g%3E%3C/svg%3E") center top / 100% 100% no-repeat;
-  animation: smaczki-lightning-pulse 7.4s steps(1,end) infinite;
-}
-.next-publication > * { position: relative; z-index: 1; }
-@media (prefers-reduced-motion: reduce) {
-  .masthead::before, .next-publication::before { animation: none; opacity: .2; }
-}
