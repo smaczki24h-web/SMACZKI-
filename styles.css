@@ -1888,3 +1888,61 @@ body:has(.next-publication) > .masthead > .daily-curiosity p{
  line-height:1.5;
  overflow-wrap:anywhere;
 }
+
+
+/* Kosmiczna dekoracja wokół logo — warstwa nie wpływa na układ strony. */
+.masthead{position:relative;}
+.logo-cosmos{
+  position:absolute;z-index:0;pointer-events:none;left:50%;top:0;
+  width:min(112vw,980px);height:min(78vw,560px);max-height:100%;
+  transform:translateX(-50%);overflow:hidden;isolation:isolate;
+}
+.logo-cosmos .cosmos-star{
+  position:absolute;display:block;width:2px;height:2px;border-radius:50%;
+  background:#fff8d9;box-shadow:0 0 5px 2px #fff3b866,0 0 12px #9dcfff88;
+  opacity:.25;animation:cosmos-twinkle var(--twinkle,2.8s) ease-in-out infinite;
+  animation-delay:var(--delay,0s);
+}
+.logo-cosmos .cosmos-planet{
+  position:absolute;left:50%;top:48%;display:block;width:var(--size);height:var(--size);
+  margin:calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
+  border-radius:50%;transform-origin:center;
+  animation:cosmos-orbit var(--duration) linear infinite;
+  animation-delay:var(--orbit-delay,0s);
+  filter:drop-shadow(0 0 7px var(--glow));
+  will-change:transform;
+}
+.logo-cosmos .cosmos-planet:before{
+  content:"";position:absolute;inset:0;border-radius:50%;
+  background:var(--planet-surface);
+  box-shadow:inset -5px -4px 8px #000b,inset 2px 2px 5px #ffffff80,0 0 8px var(--glow);
+}
+.logo-cosmos .cosmos-planet:nth-of-type(1){--size:8px;--duration:19s;--orbit-x:clamp(125px,24vw,245px);--glow:#aaa9a0;--planet-surface:radial-gradient(circle at 30% 28%,#eee 0%,#999 35%,#514f4c 78%);}
+.logo-cosmos .cosmos-planet:nth-of-type(2){--size:12px;--duration:27s;--orbit-x:clamp(145px,29vw,290px);--glow:#e9b879;--planet-surface:radial-gradient(circle at 30% 25%,#fff0c7,#d99c57 48%,#75452c 85%);}
+.logo-cosmos .cosmos-planet:nth-of-type(3){--size:13px;--duration:34s;--orbit-x:clamp(165px,34vw,335px);--glow:#66b9ff;--planet-surface:radial-gradient(circle at 30% 25%,#b5f2ff,#267fca 48%,#12335e 85%);}
+.logo-cosmos .cosmos-planet:nth-of-type(4){--size:10px;--duration:23s;--orbit-x:clamp(135px,27vw,270px);--glow:#f08b62;--planet-surface:radial-gradient(circle at 30% 25%,#ffc39b,#c64c32 55%,#61221c 88%);}
+.logo-cosmos .cosmos-planet:nth-of-type(5){--size:25px;--duration:43s;--orbit-x:clamp(190px,40vw,390px);--glow:#e8c99a;--planet-surface:radial-gradient(circle at 30% 24%,#fff0c9,#c79b65 48%,#654a37 88%);}
+.logo-cosmos .cosmos-planet:nth-of-type(5):after{
+  content:"";position:absolute;left:-24%;top:35%;width:148%;height:30%;
+  border:2px solid #e8c99a99;border-left-color:#fff0d9;border-right-color:#c49c6a;
+  border-radius:50%;transform:rotate(-18deg);
+}
+.logo-cosmos .cosmos-planet:nth-of-type(6){--size:18px;--duration:51s;--orbit-x:clamp(210px,44vw,430px);--glow:#a7d8e6;--planet-surface:radial-gradient(circle at 30% 25%,#e0ffff,#65a6b8 52%,#294b68 90%);}
+.logo-cosmos .cosmos-planet:nth-of-type(7){--size:16px;--duration:59s;--orbit-x:clamp(230px,47vw,460px);--glow:#8de5e7;--planet-surface:radial-gradient(circle at 30% 25%,#d4ffff,#54b9c3 52%,#24516c 90%);}
+.logo-cosmos .cosmos-planet:nth-of-type(8){--size:15px;--duration:67s;--orbit-x:clamp(250px,50vw,490px);--glow:#779bff;--planet-surface:radial-gradient(circle at 30% 25%,#b8caff,#4263b7 55%,#18234e 90%);}
+@keyframes cosmos-orbit{
+  from{transform:rotate(0deg) translateX(var(--orbit-x)) rotate(0deg);}
+  to{transform:rotate(360deg) translateX(var(--orbit-x)) rotate(-360deg);}
+}
+@keyframes cosmos-twinkle{
+  0%,100%{opacity:.15;transform:scale(.65);}
+  45%{opacity:.95;transform:scale(1.8);}
+  65%{opacity:.45;transform:scale(1);}
+}
+@media(max-width:600px){
+  .logo-cosmos{width:115vw;height:82vw;top:0;}
+  .logo-cosmos .cosmos-planet{filter:drop-shadow(0 0 5px var(--glow));}
+}
+@media(prefers-reduced-motion:reduce){
+  .logo-cosmos .cosmos-planet,.logo-cosmos .cosmos-star{animation:none!important;}
+}
