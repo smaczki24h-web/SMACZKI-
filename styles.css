@@ -1480,3 +1480,7 @@ body.age-confirmed .gallery .reaction-required{margin:4px 0 0;padding:6px 8px;fo
   margin-left:auto!important;
   margin-right:auto!important;
 }
+
+
+/* Delikatne uniesienie rubryki CIEKAWOSTKI. */
+.next-publication .daily-curiosity{transform:translateY(-8px);}
