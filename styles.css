@@ -1503,3 +1503,18 @@ body:has(.next-publication) > .masthead .logo img{
     max-height:18vh!important;
   }
 }
+
+
+/* Dalsze lekkie zmniejszenie logo strony. */
+body:has(.next-publication) > .masthead .logo,
+body:has(.next-publication) > .masthead .logo img{
+  width:min(74vw,350px)!important;
+  max-height:19vh!important;
+}
+@media(max-width:600px){
+  body:has(.next-publication) > .masthead .logo,
+  body:has(.next-publication) > .masthead .logo img{
+    width:min(72vw,275px)!important;
+    max-height:16vh!important;
+  }
+}
