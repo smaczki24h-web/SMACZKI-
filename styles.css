@@ -2546,3 +2546,7 @@ body:has(.next-publication):not(.age-confirmed)>.masthead .logo img{
 /* Usunięcie dekoracyjnych gwiazd i drobinek z tła strony */
 body:before{display:none!important;content:none!important}
 .space-dust{display:none!important}
+
+
+/* Usunięcie wyłącznie migających gwiazd — pozostałe elementy bez zmian. */
+.logo-cosmos .cosmos-star{display:none!important}
