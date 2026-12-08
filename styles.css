@@ -1850,49 +1850,53 @@ body:has(.next-publication) > .masthead > .daily-curiosity p{
 }
 
 
-/* SMACZKI — pulsowanie, delikatny ruch na boki i złoty blask daty publikacji. */
-#next-date{
+/* SMACZKI — animacja dotyczy konkretnej daty i godziny publikacji. */
+#next-detail{
   position:relative;
+  display:inline-block;
   isolation:isolate;
   transform-origin:center center;
-  animation:smaczki-date-motion 3.2s ease-in-out infinite;
+  animation:smaczki-publish-date-motion 3.2s ease-in-out infinite;
   will-change:transform;
 }
-#next-date::after{
-  content:"";
+#next-detail::after{
+  content:attr(data-current);
   position:absolute;
-  z-index:5;
-  inset:-8px -12px;
+  inset:0;
+  display:block;
   pointer-events:none;
+  color:transparent;
+  -webkit-text-fill-color:transparent;
   background:linear-gradient(108deg,
     transparent 0%,
     transparent 38%,
     rgba(255,205,92,0) 43%,
-    rgba(255,218,125,.18) 47%,
-    rgba(255,241,190,.78) 50%,
-    rgba(255,190,55,.28) 53%,
+    rgba(255,218,125,.22) 47%,
+    rgba(255,241,190,.98) 50%,
+    rgba(255,190,55,.38) 53%,
     rgba(255,205,92,0) 58%,
     transparent 64%,
     transparent 100%);
   background-size:240% 100%;
   background-position:130% 0;
-  mix-blend-mode:screen;
-  filter:drop-shadow(0 0 5px rgba(255,196,75,.65));
-  animation:smaczki-date-gold-shine 3.8s ease-in-out infinite;
+  -webkit-background-clip:text;
+  background-clip:text;
+  filter:drop-shadow(0 0 5px rgba(255,196,75,.7));
+  animation:smaczki-publish-date-shine 3.8s ease-in-out infinite;
 }
-@keyframes smaczki-date-motion{
+@keyframes smaczki-publish-date-motion{
   0%,100%{transform:translateX(0) scale(1);}
   25%{transform:translateX(-5px) scale(1.045);}
   50%{transform:translateX(0) scale(1.085);}
   75%{transform:translateX(5px) scale(1.04);}
 }
-@keyframes smaczki-date-gold-shine{
+@keyframes smaczki-publish-date-shine{
   0%{background-position:130% 0;opacity:0;}
   12%{opacity:1;}
   76%{opacity:1;}
   100%{background-position:-130% 0;opacity:0;}
 }
 @media(prefers-reduced-motion:reduce){
-  #next-date,#next-date::after{animation:none!important;transform:none!important;will-change:auto;}
-  #next-date::after{display:none!important;}
+  #next-detail,#next-detail::after{animation:none!important;transform:none!important;will-change:auto;}
+  #next-detail::after{display:none!important;}
 }
