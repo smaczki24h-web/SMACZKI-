@@ -1756,36 +1756,16 @@ body:has(.next-publication) > .masthead > .daily-curiosity p{
   }
 }
 
-
-/* SMACZKI — mrugająca powieka oka w logo, bez zmiany układu strony. */
-.masthead>.logo{overflow:visible;}
-.masthead>.logo::after{
-  content:"";
-  position:absolute;
-  z-index:3;
-  left:39.5%;
-  top:37.5%;
-  width:21.5%;
-  height:26%;
-  pointer-events:none;
-  border-radius:50%;
-  background:linear-gradient(180deg,
-    #28231d 0%,
-    #786b58 18%,
-    #b9aa91 38%,
-    #887963 57%,
-    #3b3026 78%,
-    #17130f 100%);
-  box-shadow:inset 0 3px 5px #d5c6a755, inset 0 -4px 7px #080706aa,
-    0 1px 3px #090806;
-  transform:scaleY(0);
+/* SMACZKI — subtelny ruch logo bez zmiany jego rozmiaru ani układu. */
+.masthead>.logo{
   transform-origin:center center;
-  animation:smaczki-eye-blink 6.2s ease-in-out infinite;
+  animation:smaczki-logo-float 5s ease-in-out infinite;
+  will-change:transform;
 }
-@keyframes smaczki-eye-blink{
-  0%, 91%, 95%, 100%{transform:scaleY(0);}
-  92.2%, 93.4%{transform:scaleY(1);}
+@keyframes smaczki-logo-float{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-9px);}
 }
 @media(prefers-reduced-motion:reduce){
-  .masthead>.logo::after{animation:none!important;transform:scaleY(0)!important;}
+  .masthead>.logo{animation:none!important;transform:none!important;will-change:auto;}
 }
