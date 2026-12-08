@@ -1769,3 +1769,30 @@ body:has(.next-publication) > .masthead > .daily-curiosity p{
 @media(prefers-reduced-motion:reduce){
   .masthead>.logo{animation:none!important;transform:none!important;will-change:auto;}
 }
+
+
+/* SMACZKI — elektryczne drżenie hasła, bez zmiany układu strony. */
+.masthead>.tagline-first,
+.masthead>.tagline-memory{
+  animation:smaczki-electric-jitter 1.8s steps(1,end) infinite;
+  transform-origin:center center;
+}
+.masthead>.tagline-memory{
+  animation-delay:.17s;
+}
+@keyframes smaczki-electric-jitter{
+  0%, 12%, 24%, 38%, 52%, 67%, 81%, 100%{translate:0 0;rotate:0deg;}
+  13%{translate:-1px 0;rotate:-.25deg;}
+  15%{translate:1px -1px;rotate:.3deg;}
+  17%{translate:0 1px;rotate:-.2deg;}
+  39%{translate:1px 0;rotate:.25deg;}
+  41%{translate:-1px 1px;rotate:-.3deg;}
+  43%{translate:0 -1px;rotate:.2deg;}
+  68%{translate:-1px 1px;rotate:-.25deg;}
+  70%{translate:1px 0;rotate:.3deg;}
+  72%{translate:0 -1px;rotate:-.2deg;}
+}
+@media(prefers-reduced-motion:reduce){
+  .masthead>.tagline-first,
+  .masthead>.tagline-memory{animation:none!important;translate:none!important;rotate:none!important;}
+}
