@@ -2258,3 +2258,28 @@ body:has(.next-publication) > .masthead > .daily-curiosity p{
     flex-basis:69svh!important;height:69svh!important;max-height:69svh!important;
   }
 }
+
+
+/* Zaokrąglona, półprzezroczysta rubryka tytułu — ciepły papierowy odcień wtapia się w kosmiczne tło. */
+.upcoming-artwork-title{
+  padding:10px 12px;
+  border:1px solid rgba(201,174,132,.24);
+  border-radius:16px;
+  background:rgba(168,139,99,.13);
+  box-shadow:0 8px 24px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,244,220,.07);
+  -webkit-backdrop-filter:blur(7px);
+  backdrop-filter:blur(7px);
+  overflow:hidden;
+}
+.upcoming-artwork-title strong{
+  border:1px solid rgba(201,174,132,.48);
+  border-radius:11px;
+  background-color:rgba(234,213,176,.34);
+  background-image:none;
+  box-shadow:inset 0 1px 0 rgba(255,248,230,.16),0 2px 8px rgba(0,0,0,.12);
+  text-shadow:0 1px 0 rgba(255,239,210,.35);
+}
+@media(max-width:600px){
+  .upcoming-artwork-title{padding:8px 9px;border-radius:13px;}
+  .upcoming-artwork-title strong{border-radius:9px;}
+}
