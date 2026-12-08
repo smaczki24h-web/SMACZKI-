@@ -1946,3 +1946,37 @@ body:has(.next-publication) > .masthead > .daily-curiosity p{
 @media(prefers-reduced-motion:reduce){
   .logo-cosmos .cosmos-planet,.logo-cosmos .cosmos-star{animation:none!important;}
 }
+
+
+/* Miniaturowy wędrowiec z butelką DZIKA KACZKA po słowie ZOSTAJĄ. */
+.masthead>.tagline-first .tiny-walker{
+  display:inline-block;
+  position:relative;
+  width:clamp(35px,5.2vw,48px);
+  height:clamp(36px,5.4vw,50px);
+  margin-left:7px;
+  vertical-align:middle;
+  overflow:visible;
+  animation:tiny-walker-travel 3.8s ease-in-out infinite;
+  transform-origin:center bottom;
+}
+.tiny-walker svg{display:block;width:100%;height:100%;overflow:visible;}
+.tiny-walker .walker-body{transform-origin:28px 48px;animation:tiny-walker-bob .42s ease-in-out infinite alternate;}
+.tiny-walker .walker-leg-a{transform-origin:22px 39px;animation:tiny-walker-step .42s ease-in-out infinite alternate;}
+.tiny-walker .walker-leg-b{transform-origin:33px 39px;animation:tiny-walker-step .42s ease-in-out infinite alternate-reverse;}
+.tiny-walker .walker-bottle{transform-origin:5px 12px;animation:tiny-walker-bottle .42s ease-in-out infinite alternate;}
+@keyframes tiny-walker-travel{
+  0%,100%{translate:0 0;}
+  50%{translate:9px 0;}
+}
+@keyframes tiny-walker-bob{from{translate:0 0;}to{translate:0 -1.7px;}}
+@keyframes tiny-walker-step{from{rotate:-19deg;}to{rotate:19deg;}}
+@keyframes tiny-walker-bottle{from{rotate:-7deg;}to{rotate:9deg;}}
+@media(max-width:600px){
+ .masthead>.tagline-first .tiny-walker{width:34px;height:36px;margin-left:4px;}
+}
+@media(prefers-reduced-motion:reduce){
+ .masthead>.tagline-first .tiny-walker,
+ .tiny-walker .walker-body,.tiny-walker .walker-leg-a,
+ .tiny-walker .walker-leg-b,.tiny-walker .walker-bottle{animation:none!important;}
+}
