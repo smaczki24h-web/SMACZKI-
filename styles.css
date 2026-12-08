@@ -2877,3 +2877,70 @@ body:has(.next-publication):not(.age-confirmed) .upcoming-artwork-title strong{
   body:has(.next-publication):not(.age-confirmed) .upcoming-artwork-title-label{padding:9px 10px!important;font-size:clamp(14px,4vw,19px)!important;}
   body:has(.next-publication):not(.age-confirmed) .upcoming-artwork-title strong{padding:11px 12px!important;font-size:clamp(18px,5.2vw,25px)!important;}
 }
+
+
+/* Etykieta tytułu następnego SMACZKA — typografia identyczna jak „DO PUBLIKACJI”. */
+body:has(.next-publication):not(.age-confirmed) .upcoming-artwork-title{
+  display:flex!important;
+  width:min(96%,1200px)!important;
+  max-width:1200px!important;
+  margin:8px auto 18px!important;
+  padding:0!important;
+  gap:8px!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  text-align:left!important;
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+body:has(.next-publication):not(.age-confirmed) .upcoming-artwork-title-label{
+  display:block!important;
+  align-self:flex-start!important;
+  width:auto!important;
+  max-width:100%!important;
+  margin:0!important;
+  padding:0!important;
+  color:#c5b99d!important;
+  font-family:'DM Sans',sans-serif!important;
+  font-size:clamp(10px,1.6vw,17px)!important;
+  font-weight:700!important;
+  letter-spacing:.24em!important;
+  line-height:1.35!important;
+  text-align:left!important;
+  text-shadow:none!important;
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+body:has(.next-publication):not(.age-confirmed) .upcoming-artwork-title strong{
+  align-self:flex-start!important;
+  width:100%!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0!important;
+  text-align:left!important;
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+@media(max-width:600px){
+  body:has(.next-publication):not(.age-confirmed) .upcoming-artwork-title{
+    width:100%!important;
+    margin:6px auto 12px!important;
+    padding:0 8px!important;
+    align-items:flex-start!important;
+  }
+  body:has(.next-publication):not(.age-confirmed) .upcoming-artwork-title-label{
+    font-size:clamp(9px,2.5vw,13px)!important;
+    letter-spacing:.24em!important;
+  }
+}
