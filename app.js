@@ -550,103 +550,19 @@ document.addEventListener("keydown",event=>{
 });
 
 
-// Zgoda przeglądarki oraz rejestracja rzeczywistej subskrypcji Web Push.
-const SMACZKI_PUSH_PUBLIC_KEY = "BMY3qoEFdATg-fRx9__sG_wzz2VKVfyvSWMs6e0aFN6igEJEhywWkzcKOBRP9iw_P9FdeYgRlF745eIans05rxc";
-const SMACZKI_PUSH_ENDPOINT = "https://ocmgnflwxkykqsaoexrw.supabase.co/functions/v1/smaczki-push";
-
-function smaczkiBase64UrlToBytes(base64String) {
- const padding = "=".repeat((4 - base64String.length % 4) % 4);
- const base64 = (base64String + padding).replace(/-/g, "+").replace(/_/g, "/");
- const raw = atob(base64);
- return Uint8Array.from([...raw].map(char => char.charCodeAt(0)));
-}
-
-async function saveSmaczkiPushSubscription(subscription, action = "subscribe") {
- const response = await fetch(SMACZKI_PUSH_ENDPOINT, {
-  method: "POST",
-  headers: { "Content-Type": "application/json", "apikey": "sb_publishable_lMhqr6aGQSElQ2VYABkX5A_mXTi1Zkf" },
-  body: JSON.stringify({ action, subscription: subscription.toJSON ? subscription.toJSON() : subscription })
- });
- if (!response.ok) {
-  const result = await response.json().catch(() => ({}));
-  throw new Error(result.error || "Nie udało się zapisać subskrypcji.");
- }
- return response.json();
-}
-
-async function enableSmaczkiPush() {
- if (!("serviceWorker" in navigator) || !("PushManager" in window)) {
-  throw new Error("Ta przeglądarka nie obsługuje powiadomień Push.");
- }
- const registration = await navigator.serviceWorker.register("./service-worker.js?v=20261209-push-1", { scope: "./" });
- await navigator.serviceWorker.ready;
- let subscription = await registration.pushManager.getSubscription();
- if (!subscription) {
-  subscription = await registration.pushManager.subscribe({
-   userVisibleOnly: true,
-   applicationServerKey: smaczkiBase64UrlToBytes(SMACZKI_PUSH_PUBLIC_KEY)
-  });
- }
- await saveSmaczkiPushSubscription(subscription, "subscribe");
- return subscription;
-}
-
-function setupSmaczkiNotificationConsent(){
- const button=document.getElementById("notification-opt-in");
- if(!button)return;
- const status=document.getElementById("notification-opt-in-status");
- const label=button.querySelector("span:last-child");
- const showStatus=(message)=>{if(status)status.textContent=message;};
- const showState=()=>{
-  if(!("Notification" in window)){
-   button.disabled=true;label.textContent="POWIADOMIENIA NIEDOSTĘPNE";
-   showStatus("Ta przeglądarka nie obsługuje powiadomień.");
-   return;
+// Jednorazowe sprzątanie po wycofaniu powiadomień Web Push.
+(async()=>{
+ if(!("serviceWorker" in navigator))return;
+ try{
+  const base=new URL("./",location.href).href;
+  const registrations=await navigator.serviceWorker.getRegistrations();
+  for(const registration of registrations){
+   if(!registration.scope.startsWith(base))continue;
+   try{
+    const subscription=await registration.pushManager?.getSubscription();
+    if(subscription)await subscription.unsubscribe();
+   }catch(error){console.warn("Nie udało się usunąć lokalnej subskrypcji powiadomień:",error);}
+   await registration.unregister();
   }
-  if(Notification.permission==="granted"){
-   label.textContent="POWIADOMIENIA WŁĄCZONE";
-  }else if(Notification.permission==="denied"){
-   label.textContent="POWIADOMIENIA ZABLOKOWANE";
-   showStatus("Zmienisz zgodę w ustawieniach witryny w przeglądarce.");
-  }
- };
- showState();
- button.addEventListener("click",async()=>{
-  if(!("Notification" in window)){
-   showStatus("Twoja przeglądarka nie obsługuje powiadomień.");
-   return;
-  }
-  if(!window.isSecureContext){
-   showStatus("Powiadomienia wymagają bezpiecznego połączenia HTTPS.");
-   return;
-  }
-  if(Notification.permission==="denied"){
-   showStatus("Przeglądarka wcześniej zablokowała zgodę. Odblokuj powiadomienia w ustawieniach witryny.");
-   return;
-  }
-  button.disabled=true;
-  try{
-   let permission=Notification.permission;
-   if(permission!=="granted"){
-    showStatus("Oczekiwanie na Twoją decyzję w oknie przeglądarki…");
-    permission=await Notification.requestPermission();
-   }
-   if(permission!=="granted"){
-    label.textContent="POWIADOMIENIA NIEAKTYWNE";
-    showStatus("Nie udzielono zgody na powiadomienia.");
-    return;
-   }
-   showStatus("Rejestrowanie powiadomień na tym urządzeniu…");
-   await enableSmaczkiPush();
-   label.textContent="POWIADOMIENIA WŁĄCZONE";
-   showStatus("Subskrypcja tego urządzenia została zapisana. Kończymy konfigurację wysyłania nowych Smaczków.");
-  }catch(error){
-   console.warn("Nie udało się uruchomić powiadomień Push:",error);
-   showStatus(error.message || "Nie udało się włączyć powiadomień. Spróbuj ponownie.");
-  }finally{
-   button.disabled=false;
-   showState();
-  }
- });
-}
-setupSmaczkiNotificationConsent();
+ }catch(error){console.warn("Nie udało się wyczyścić rejestracji powiadomień:",error);}
+})();
