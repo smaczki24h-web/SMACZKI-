@@ -367,9 +367,7 @@ async function checkArtworkIpView(img){
  const applyViewStage=(viewCount)=>{
   if(!img.isConnected)return;
   if(viewCount>=4)wrapper.classList.add("is-ip-grayscale");
-  if(viewCount>=5){
-   wrapper.classList.add("is-torn");
-  }
+  // Efekt ząbkowanej, podartej krawędzi został wyłączony.
  };
  try{
   const response=await fetch("https://ocmgnflwxkykqsaoexrw.supabase.co/functions/v1/smaczki-ip-view",{
