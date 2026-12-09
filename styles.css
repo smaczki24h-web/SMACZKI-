@@ -3045,3 +3045,21 @@ body:has(.next-publication):not(.age-confirmed) .upcoming-artwork-title strong{
 }
 .public-art-image.is-torn:after{display:none!important;content:none!important;}
 .public-art-image.is-torn .public-art-photo{filter:none!important;}
+
+
+/* Ostateczne wyłączenie poszarpanej ramki w galerii — bez względu na stan podglądu. */
+.public-art-image,
+.public-art-image.is-torn,
+.public-art-image.is-ip-restricted,
+.public-art-image.is-torn.is-ip-restricted{
+  clip-path:none!important;
+  -webkit-clip-path:none!important;
+  filter:none!important;
+  overflow:hidden!important;
+  isolation:auto!important;
+  border-radius:0!important;
+}
+.public-art-image.is-torn:after,
+.public-art-image.is-ip-restricted:after{display:none!important;content:none!important;}
+.public-art-image.is-torn .public-art-photo,
+.public-art-image.is-ip-restricted .public-art-photo{filter:none!important;transform:none!important;}
