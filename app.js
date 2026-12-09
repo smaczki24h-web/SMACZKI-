@@ -564,7 +564,7 @@ function smaczkiBase64UrlToBytes(base64String) {
 async function saveSmaczkiPushSubscription(subscription, action = "subscribe") {
  const response = await fetch(SMACZKI_PUSH_ENDPOINT, {
   method: "POST",
-  headers: { "Content-Type": "application/json" },
+  headers: { "Content-Type": "application/json", "apikey": "sb_publishable_lMhqr6aGQSElQ2VYABkX5A_mXTi1Zkf" },
   body: JSON.stringify({ action, subscription: subscription.toJSON ? subscription.toJSON() : subscription })
  });
  if (!response.ok) {
