@@ -3027,3 +3027,7 @@ body:has(.next-publication):not(.age-confirmed) .upcoming-artwork-title strong{
 }
 
 
+
+
+/* Galeria: usuń ząbkowane krawędzie obrazu przy ograniczonym podglądzie. */
+.public-art-image.is-ip-restricted{clip-path:none!important;-webkit-clip-path:none!important;}
