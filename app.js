@@ -366,7 +366,7 @@ async function checkArtworkIpView(img){
  img.style.visibility="hidden";
  const applyViewStage=(viewCount)=>{
   if(!img.isConnected)return;
-  if(viewCount>=4)wrapper.classList.add("is-ip-grayscale");
+  wrapper.classList.remove("is-ip-grayscale");
   // Efekt ząbkowanej, podartej krawędzi został wyłączony.
  };
  try{
