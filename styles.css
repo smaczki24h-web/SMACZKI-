@@ -1339,9 +1339,8 @@ body.age-confirmed .gallery .reaction-required{margin:4px 0 0;padding:6px 8px;fo
 
 
 /* Etapy ponownego oglądania tego samego Smaczka przez ten sam adres IP. */
-.public-art-image.is-ip-grayscale .public-art-photo{
- filter:grayscale(1) contrast(1.08) brightness(.92);
-}
+/* Ponowne wyświetlenia nie zmieniają już obrazu na czarno-biały. */
+.public-art-image.is-ip-grayscale .public-art-photo{filter:none!important;}
 /* Od piątego wyświetlenia obraz wygląda jak przedarty papier. */
 .public-art-image.is-torn{
  position:relative;
@@ -3063,3 +3062,7 @@ body:has(.next-publication):not(.age-confirmed) .upcoming-artwork-title strong{
 .public-art-image.is-ip-restricted:after{display:none!important;content:none!important;}
 .public-art-image.is-torn .public-art-photo,
 .public-art-image.is-ip-restricted .public-art-photo{filter:none!important;transform:none!important;}
+
+
+/* Galeria: zachowaj pełny kolor obrazu niezależnie od liczby odsłon IP. */
+.public-art-image .public-art-photo{filter:none!important;}
