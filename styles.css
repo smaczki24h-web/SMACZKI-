@@ -3031,3 +3031,17 @@ body:has(.next-publication):not(.age-confirmed) .upcoming-artwork-title strong{
 
 /* Galeria: usuń ząbkowane krawędzie obrazu przy ograniczonym podglądzie. */
 .public-art-image.is-ip-restricted{clip-path:none!important;-webkit-clip-path:none!important;}
+
+
+/* Galeria: obraz bez ząbkowanych, podartych krawędzi — także po kolejnych wyświetleniach. */
+.public-art-image.is-torn,
+.public-art-image.is-ip-restricted,
+.public-art-image.is-torn.is-ip-restricted{
+  clip-path:none!important;
+  -webkit-clip-path:none!important;
+  filter:none!important;
+  overflow:hidden!important;
+  isolation:auto!important;
+}
+.public-art-image.is-torn:after{display:none!important;content:none!important;}
+.public-art-image.is-torn .public-art-photo{filter:none!important;}
