@@ -548,3 +548,67 @@ document.addEventListener("keydown",event=>{
  if(modifier&&["s","u","p"].includes(key)){event.preventDefault();return;}
  if(modifier&&key==="c"&&window.getSelection()?.anchorNode?.parentElement?.closest(".public-art-image,.public-art-photo"))event.preventDefault();
 });
+
+
+// Rzeczywista, natywna zgoda przeglądarki na powiadomienia.
+function setupSmaczkiNotificationConsent(){
+ const button=document.getElementById("notification-opt-in");
+ if(!button)return;
+ const status=document.getElementById("notification-opt-in-status");
+ const label=button.querySelector("span:last-child");
+ const showStatus=(message)=>{if(status)status.textContent=message;};
+ const showState=()=>{
+  if(!("Notification" in window)){
+   button.disabled=true;label.textContent="POWIADOMIENIA NIEDOSTĘPNE";
+   showStatus("Ta przeglądarka nie obsługuje powiadomień.");
+   return;
+  }
+  if(Notification.permission==="granted"){
+   label.textContent="POWIADOMIENIA WŁĄCZONE";
+   showStatus("Zgoda została udzielona w tej przeglądarce.");
+  }else if(Notification.permission==="denied"){
+   label.textContent="POWIADOMIENIA ZABLOKOWANE";
+   showStatus("Zmienisz zgodę w ustawieniach witryny w przeglądarce.");
+  }
+ };
+ showState();
+ button.addEventListener("click",async()=>{
+  if(!("Notification" in window)){
+   showStatus("Twoja przeglądarka nie obsługuje powiadomień.");
+   return;
+  }
+  if(!window.isSecureContext){
+   showStatus("Powiadomienia wymagają bezpiecznego połączenia HTTPS.");
+   return;
+  }
+  if(Notification.permission==="granted"){
+   showStatus("Powiadomienia są już dozwolone w tej przeglądarce.");
+   return;
+  }
+  if(Notification.permission==="denied"){
+   showStatus("Przeglądarka wcześniej zablokowała zgodę. Odblokuj powiadomienia w ustawieniach witryny.");
+   return;
+  }
+  button.disabled=true;
+  showStatus("Oczekiwanie na Twoją decyzję w oknie przeglądarki…");
+  try{
+   const permission=await Notification.requestPermission();
+   if(permission==="granted"){
+    label.textContent="POWIADOMIENIA WŁĄCZONE";
+    showStatus("Dziękujemy! Zgoda na powiadomienia została zapisana przez przeglądarkę.");
+   }else if(permission==="denied"){
+    label.textContent="POWIADOMIENIA ZABLOKOWANE";
+    showStatus("Nie udzielono zgody. Możesz zmienić ją w ustawieniach witryny.");
+   }else{
+    showStatus("Nie udzielono zgody. Możesz spróbować ponownie później.");
+   }
+  }catch(error){
+   console.warn("Nie udało się poprosić o zgodę na powiadomienia:",error);
+   showStatus("Nie udało się wyświetlić prośby o zgodę. Spróbuj w ustawieniach przeglądarki.");
+  }finally{
+   button.disabled=false;
+   showState();
+  }
+ });
+}
+setupSmaczkiNotificationConsent();
