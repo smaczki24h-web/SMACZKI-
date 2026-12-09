@@ -3025,3 +3025,35 @@ body:has(.next-publication):not(.age-confirmed) .upcoming-artwork-title strong{
 #upcoming-artwork-title .upcoming-artwork-title-label{
   font-size:clamp(11px,2.8vw,15px)!important;
 }
+
+
+/* Czerwony przycisk powiadomień — bez zmian w pozostałym układzie pierwszej strony. */
+.notification-opt-in{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  width:min(92%,560px);
+  min-height:54px;
+  margin:18px auto 24px;
+  padding:13px 18px;
+  border:1px solid #ff7777;
+  border-radius:8px;
+  background:linear-gradient(180deg,#e3262d 0%,#a90812 100%);
+  color:#fff8f4;
+  font-family:'DM Sans',sans-serif;
+  font-size:clamp(12px,2.7vw,16px);
+  font-weight:700;
+  letter-spacing:.045em;
+  line-height:1.35;
+  text-align:center;
+  text-shadow:0 1px 2px #500008;
+  box-shadow:0 5px 16px #0009,0 0 15px #e3262d30,inset 0 1px 0 #ffffff35;
+  cursor:pointer;
+}
+.notification-opt-in span[aria-hidden="true"]{font-size:20px;flex:0 0 auto;}
+.notification-opt-in:focus-visible{outline:3px solid #fff;outline-offset:3px;}
+.notification-opt-in:active{transform:translateY(1px);filter:brightness(.94);}
+@media(max-width:600px){
+  .notification-opt-in{width:calc(100% - 24px);min-height:52px;margin:14px auto 20px;padding:12px 10px;gap:8px;letter-spacing:.015em;}
+}
