@@ -138,10 +138,6 @@ document.addEventListener("click",async event=>{
    if(count)count.textContent=String((Number(count.textContent)||0)+1);
   }
   box.querySelector(".reaction-required")?.setAttribute("hidden","");
-  if(box.dataset.requiresReaction==="true"){
-   box.dataset.requiresReaction="false";
-   await loadGallery();
-  }
  }
  const toggle=event.target.closest(".comment-toggle");
  if(toggle){
@@ -434,21 +430,9 @@ async function render(artworks){
  upcomingPublicationAt=upcoming?new Date(upcoming.publish_at).getTime():null;
  const live=artworks.filter(a=>new Date(a.publish_at).getTime()<=now).sort((a,b)=>new Date(b.publish_at)-new Date(a.publish_at));
  const current=live[0]||null;
- let a=current,requiresReaction=false;
- const lastSeenId=localStorage.getItem("smaczki24h-last-seen-artwork");
- const adminView=current?await isAdministrator(current.id):false;
- if(current&&!adminView&&lastSeenId&&lastSeenId!==String(current.id)&&engagementClient){
-  const previous=live.find(item=>String(item.id)===lastSeenId);
-  if(previous){
-   const {data,error}=await engagementClient.from("artwork_reactions").select("reaction")
-    .eq("artwork_id",lastSeenId).eq("visitor_id",getVisitorId()).maybeSingle();
-   if(error||!data){a=previous;requiresReaction=true;}
-  }else{
-   const cached=await getCachedArtwork(lastSeenId);
-   if(cached){a=cached;requiresReaction=true;}
-   else localStorage.removeItem("smaczki24h-last-seen-artwork");
-  }
- }
+ // Każdy opublikowany Smaczek jest dostępny bez obowiązku oceniania.
+ const a=current;
+ const requiresReaction=false;
  if(countdownTimer)clearInterval(countdownTimer);
  document.getElementById("next-title").innerHTML='<span class="headline-line">Następny SMACZEK</span><span class="headline-line">wkrótce</span>';
  const upcomingTitleBox=document.getElementById("upcoming-artwork-title");const upcomingTitle=String(upcoming?.description||"").trim();if(upcomingTitleBox){upcomingTitleBox.hidden=false;const titleValue=document.getElementById("upcoming-artwork-title-value");if(titleValue){titleValue.textContent=upcomingTitle||"TYTUŁ WKRÓTCE";titleValue.hidden=false;}}
