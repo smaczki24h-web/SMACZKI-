@@ -388,9 +388,12 @@ async function checkArtworkIpView(img){
   if(img.complete&&img.naturalWidth)onImageReady();
   else img.addEventListener("load",onImageReady,{once:true});
  }catch(error){
-  console.warn("Nie udało się zweryfikować limitu wyświetleń:",error);
-  wrapper.classList.add("ip-view-error");
-  wrapper.insertAdjacentHTML("beforeend",'<div class="ip-repeat-overlay">NIE MOŻNA ZWERYFIKOWAĆ WYŚWIETLENIA</div>');
+  // Awaria weryfikacji IP nie może ukrywać opublikowanego Smaczka.
+  console.warn("Nie udało się zweryfikować limitu wyświetleń; pokazuję obraz mimo to:",error);
+  wrapper.classList.remove("ip-view-error");
+  wrapper.querySelector(".ip-repeat-overlay")?.remove();
+  img.style.visibility="visible";
+  updateArtworkAgeState(img);
  }
 }
 
