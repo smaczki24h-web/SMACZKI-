@@ -359,7 +359,8 @@ function updateRepeatNotice(){
 async function checkArtworkIpView(img){
  const wrapper=img.closest(".public-art-image");
  if(!wrapper)return;
- img.style.visibility="hidden";
+ // Obraz pozostaje widoczny podczas weryfikacji licznika — poprzedni Smaczek nie znika przedwcześnie.
+ img.style.visibility="visible";
  const applyViewStage=(viewCount)=>{
   if(!img.isConnected)return;
   wrapper.classList.remove("is-ip-grayscale");
