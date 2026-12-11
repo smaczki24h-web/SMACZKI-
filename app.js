@@ -420,21 +420,45 @@ async function isAdministrator(artworkId){
  }catch(error){console.warn("Nie udało się rozpoznać administratora:",error);return false;}
 }
 let countdownTimer=null,refreshTimer=null;
+async function isArtworkImageReady(url){
+ if(!url)return false;
+ const probe=new Image();
+ probe.src=url;
+ try{
+  if(typeof probe.decode==="function")await probe.decode();
+  else await new Promise((resolve,reject)=>{probe.onload=resolve;probe.onerror=reject;});
+  return probe.naturalWidth>0;
+ }catch(_){return false;}
+}
 async function loadGallery(){
  const gallery=document.getElementById("gallery");
  try{
   const response=await fetch("gallery.json?v="+Date.now(),{cache:"no-store"});
   if(!response.ok)throw new Error("Nie udało się pobrać galerii");
   const payload=await response.json();await render(payload.artworks||[]);
- }catch(error){console.error(error);gallery.innerHTML='<div class="empty-state">Nie udało się wczytać galerii. Spróbuj ponownie później.</div>';}
+ }catch(error){
+  // Błąd chwilowego pobrania galerii nie może usuwać ostatniego wyświetlanego Smaczka.
+  console.error("Nie udało się odświeżyć galerii; pozostawiam aktualny obraz:",error);
+  if(!gallery.querySelector(".public-art-photo"))gallery.innerHTML='<div class="empty-state">Nie udało się wczytać galerii. Spróbuj ponownie później.</div>';
+ }
 }
 async function render(artworks){
  const now=Date.now(),upcoming=artworks.filter(a=>new Date(a.publish_at).getTime()>now).sort((a,b)=>new Date(a.publish_at)-new Date(b.publish_at))[0]||null;
  upcomingPublicationAt=upcoming?new Date(upcoming.publish_at).getTime():null;
  const live=artworks.filter(a=>new Date(a.publish_at).getTime()<=now).sort((a,b)=>new Date(b.publish_at)-new Date(a.publish_at));
- const current=live[0]||null;
+ const galleryRoot=document.getElementById("gallery");
+ const existingImage=galleryRoot.querySelector(".public-art-photo");
+ // Nie zastępuj widocznego Smaczka, dopóki nowy obraz nie zostanie pobrany i odkodowany.
+ let a=null;
+ for(const candidate of live){
+  if(existingImage?.dataset.artworkId===String(candidate.id)){a=candidate;break;}
+  if(await isArtworkImageReady(candidate.image_url)){a=candidate;break;}
+ }
+ if(!a&&existingImage){
+  console.warn("Nowy obraz nie jest jeszcze dostępny; pozostawiam dotychczasowy Smaczek.");
+  return;
+ }
  // Każdy opublikowany Smaczek jest dostępny bez obowiązku oceniania.
- const a=current;
  const requiresReaction=false;
  if(countdownTimer)clearInterval(countdownTimer);
  document.getElementById("next-title").innerHTML='<span class="headline-line">Następny SMACZEK</span><span class="headline-line">wkrótce</span>';
@@ -448,9 +472,7 @@ async function render(artworks){
    id:a.id,title:a.title||"",description:a.description||"",publish_at:a.publish_at,views:Number(a.views)||0
   }));
  }
- const galleryRoot=document.getElementById("gallery");
  // Nie przebudowuj DOM, jeśli nadal jest ten sam obraz i ten sam stan blokady.
- const existingImage=galleryRoot.querySelector(".public-art-photo");
  if((a&&existingImage?.dataset.artworkId===String(a.id)&&galleryRoot.dataset.requiresReaction===String(requiresReaction))||(!a&&galleryRoot.querySelector(".empty-state")))return;
 const card=a?'<article class="art-card">'+(a.image_url?'<div class="public-art-image"><img class="public-art-photo" data-artwork-id="'+esc(a.id)+'" data-publish-at="'+esc(a.publish_at)+'" loading="lazy" src="'+esc(a.image_url)+'" alt="'+esc(a.title)+'"></div>':'<div class="empty-state">Obraz chwilowo niedostępny</div>')+engagementMarkup(a.id)+'<div class="art-info"><h3>'+esc(a.title)+'</h3>'+(a.description?'<p>'+esc(a.description)+'</p>':'')+'<div class="art-meta"><span>'+dateText(a.publish_at)+'</span></div></div></article>':'<div class="empty-state">Pierwsze Smaczki pojawią się tutaj już wkrótce.</div>';
  galleryRoot.dataset.requiresReaction=String(requiresReaction);
