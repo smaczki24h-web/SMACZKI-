@@ -1,3 +1,13 @@
 {
-  "items": []
+  "items": [
+    {
+      "id": "e51309d5f75e2e2e4ab4032f",
+      "name": "bf20c963-5b6b-4514-a5d2-931ae4489e71.jpg",
+      "sourcePath": "bf20c963-5b6b-4514-a5d2-931ae4489e71.jpg",
+      "sourceSize": 887967,
+      "sourceTimestamp": 1797092982,
+      "archivePath": "archive/e51309d5f75e2e2e4ab4032f.jpg",
+      "importedAt": "2026-12-12T16:45:13.445Z"
+    }
+  ]
 }
