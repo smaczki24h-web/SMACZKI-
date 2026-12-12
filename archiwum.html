@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#080808">
-  <meta name="description" content="Archiwum obrazów Smaczki24h.">
+  <meta name="description" content="Archiwum obrazów Smaczki24h wraz z komentarzami.">
   <title>ARCHIWUM — SMACZKI24h</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
@@ -13,9 +13,11 @@
     header{max-width:1180px;margin:auto;padding:28px 20px 18px;border-bottom:1px solid #d8b77b44}
     a{color:#e6c58e;text-decoration:none}a:hover{text-decoration:underline}
     .back{font-size:13px;letter-spacing:.08em}.heading{font:700 clamp(30px,6vw,52px)/1.1 'Playfair Display',serif;color:#e6c58e;margin:24px 0 8px}
-    .sub{color:#bdb3a4;margin:0}.grid{max-width:1180px;margin:0 auto;padding:24px 20px 60px;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
+    .sub{color:#bdb3a4;margin:0}.grid{max-width:1180px;margin:0 auto;padding:24px 20px 60px;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
     .item{border:1px solid #d8b77b44;background:#111;border-radius:12px;overflow:hidden}.item img{display:block;width:100%;aspect-ratio:2/3;object-fit:contain;background:#050505}
-    .meta{padding:10px 12px;color:#cfc4b4;font-size:12px;overflow-wrap:anywhere}.empty{grid-column:1/-1;color:#cfc4b4;padding:30px 0}
+    .meta{padding:10px 12px;color:#cfc4b4;font-size:12px;overflow-wrap:anywhere}.description{padding:0 12px 10px;color:#e6c58e;font-size:13px;line-height:1.45}
+    .comments{padding:0 12px 12px}.comments h2{font-size:12px;letter-spacing:.08em;color:#e6c58e;margin:4px 0 8px}.comment{border-top:1px solid #d8b77b33;padding:8px 0;font-size:12px;line-height:1.45;overflow-wrap:anywhere}.comment strong{color:#f5eee2}.comment p{margin:4px 0;color:#d4cabb;white-space:pre-wrap}.comment time{color:#8f867a;font-size:10px}.no-comments{color:#8f867a;font-size:11px}
+    .empty{grid-column:1/-1;color:#cfc4b4;padding:30px 0}
   </style>
 </head>
 <body>
@@ -32,11 +34,16 @@
     fetch(new URL("archive/index.json?v="+Date.now(),base),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Nie udało się pobrać indeksu archiwum.");return r.json();}).then(data=>{
       const items=(Array.isArray(data.items)?data.items:[]).slice().sort((a,b)=>(Number(b.archiveNumber)||0)-(Number(a.archiveNumber)||0)||(Number(b.sourceTimestamp)||0)-(Number(a.sourceTimestamp)||0));
       status.textContent="Liczba zarchiwizowanych obrazów: "+items.length;
-      if(!items.length){grid.innerHTML='<p class="empty">Archiwum czeka na pierwsze zdjęcia z MEGA.</p>';return;}
+      if(!items.length){grid.innerHTML='<p class="empty">Archiwum czeka na pierwsze zdjęcia.</p>';return;}
       grid.innerHTML=items.map((item,index)=>{
         const imageUrl=new URL(String(item.archivePath||""),base).href;
         const number=Number(item.archiveNumber)||index+1;
-        return '<article class="item"><a href="'+escapeHtml(imageUrl)+'" target="_blank" rel="noopener"><img loading="lazy" src="'+escapeHtml(imageUrl)+'" alt="SMACZEK NUMER '+number+'"></a><div class="meta">SMACZEK NUMER '+number+'</div></article>';
+        const comments=Array.isArray(item.comments)?item.comments:[];
+        const commentHtml=comments.length?comments.map(c=>'<article class="comment"><strong>'+escapeHtml(c.author_name||"Gość")+'</strong><p>'+escapeHtml(c.comment||"")+'</p><time>'+escapeHtml(c.created_at?new Date(c.created_at).toLocaleString("pl-PL"):"")+'</time></article>').join(""):'<p class="no-comments">Brak komentarzy do tego Smaczka.</p>';
+        const description=item.description?'<div class="description">'+escapeHtml(item.description)+'</div>':'';
+        const commentsBlock=item.source==="website"?'<section class="comments"><h2>KOMENTARZE ('+comments.length+')</h2>'+commentHtml+'</section>':'';
+        const title=item.title?'<div class="meta">'+escapeHtml(item.title)+'</div>':'<div class="meta">SMACZEK NUMER '+number+'</div>';
+        return '<article class="item"><a href="'+escapeHtml(imageUrl)+'" target="_blank" rel="noopener"><img loading="lazy" src="'+escapeHtml(imageUrl)+'" alt="SMACZEK NUMER '+number+'"></a>'+title+description+commentsBlock+'</article>';
       }).join("");
     }).catch(error=>{status.textContent=error.message;grid.innerHTML='<p class="empty">Nie udało się wczytać archiwum.</p>';});
   </script>
