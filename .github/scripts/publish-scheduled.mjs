@@ -104,7 +104,7 @@ for (const art of removed) {
   const safeExtension = [".jpg", ".jpeg", ".png", ".webp", ".gif"].includes(extension) ? extension : ".jpg";
   const archivePath = path.posix.join(archiveDir, digest + safeExtension);
 
-  const titleNumber = String(art.title || "").match(/(?:SMACZEK\\s*(?:NUMER)?\\s*:?\\s*)(\\d+)/i);
+  const titleNumber = String(art.title || "").match(/(?:SMACZEK\s*(?:NUMER)?\s*:?\s*)(\d+)/i);
   let archiveNumber = titleNumber ? Number(titleNumber[1]) : 0;
   if (!Number.isInteger(archiveNumber) || archiveNumber < FIRST_ARCHIVE_NUMBER || usedNumbers.has(archiveNumber)) {
     archiveNumber = nextNumber + 1;
