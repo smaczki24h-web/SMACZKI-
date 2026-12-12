@@ -20,6 +20,14 @@ try {
   if (error.code !== "ENOENT") throw error;
 }
 
+// Zachowaj istniejące numery. Starszym wpisom bez numeru nadaj je
+// chronologicznie według daty dodania pliku do MEGA.
+const unnumbered = manifest.items.filter(item => !Number.isInteger(Number(item.archiveNumber)) || Number(item.archiveNumber) < 1)
+  .sort((a, b) => (Number(a.sourceTimestamp) || 0) - (Number(b.sourceTimestamp) || 0)
+    || Date.parse(a.importedAt || "") - Date.parse(b.importedAt || ""));
+let nextNumber = manifest.items.reduce((max, item) => Math.max(max, Number(item.archiveNumber) || 0), 0);
+for (const item of unnumbered) item.archiveNumber = ++nextNumber;
+
 const known = new Set(manifest.items.map(item =>
   [item.sourcePath, item.sourceSize, item.sourceTimestamp].join("|")
 ));
@@ -29,7 +37,7 @@ const root = File.fromURL(shareUrl);
 await root.loadAttributes();
 if (!Array.isArray(root.children)) throw new Error("The MEGA link did not resolve to a folder.");
 
-let added = 0;
+const candidates = [];
 let skipped = 0;
 
 async function walk(folder, parentPath = "") {
@@ -41,10 +49,8 @@ async function walk(folder, parentPath = "") {
       await walk(child, relativePath);
       continue;
     }
-
     const extension = path.extname(child.name || "").toLowerCase();
     if (!imageExtensions.has(extension)) continue;
-
     const size = Number(child.size) || 0;
     const timestamp = Number(child.timestamp) || 0;
     const key = [relativePath, size, timestamp].join("|");
@@ -56,32 +62,37 @@ async function walk(folder, parentPath = "") {
       console.warn("Skipping image larger than 25 MB:", relativePath, size);
       continue;
     }
-
-    const digest = crypto.createHash("sha256").update(key).digest("hex").slice(0, 24);
-    const archivePath = path.posix.join(archiveDir, digest + extension);
-    const data = await child.downloadBuffer();
-    if (!Buffer.isBuffer(data) || data.length === 0) {
-      throw new Error("Downloaded image is empty: " + relativePath);
-    }
-    await fs.writeFile(archivePath, data);
-    manifest.items.push({
-      id: digest,
-      name: child.name || "obraz",
-      sourcePath: relativePath,
-      sourceSize: size,
-      sourceTimestamp: timestamp,
-      archivePath,
-      importedAt: new Date().toISOString()
-    });
-    known.add(key);
-    added++;
-    console.log("Archived:", relativePath, "->", archivePath);
+    candidates.push({ child, relativePath, extension, size, timestamp, key });
   }
 }
 
 await walk(root);
-manifest.items.sort((a, b) =>
-  (Number(a.sourceTimestamp) || 0) - (Number(b.sourceTimestamp) || 0)
-);
+// Nowe pliki numeruj w kolejności ich dat dodania do MEGA.
+candidates.sort((a, b) => a.timestamp - b.timestamp || a.relativePath.localeCompare(b.relativePath));
+
+let added = 0;
+for (const entry of candidates) {
+  const digest = crypto.createHash("sha256").update(entry.key).digest("hex").slice(0, 24);
+  const archivePath = path.posix.join(archiveDir, digest + entry.extension);
+  const data = await entry.child.downloadBuffer();
+  if (!Buffer.isBuffer(data) || data.length === 0) {
+    throw new Error("Downloaded image is empty: " + entry.relativePath);
+  }
+  await fs.writeFile(archivePath, data);
+  manifest.items.push({
+    id: digest,
+    name: entry.child.name || "obraz",
+    sourcePath: entry.relativePath,
+    sourceSize: entry.size,
+    sourceTimestamp: entry.timestamp,
+    archiveNumber: ++nextNumber,
+    archivePath,
+    importedAt: new Date().toISOString()
+  });
+  known.add(entry.key);
+  added++;
+  console.log("Archived:", entry.relativePath, "->", archivePath);
+}
+
 await fs.writeFile(indexPath, JSON.stringify(manifest, null, 2) + "\n");
 console.log(`MEGA archive sync complete. Added: ${added}; already archived: ${skipped}; total: ${manifest.items.length}`);
