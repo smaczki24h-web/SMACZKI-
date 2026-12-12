@@ -152,6 +152,33 @@
       "sourceTimestamp": 1797102285,
       "archivePath": "archive/586a850669e5d271cb806aaf.jpg",
       "importedAt": "2026-12-12T19:05:39.287Z"
+    },
+    {
+      "id": "e3efff5dd3df28cc292a6e85",
+      "name": "e32fa08c-5b48-4273-ae8f-cd28174d3d38.jpg",
+      "sourcePath": "e32fa08c-5b48-4273-ae8f-cd28174d3d38.jpg",
+      "sourceSize": 651803,
+      "sourceTimestamp": 1797102971,
+      "archivePath": "archive/e3efff5dd3df28cc292a6e85.jpg",
+      "importedAt": "2026-12-12T19:17:28.739Z"
+    },
+    {
+      "id": "1347c9263fb374b459b30211",
+      "name": "9aa461ab-7dac-4731-8127-4534b4a554d4.jpg",
+      "sourcePath": "9aa461ab-7dac-4731-8127-4534b4a554d4.jpg",
+      "sourceSize": 494232,
+      "sourceTimestamp": 1797102998,
+      "archivePath": "archive/1347c9263fb374b459b30211.jpg",
+      "importedAt": "2026-12-12T19:17:33.005Z"
+    },
+    {
+      "id": "ce76659741847c5764d97961",
+      "name": "9ff53b38-8a52-4021-b60e-a47dde62e68f.jpg",
+      "sourcePath": "9ff53b38-8a52-4021-b60e-a47dde62e68f.jpg",
+      "sourceSize": 686457,
+      "sourceTimestamp": 1797103027,
+      "archivePath": "archive/ce76659741847c5764d97961.jpg",
+      "importedAt": "2026-12-12T19:17:35.343Z"
     }
   ]
 }
