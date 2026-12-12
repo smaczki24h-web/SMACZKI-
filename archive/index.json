@@ -125,6 +125,24 @@
       "sourceTimestamp": 1797101329,
       "archivePath": "archive/718a9b3f1e1b6f2461ff9838.jpg",
       "importedAt": "2026-12-12T18:49:53.728Z"
+    },
+    {
+      "id": "7daae83b14dfaf738ab8ac50",
+      "name": "d66c09a2-59d6-43d1-be1c-97c8212e888b.jpg",
+      "sourcePath": "d66c09a2-59d6-43d1-be1c-97c8212e888b.jpg",
+      "sourceSize": 698523,
+      "sourceTimestamp": 1797102090,
+      "archivePath": "archive/7daae83b14dfaf738ab8ac50.jpg",
+      "importedAt": "2026-12-12T19:02:30.291Z"
+    },
+    {
+      "id": "48ca31cc81428afde6802b00",
+      "name": "4df925de-1ba5-4a46-a9f0-e73b2cba58e7.jpg",
+      "sourcePath": "4df925de-1ba5-4a46-a9f0-e73b2cba58e7.jpg",
+      "sourceSize": 644107,
+      "sourceTimestamp": 1797102117,
+      "archivePath": "archive/48ca31cc81428afde6802b00.jpg",
+      "importedAt": "2026-12-12T19:02:30.680Z"
     }
   ]
 }
