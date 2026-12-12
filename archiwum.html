@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="Archiwum obrazów Smaczki24h.">
+  <title>ARCHIWUM — SMACZKI24h</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:#080808;color:#f5eee2;font-family:'DM Sans',sans-serif}
+    header{max-width:1180px;margin:auto;padding:28px 20px 18px;border-bottom:1px solid #d8b77b44}
+    a{color:#e6c58e;text-decoration:none}a:hover{text-decoration:underline}
+    .back{font-size:13px;letter-spacing:.08em}.heading{font:700 clamp(30px,6vw,52px)/1.1 'Playfair Display',serif;color:#e6c58e;margin:24px 0 8px}
+    .sub{color:#bdb3a4;margin:0}.grid{max-width:1180px;margin:0 auto;padding:24px 20px 60px;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
+    .item{border:1px solid #d8b77b44;background:#111;border-radius:12px;overflow:hidden}.item img{display:block;width:100%;aspect-ratio:2/3;object-fit:contain;background:#050505}
+    .meta{padding:10px 12px;color:#cfc4b4;font-size:12px;overflow-wrap:anywhere}.empty{grid-column:1/-1;color:#cfc4b4;padding:30px 0}
+  </style>
+</head>
+<body>
+  <header>
+    <a class="back" href="./">← POWRÓT DO SMACZKI24h</a>
+    <h1 class="heading">ARCHIWUM SMACZKÓW</h1>
+    <p class="sub" id="status">Wczytywanie archiwum…</p>
+  </header>
+  <main class="grid" id="archive-grid"></main>
+  <script>
+    const grid=document.getElementById("archive-grid"),status=document.getElementById("status");
+    const escapeHtml=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    fetch("archive/index.json?v="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Nie udało się pobrać indeksu archiwum.");return r.json();}).then(data=>{
+      const items=Array.isArray(data.items)?data.items:[];
+      status.textContent="Liczba zarchiwizowanych obrazów: "+items.length;
+      if(!items.length){grid.innerHTML='<p class="empty">Archiwum czeka na pierwsze zdjęcia z MEGA.</p>';return;}
+      grid.innerHTML=items.map(item=>'<article class="item"><a href="'+escapeHtml(item.archivePath)+'" target="_blank" rel="noopener"><img loading="lazy" src="'+escapeHtml(item.archivePath)+'" alt="'+escapeHtml(item.name)+'"></a><div class="meta">'+escapeHtml(item.name)+'</div></article>').join("");
+    }).catch(error=>{status.textContent=error.message;grid.innerHTML='<p class="empty">Nie udało się wczytać archiwum.</p>';});
+  </script>
+</body>
+</html>
