@@ -8,6 +8,7 @@ if (!token) {
   process.exit(0);
 }
 const channelUsername = (process.env.TELEGRAM_CHANNEL_USERNAME || "SMACZKI").replace(/^@/, "").toLowerCase();
+const FIRST_ARCHIVE_NUMBER = 504;
 const archiveDir = "archive";
 const indexPath = path.join(archiveDir, "index.json");
 const offsetPath = path.join(archiveDir, "telegram-offset.json");
@@ -51,7 +52,7 @@ const updates = await telegram("getUpdates", {
 let nextOffset = offset;
 let added = 0;
 const knownTelegramIds = new Set(manifest.items.map(item => String(item.telegramFileUniqueId || "")).filter(Boolean));
-let nextNumber = manifest.items.reduce((max, item) => Math.max(max, Number(item.archiveNumber) || 0), 0);
+let nextNumber = manifest.items.reduce((max, item) => Math.max(max, Number(item.archiveNumber) || 0), FIRST_ARCHIVE_NUMBER - 1);
 
 for (const update of updates) {
   nextOffset = Math.max(nextOffset, Number(update.update_id) + 1);
