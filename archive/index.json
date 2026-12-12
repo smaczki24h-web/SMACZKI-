@@ -179,6 +179,15 @@
       "sourceTimestamp": 1797103027,
       "archivePath": "archive/ce76659741847c5764d97961.jpg",
       "importedAt": "2026-12-12T19:17:35.343Z"
+    },
+    {
+      "id": "7f803fc12d194dc8dbef6fab",
+      "name": "3896df58-d93a-4fae-9164-83525ed63b0b.jpg",
+      "sourcePath": "3896df58-d93a-4fae-9164-83525ed63b0b.jpg",
+      "sourceSize": 680336,
+      "sourceTimestamp": 1797103099,
+      "archivePath": "archive/7f803fc12d194dc8dbef6fab.jpg",
+      "importedAt": "2026-12-12T19:18:52.554Z"
     }
   ]
 }
