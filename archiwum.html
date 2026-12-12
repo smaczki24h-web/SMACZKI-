@@ -28,7 +28,7 @@
   <script>
     const grid=document.getElementById("archive-grid"),status=document.getElementById("status");
     const escapeHtml=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-    fetch("archive/index.json?v="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Nie udało się pobrać indeksu archiwum.");return r.json();}).then(data=>{
+    fetch(new URL("archive/index.json?v="+Date.now(),new URL("./",window.location.href)),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Nie udało się pobrać indeksu archiwum.");return r.json();}).then(data=>{
       const items=Array.isArray(data.items)?data.items:[];
       status.textContent="Liczba zarchiwizowanych obrazów: "+items.length;
       if(!items.length){grid.innerHTML='<p class="empty">Archiwum czeka na pierwsze zdjęcia z MEGA.</p>';return;}
