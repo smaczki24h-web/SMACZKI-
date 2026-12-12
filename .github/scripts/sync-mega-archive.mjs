@@ -81,7 +81,7 @@ async function walk(folder, parentPath = "") {
 
 await walk(root);
 manifest.items.sort((a, b) =>
-  (Number(b.sourceTimestamp) || 0) - (Number(a.sourceTimestamp) || 0)
+  (Number(a.sourceTimestamp) || 0) - (Number(b.sourceTimestamp) || 0)
 );
 await fs.writeFile(indexPath, JSON.stringify(manifest, null, 2) + "\n");
 console.log(`MEGA archive sync complete. Added: ${added}; already archived: ${skipped}; total: ${manifest.items.length}`);
