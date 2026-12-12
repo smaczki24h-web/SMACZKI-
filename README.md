@@ -23,3 +23,9 @@ W panelu podaj tytuł, wybierz plik (JPG/PNG/WebP/GIF do 8 MB), ustaw datę i go
 
 ## Ważne ograniczenie licznika wyświetleń
 Ponieważ jest to statyczna strona bez serwera, ikona oka pokazuje lokalne odsłony w danej przeglądarce/na danym urządzeniu, a nie wspólny licznik wszystkich odwiedzających. Globalny licznik wymaga zewnętrznej usługi z bazą danych lub funkcji serwerowej.
+
+
+## Automatyczne archiwum MEGA
+Workflow `.github/workflows/mega-archive-sync.yml` sprawdza udostępniony folder MEGA co 15 minut i dopisuje nowe obrazy do `archive/`. Archiwum jest trwałe — synchronizacja nie usuwa wcześniej skopiowanych zdjęć. Strona `archiwum.html` wyświetla zawartość indeksu `archive/index.json`.
+
+Aby aktywować synchronizację, w repozytorium otwórz Settings → Secrets and variables → Actions → New repository secret. Nazwa sekretu: `MEGA_FOLDER_URL`. Wartość: pełny link do udostępnionego folderu MEGA. Nie zapisuj klucza folderu w publicznym pliku repozytorium.
