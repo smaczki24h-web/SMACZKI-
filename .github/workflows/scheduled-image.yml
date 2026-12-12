@@ -22,8 +22,11 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
-      - name: Remove the previous published image
+      - name: Archive replaced images and their comments
         id: cleanup
+        env:
+          SUPABASE_URL: https://ocmgnflwxkykqsaoexrw.supabase.co
+          SUPABASE_PUBLISHABLE_KEY: sb_publishable_lMhqr6aGQSElQ2VYABkX5A_mXTi1Zkf
         run: node .github/scripts/publish-scheduled.mjs
       - name: Commit automatic replacement
         if: steps.cleanup.outputs.changed == 'true'
