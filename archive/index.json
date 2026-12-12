@@ -209,6 +209,26 @@
       "archivePath": "archive/7f803fc12d194dc8dbef6fab.jpg",
       "importedAt": "2026-12-12T19:18:52.554Z",
       "archiveNumber": 21
+    },
+    {
+      "id": "5b71560103b9917fc83fbc03",
+      "name": "b0d80b65-f6f0-4a16-910d-fb27ce962cad.jpg",
+      "sourcePath": "b0d80b65-f6f0-4a16-910d-fb27ce962cad.jpg",
+      "sourceSize": 714132,
+      "sourceTimestamp": 1797104813,
+      "archiveNumber": 22,
+      "archivePath": "archive/5b71560103b9917fc83fbc03.jpg",
+      "importedAt": "2026-12-12T19:51:03.998Z"
+    },
+    {
+      "id": "a20564501715e0df006cc4cf",
+      "name": "f02143b8-a9c8-43ed-8363-95ccef9268da.jpg",
+      "sourcePath": "f02143b8-a9c8-43ed-8363-95ccef9268da.jpg",
+      "sourceSize": 691194,
+      "sourceTimestamp": 1797104969,
+      "archiveNumber": 23,
+      "archivePath": "archive/a20564501715e0df006cc4cf.jpg",
+      "importedAt": "2026-12-12T19:51:05.109Z"
     }
   ]
 }
