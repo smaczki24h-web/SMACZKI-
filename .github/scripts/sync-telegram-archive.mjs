@@ -72,7 +72,7 @@ for (const update of updates) {
 
   const fileInfo = await telegram("getFile", { file_id: media.file_id });
   if (!fileInfo.file_path) throw new Error("Telegram did not return a file path.");
-  const downloadUrl = `${api}/file/${fileInfo.file_path}`;
+  const downloadUrl = `https://api.telegram.org/file/bot${token}/${fileInfo.file_path}`;
   const response = await fetch(downloadUrl);
   if (!response.ok) throw new Error("Could not download an image from Telegram.");
   const data = Buffer.from(await response.arrayBuffer());
