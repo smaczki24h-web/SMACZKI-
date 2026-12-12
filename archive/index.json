@@ -229,6 +229,16 @@
       "archiveNumber": 23,
       "archivePath": "archive/a20564501715e0df006cc4cf.jpg",
       "importedAt": "2026-12-12T19:51:05.109Z"
+    },
+    {
+      "id": "28562a3f77da7fcc12e93992",
+      "name": "7a4050e0-fdb1-417f-84d9-ba8a8c32bcd0.jpg",
+      "sourcePath": "7a4050e0-fdb1-417f-84d9-ba8a8c32bcd0.jpg",
+      "sourceSize": 498513,
+      "sourceTimestamp": 1797105239,
+      "archiveNumber": 24,
+      "archivePath": "archive/28562a3f77da7fcc12e93992.jpg",
+      "importedAt": "2026-12-12T19:54:40.392Z"
     }
   ]
 }
