@@ -116,6 +116,15 @@
       "sourceTimestamp": 1797101043,
       "archivePath": "archive/69eff4df4a0314fb9fb65b4f.jpg",
       "importedAt": "2026-12-12T18:44:35.812Z"
+    },
+    {
+      "id": "718a9b3f1e1b6f2461ff9838",
+      "name": "68c2e524-099d-40ff-89c3-2fc17d4f2841.jpg",
+      "sourcePath": "68c2e524-099d-40ff-89c3-2fc17d4f2841.jpg",
+      "sourceSize": 721103,
+      "sourceTimestamp": 1797101329,
+      "archivePath": "archive/718a9b3f1e1b6f2461ff9838.jpg",
+      "importedAt": "2026-12-12T18:49:53.728Z"
     }
   ]
 }
