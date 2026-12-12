@@ -224,6 +224,8 @@
 .public-view-badge{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:7px 12px;border:1px solid #d8b77b66;border-radius:999px;background:#15130f;color:#f2d7a5;font-size:14px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
 .public-view-eye{width:22px;height:22px;flex:none;transform-origin:center;animation:smaczki-public-eye-motion 2.8s ease-in-out infinite}
 .public-view-count{min-width:1ch}
+.archive-footer-label{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:7px 13px;border:1px solid #d8b77b66;border-radius:999px;background:#15130f;color:#f2d7a5;font:700 12px/1 'DM Sans',sans-serif;letter-spacing:.12em;white-space:nowrap}
+@media(max-width:600px){.archive-footer-label{min-height:39px;padding:6px 10px;font-size:11px;letter-spacing:.1em}}
 @keyframes smaczki-public-eye-motion{0%,100%{transform:scale(.88,1)}18%{transform:scale(1.12,1.12)}22%{transform:scale(1.12,.12)}26%{transform:scale(1.12,1.12)}52%{transform:scale(1.22,1.22)}76%{transform:scale(.92,.92)}}
 @media(prefers-reduced-motion:reduce){.public-view-eye{animation:none}}
 
