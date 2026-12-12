@@ -30,7 +30,7 @@
     const escapeHtml=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
     const base=new URL("./",window.location.href);
     fetch(new URL("archive/index.json?v="+Date.now(),base),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Nie udało się pobrać indeksu archiwum.");return r.json();}).then(data=>{
-      const items=Array.isArray(data.items)?data.items:[];
+      const items=(Array.isArray(data.items)?data.items:[]).slice().sort((a,b)=>(Number(a.sourceTimestamp)||0)-(Number(b.sourceTimestamp)||0));
       status.textContent="Liczba zarchiwizowanych obrazów: "+items.length;
       if(!items.length){grid.innerHTML='<p class="empty">Archiwum czeka na pierwsze zdjęcia z MEGA.</p>';return;}
       grid.innerHTML=items.map((item,index)=>{
