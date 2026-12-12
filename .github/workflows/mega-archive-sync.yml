@@ -26,11 +26,6 @@ jobs:
         env:
           MEGA_FOLDER_URL: ${{ secrets.MEGA_FOLDER_URL }}
         run: node .github/scripts/sync-mega-archive.mjs
-      - name: Import new images from Telegram channel
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHANNEL_USERNAME: SMACZKI
-        run: node .github/scripts/sync-telegram-archive.mjs
       - name: Commit new archive images
         run: |
           git config user.name "github-actions[bot]"
