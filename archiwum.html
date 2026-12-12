@@ -28,11 +28,16 @@
   <script>
     const grid=document.getElementById("archive-grid"),status=document.getElementById("status");
     const escapeHtml=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-    fetch(new URL("archive/index.json?v="+Date.now(),new URL("./",window.location.href)),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Nie udało się pobrać indeksu archiwum.");return r.json();}).then(data=>{
+    const base=new URL("./",window.location.href);
+    fetch(new URL("archive/index.json?v="+Date.now(),base),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Nie udało się pobrać indeksu archiwum.");return r.json();}).then(data=>{
       const items=Array.isArray(data.items)?data.items:[];
       status.textContent="Liczba zarchiwizowanych obrazów: "+items.length;
       if(!items.length){grid.innerHTML='<p class="empty">Archiwum czeka na pierwsze zdjęcia z MEGA.</p>';return;}
-      grid.innerHTML=items.map(item=>'<article class="item"><a href="'+escapeHtml(item.archivePath)+'" target="_blank" rel="noopener"><img loading="lazy" src="'+escapeHtml(item.archivePath)+'" alt="'+escapeHtml(item.name)+'"></a><div class="meta">'+escapeHtml(item.name)+'</div></article>').join("");
+      grid.innerHTML=items.map((item,index)=>{
+        const imageUrl=new URL(String(item.archivePath||""),base).href;
+        const number=index+1;
+        return '<article class="item"><a href="'+escapeHtml(imageUrl)+'" target="_blank" rel="noopener"><img loading="lazy" src="'+escapeHtml(imageUrl)+'" alt="SMACZEK NUMER '+number+'"></a><div class="meta">SMACZEK NUMER '+number+'</div></article>';
+      }).join("");
     }).catch(error=>{status.textContent=error.message;grid.innerHTML='<p class="empty">Nie udało się wczytać archiwum.</p>';});
   </script>
 </body>
