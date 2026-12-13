@@ -41,6 +41,21 @@ function render(){
  
 }
 $("refresh-view-stats")?.addEventListener("click",()=>loadViewStats());
+$("sync-mega-btn")?.addEventListener("click",async()=>{
+ const out=$("mega-sync-status"),button=$("sync-mega-btn");
+ if(!token){out.textContent="Najpierw połącz panel z GitHub.";return;}
+ if(!confirm("Uruchomić teraz synchronizację folderu MEGA z archiwum?"))return;
+ button.disabled=true;out.textContent="Wysyłam żądanie uruchomienia synchronizacji…";
+ try{
+  await api("/repos/"+OWNER+"/"+REPO+"/actions/workflows/mega-archive-sync.yml/dispatches",{
+   method:"POST",headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({ref:BRANCH})
+  });
+  out.textContent="Synchronizacja została uruchomiona w GitHub Actions. Wynik pojawi się po zakończeniu zadania; archiwum opublikuje się automatycznie.";
+ }catch(e){
+  out.textContent="Nie udało się uruchomić synchronizacji: "+e.message+". Sprawdź, czy token ma uprawnienie Actions: Read and write.";
+ }finally{button.disabled=false;}
+});
 $("connect-btn").addEventListener("click",async()=>{token=$("gh-token").value.trim();if(!token){status("Wklej token GitHub.");return;}try{status("Sprawdzam uprawnienia i pobieram galerię…");await api("/repos/"+OWNER+"/"+REPO);await getGallery();const savedCode=localStorage.getItem("smaczki24h-counter-owner-code")||"";if(savedCode&&$("view-owner-code"))$("view-owner-code").value=savedCode;await loadViewStats();}catch(e){token="";status("Nie udało się połączyć: "+e.message+". Sprawdź token i uprawnienie Contents: Read and write.");}});
 $("save-art-btn").addEventListener("click",async()=>{try{if(!token)throw Error("Najpierw połącz się z GitHub.");const title=$("art-title").value.trim(),file=$("art-file").files[0],date=$("art-date").value;if(!title||!file||!date)throw Error("Uzupełnij tytuł, wybierz obraz i ustaw datę publikacji.");if(!/^image\/(jpeg|png|webp|gif)$/.test(file.type))throw Error("Nieobsługiwany format obrazu.");if(file.size>8*1024*1024)throw Error("Obraz jest większy niż 8 MB. Zmniejsz plik przed dodaniem.");status("Wysyłam obraz do repozytorium…");const id=crypto.randomUUID(),ext=({ "image/jpeg":"jpg","image/png":"png","image/webp":"webp","image/gif":"gif"})[file.type],path="gallery/"+id+"."+ext;const b64=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(",")[1]);reader.onerror=reject;reader.readAsDataURL(file);});await putFile(path,b64,"Add scheduled image: "+title);const publishAt=new Date(date);if(Number.isNaN(publishAt.getTime()))throw Error("Nieprawidłowa data publikacji.");artworks.push({id,title,description:$("art-description").value.trim(),image_url:"https://raw.githubusercontent.com/"+OWNER+"/"+REPO+"/"+BRANCH+"/"+path,image_path:path,publish_at:publishAt.toISOString(),views:0});try{await saveGallery("Schedule gallery image: "+title);}catch(e){try{const f=await api("/repos/"+OWNER+"/"+REPO+"/contents/"+path+"?ref="+BRANCH);await api("/repos/"+OWNER+"/"+REPO+"/contents/"+path,{method:"DELETE",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:"Rollback failed gallery update",sha:f.sha,branch:BRANCH})});}catch(_){}throw e;}$("art-title").value="";$("art-description").value="";$("art-file").value="";$("art-date").value="";render();status("Zapisano publikację. Obraz pojawi się na stronie o wybranej godzinie.");}catch(e){status("Błąd: "+e.message);}});
 async function removeArtwork(id){const item=artworks.find(x=>x.id===id);if(!item||!confirm('Usunąć "'+item.title+'" wraz z plikiem obrazu?'))return;try{status("Usuwam publikację…");artworks=artworks.filter(x=>x.id!==id);await saveGallery("Remove gallery image: "+item.title);if(item.image_path){try{const f=await api("/repos/"+OWNER+"/"+REPO+"/contents/"+item.image_path+"?ref="+BRANCH);await api("/repos/"+OWNER+"/"+REPO+"/contents/"+item.image_path,{method:"DELETE",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:"Delete gallery image: "+item.title,sha:f.sha,branch:BRANCH})});}catch(e){status("Publikacja usunięta z galerii, ale nie udało się usunąć pliku: "+e.message);render();return;}}render();status("Usunięto publikację i plik obrazu.");}catch(e){status("Nie udało się usunąć: "+e.message);try{await getGallery();}catch(_){}}}
