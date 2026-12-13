@@ -47,13 +47,9 @@
         const imageUrl=item.archivePath?new URL(String(item.archivePath),base).href:"";
         const megaFrame=item.megaUrl?megaEmbedUrl(item.megaUrl):"";
         const number=Number(item.archiveNumber)||index+1;
-        const comments=Array.isArray(item.comments)?item.comments:[];
-        const commentHtml=comments.length?comments.map(c=>'<article class="comment"><strong>'+escapeHtml(c.author_name||"Gość")+'</strong><p>'+escapeHtml(c.comment||"")+'</p><time>'+escapeHtml(c.created_at?new Date(c.created_at).toLocaleString("pl-PL"):"")+'</time></article>').join(""):'<p class="no-comments">Brak komentarzy do tego Smaczka.</p>';
-        const description=item.description?'<div class="description">'+escapeHtml(item.description)+'</div>':'';
-        const commentsBlock=item.source==="website"?'<section class="comments"><h2>KOMENTARZE ('+comments.length+')</h2>'+commentHtml+'</section>':'';
-        const title=item.title?'<div class="meta">'+escapeHtml(item.title)+'</div>':'<div class="meta">SMACZEK NUMER '+number+'</div>';
+        const title='<div class="meta">Smaczek nr '+number+'</div>';
         const media=megaFrame?'<iframe loading="lazy" title="SMACZEK NUMER '+number+'" src="'+escapeHtml(megaFrame)+'" allow="fullscreen"></iframe>':'<a href="'+escapeHtml(imageUrl)+'" target="_blank" rel="noopener"><img loading="lazy" src="'+escapeHtml(imageUrl)+'" alt="SMACZEK NUMER '+number+'"></a>';
-        return '<article class="item">'+media+title+description+commentsBlock+'</article>';
+        return '<article class="item">'+media+title+'</article>';
       }).join("");
     }).catch(error=>{status.textContent=error.message;grid.innerHTML='<p class="empty">Nie udało się wczytać archiwum.</p>';});
   </script>
