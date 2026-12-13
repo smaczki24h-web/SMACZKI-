@@ -16,6 +16,35 @@ create policy "Public can read artwork reactions"
 
 grant select on public.artwork_reactions to anon, authenticated;
 
+-- Serwerowo odczytujemy IP klienta z nagłówka X-Forwarded-For ustawianego
+-- przez bramę Supabase. Brak IP oznacza brak zgody na reakcję.
+create or replace function public.can_react_from_this_ip()
+returns boolean
+language sql
+stable
+set search_path = ''
+as $function$
+  select coalesce(
+    nullif(
+      btrim(split_part(
+        current_setting('request.headers', true)::jsonb ->> 'x-forwarded-for',
+        ',',
+        1
+      )),
+      ''
+    )::inet <> inet '46.227.240.65',
+    false
+  );
+$function$;
+
+revoke all on function public.can_react_from_this_ip() from public;
+grant execute on function public.can_react_from_this_ip() to anon, authenticated;
+
+-- Polubienia zapisuje wyłącznie funkcja SECURITY DEFINER poniżej.
+-- Klient nie może ominąć blokady przez bezpośredni INSERT do tabeli.
+revoke insert on table public.artwork_likes from public, anon, authenticated;
+drop policy if exists "Visitors can like artworks" on public.artwork_likes;
+
 create or replace function public.record_artwork_reaction(
   p_artwork_id text,
   p_visitor_id uuid,
@@ -28,7 +57,25 @@ set search_path = ''
 as $function$
 declare
   v_reaction text;
+  v_client_ip inet;
 begin
+  v_client_ip := nullif(
+    btrim(split_part(
+      current_setting('request.headers', true)::jsonb ->> 'x-forwarded-for',
+      ',',
+      1
+    )),
+    ''
+  )::inet;
+
+  if v_client_ip is null then
+    raise exception 'Unable to verify client IP';
+  end if;
+
+  if v_client_ip = inet '46.227.240.65' then
+    raise exception 'Reactions are disabled for this IP address';
+  end if;
+
   if p_artwork_id is null or char_length(p_artwork_id) < 1
      or char_length(p_artwork_id) > 120
      or p_visitor_id is null
@@ -39,6 +86,12 @@ begin
   insert into public.artwork_reactions (artwork_id, visitor_id, reaction)
   values (p_artwork_id, p_visitor_id, p_reaction)
   on conflict (artwork_id, visitor_id) do nothing;
+
+  if found and p_reaction = 'like' then
+    insert into public.artwork_likes (artwork_id, visitor_id)
+    values (p_artwork_id, p_visitor_id)
+    on conflict (artwork_id, visitor_id) do nothing;
+  end if;
 
   select r.reaction into v_reaction
   from public.artwork_reactions r
