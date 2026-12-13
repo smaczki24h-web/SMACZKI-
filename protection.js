@@ -7,7 +7,6 @@
  .smaczki-protected-media{position:relative!important;display:block!important;overflow:hidden!important;isolation:isolate}
  .smaczki-protected-media>img{ -webkit-user-drag:none;user-select:none;-webkit-user-select:none}
  .smaczki-watermark{
-  content:"SMACZKI24h  •  SMACZKI24h  •  SMACZKI24h";
   position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;
   padding:12px;overflow:hidden;pointer-events:none;white-space:normal;text-align:center;
   overflow-wrap:anywhere;font:700 clamp(16px,3vw,34px)/2.8 Arial,sans-serif;
@@ -16,7 +15,7 @@
   transform:rotate(-27deg) scale(1.35);
   background:repeating-linear-gradient(27deg,transparent 0 115px,rgba(0,0,0,.025) 116px 117px);
  }
- @media print{.smaczki-protected-media img{visibility:hidden!important}.smaczki-protected-media:after{content:"SMACZKI24h — MATERIAŁ CHRONIONY";color:#111!important}}
+ @media print{.smaczki-protected-media img{visibility:hidden!important}.smaczki-watermark{color:#111!important;transform:none!important}}
  `;
  document.head.appendChild(style);
  const protect=root=>{
@@ -24,7 +23,7 @@
    const host=img.parentElement;
    if(host&&!host.classList.contains("smaczki-protected-media"))host.classList.add("smaczki-protected-media");
    img.setAttribute("draggable","false");
-   if(host&&!host.querySelector(":scope > .smaczki-watermark")){const mark=document.createElement("span");mark.className="smaczki-watermark";mark.setAttribute("aria-hidden","true");host.appendChild(mark);}
+   if(host&&!host.querySelector(":scope > .smaczki-watermark")){const mark=document.createElement("span");mark.className="smaczki-watermark";mark.textContent="SMACZKI24h  •  SMACZKI24h  •  SMACZKI24h";mark.setAttribute("aria-hidden","true");host.appendChild(mark);}
   });
  };
  protect();
