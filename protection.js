@@ -6,16 +6,7 @@
  style.textContent=`
  .smaczki-protected-media{position:relative!important;display:block!important;overflow:hidden!important;isolation:isolate}
  .smaczki-protected-media>img{ -webkit-user-drag:none;user-select:none;-webkit-user-select:none}
- .smaczki-watermark{
-  position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;
-  padding:12px;overflow:hidden;pointer-events:none;white-space:normal;text-align:center;
-  overflow-wrap:anywhere;font:700 clamp(16px,3vw,34px)/2.8 Arial,sans-serif;
-  letter-spacing:.16em;color:rgba(255,255,255,.19);
-  text-shadow:0 1px 3px rgba(0,0,0,.8);
-  transform:rotate(-27deg) scale(1.35);
-  background:repeating-linear-gradient(27deg,transparent 0 115px,rgba(0,0,0,.025) 116px 117px);
- }
- @media print{.smaczki-protected-media img{visibility:hidden!important}.smaczki-watermark{color:#111!important;transform:none!important}}
+ @media print{.smaczki-protected-media img{visibility:hidden!important}}
  `;
  document.head.appendChild(style);
  const protect=root=>{
@@ -23,7 +14,6 @@
    const host=img.parentElement;
    if(host&&!host.classList.contains("smaczki-protected-media"))host.classList.add("smaczki-protected-media");
    img.setAttribute("draggable","false");
-   if(host&&!host.querySelector(":scope > .smaczki-watermark")){const mark=document.createElement("span");mark.className="smaczki-watermark";mark.textContent="SMACZKI24h  •  SMACZKI24h  •  SMACZKI24h";mark.setAttribute("aria-hidden","true");host.appendChild(mark);}
   });
  };
  protect();
