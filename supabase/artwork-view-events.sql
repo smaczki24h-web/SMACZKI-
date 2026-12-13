@@ -1,4 +1,0 @@
--- TEN PLIK JEST ARCHIWALNY.
--- Aktualna, kompletna migracja licznika i historii odwiedzin znajduje się w:
--- supabase/artwork-view-counter-fix.sql
--- Nie uruchamiaj ponownie starej wersji opartej na UUID i tabeli public.artworks.
