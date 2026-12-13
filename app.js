@@ -8,6 +8,14 @@ if(new URLSearchParams(location.search).get("adminCounter")==="1"){
  history.replaceState(null,"",location.pathname+location.hash);
 }
 function getCounterOwnerCode(){return localStorage.getItem(OWNER_CODE_KEY)||"";}
+const OWNER_SESSION_KEY="smaczki24h-counter-owner-session";
+function getCounterAuthPayload(){
+ const session=localStorage.getItem(OWNER_SESSION_KEY);
+ return session?{ownerToken:session}:{...getCounterAuthPayload()};
+}
+function saveCounterOwnerSession(result){
+ if(result?.ownerToken)localStorage.setItem(OWNER_SESSION_KEY,result.ownerToken);
+}
 
 
 const engagementClient=publicCounterClient;
@@ -382,6 +390,7 @@ async function checkArtworkIpView(img){
   });
   if(!response.ok)throw new Error("Nie udało się policzyć wyświetlenia obrazka");
   const result=await response.json();
+  saveCounterOwnerSession(result);
   const isOwner=result.isOwner===true;
   const viewCount=Number(result.viewCount);
   if(!isOwner&&(!Number.isInteger(viewCount)||viewCount<1))throw new Error("Nieprawidłowy licznik wyświetleń");
@@ -424,6 +433,7 @@ async function isAdministrator(artworkId){
   });
   if(!response.ok)return false;
   const result=await response.json();
+  saveCounterOwnerSession(result);
   administratorStatus=result.isOwner===true;
   return administratorStatus;
  }catch(error){console.warn("Nie udało się rozpoznać administratora:",error);return false;}
