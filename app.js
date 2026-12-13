@@ -1,5 +1,15 @@
 const publicCounterClient=window.supabase?.createClient("https://ocmgnflwxkykqsaoexrw.supabase.co","sb_publishable_lMhqr6aGQSElQ2VYABkX5A_mXTi1Zkf");
 
+// Prywatne rozpoznawanie administratora licznika (niezależne od IP).
+const OWNER_CODE_KEY="smaczki24h-counter-owner-code";
+if(new URLSearchParams(location.search).get("adminCounter")==="1"){
+ const code=window.prompt("Podaj prywatny kod administratora licznika odsłon:");
+ if(code) localStorage.setItem(OWNER_CODE_KEY,code.trim());
+ history.replaceState(null,"",location.pathname+location.hash);
+}
+function getCounterOwnerCode(){return localStorage.getItem(OWNER_CODE_KEY)||"";}
+
+
 const engagementClient=publicCounterClient;
 function getVisitorId(){
  const key="smaczki24h-visitor-id";
@@ -363,7 +373,7 @@ async function checkArtworkIpView(img){
   const response=await fetch("https://ocmgnflwxkykqsaoexrw.supabase.co/functions/v1/smaczki-ip-view",{
    method:"POST",
    headers:{"Content-Type":"application/json","apikey":"sb_publishable_lMhqr6aGQSElQ2VYABkX5A_mXTi1Zkf"},
-   body:JSON.stringify({artworkId:img.dataset.artworkId,artworkTitle:img.alt||""})
+   body:JSON.stringify({artworkId:img.dataset.artworkId,artworkTitle:img.alt||"",ownerCode:getCounterOwnerCode()})
   });
   if(!response.ok)throw new Error("Nie udało się policzyć wyświetlenia obrazka");
   const result=await response.json();
@@ -405,7 +415,7 @@ async function isAdministrator(artworkId){
   const response=await fetch("https://ocmgnflwxkykqsaoexrw.supabase.co/functions/v1/smaczki-ip-view",{
    method:"POST",
    headers:{"Content-Type":"application/json","apikey":"sb_publishable_lMhqr6aGQSElQ2VYABkX5A_mXTi1Zkf"},
-   body:JSON.stringify({artworkId})
+   body:JSON.stringify({artworkId,ownerCode:getCounterOwnerCode()})
   });
   if(!response.ok)return false;
   const result=await response.json();
