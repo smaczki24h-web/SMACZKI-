@@ -14,7 +14,7 @@
     a{color:#e6c58e;text-decoration:none}a:hover{text-decoration:underline}
     .back{font-size:13px;letter-spacing:.08em}.heading{font:700 clamp(30px,6vw,52px)/1.1 'Playfair Display',serif;color:#e6c58e;margin:24px 0 8px}
     .sub{color:#bdb3a4;margin:0}.grid{max-width:1180px;margin:0 auto;padding:24px 20px 60px;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
-    .item{border:1px solid #d8b77b44;background:#111;border-radius:12px;overflow:hidden}.item img{display:block;width:100%;aspect-ratio:2/3;object-fit:contain;background:#050505}.item iframe{display:block;width:100%;height:auto;min-height:340px;aspect-ratio:2/3;border:0;background:#050505}
+    .item{border:1px solid #d8b77b44;background:#111;border-radius:12px;overflow:hidden}.item img{display:block;width:100%;aspect-ratio:2/3;object-fit:contain;background:#050505}.item iframe{display:block;width:100%;height:340px;aspect-ratio:2/3;border:0;background:#050505}
     .meta{padding:10px 12px;color:#cfc4b4;font-size:12px;overflow-wrap:anywhere}.description{padding:0 12px 10px;color:#e6c58e;font-size:13px;line-height:1.45}
     .comments{padding:0 12px 12px}.comments h2{font-size:12px;letter-spacing:.08em;color:#e6c58e;margin:4px 0 8px}.comment{border-top:1px solid #d8b77b33;padding:8px 0;font-size:12px;line-height:1.45;overflow-wrap:anywhere}.comment strong{color:#f5eee2}.comment p{margin:4px 0;color:#d4cabb;white-space:pre-wrap}.comment time{color:#8f867a;font-size:10px}.no-comments{color:#8f867a;font-size:11px}
     .empty{grid-column:1/-1;color:#cfc4b4;padding:30px 0}
@@ -33,10 +33,17 @@
     const base=new URL("./",window.location.href);
     function megaEmbedUrl(value){
       try{
-        const u=new URL(value);let id="",key="";
-        if(u.pathname.startsWith("/file/")){id=(u.pathname.split("/")[2]||"").split(",")[0];key=u.hash.slice(1);}
-        else{const match=u.hash.replace(/^#/,"").match(/^!?([^!]+)!([^!]+)/);if(match){id=match[1];key=match[2];}}
-        return id&&key?"https://mega.nz/embed/"+id+"#"+key:"";
+        const u=new URL(value);let handle="",key="";
+        if(u.pathname.startsWith("/file/")){
+          // MEGAJS shared-folder file links contain both the folder and node handles.
+          // Preserve the complete "folderHandle,fileHandle" path segment.
+          handle=(u.pathname.split("/")[2]||"").split("?")[0];
+          key=u.hash.slice(1);
+        }else{
+          const match=u.hash.replace(/^#/,"").match(/^!?([^!]+)!([^!]+)/);
+          if(match){handle=match[1];key=match[2];}
+        }
+        return handle&&key?"https://mega.nz/embed/"+handle+"#"+key:"";
       }catch{return "";}
     }
     fetch(new URL("archive/index.json?v="+Date.now(),base),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Nie udało się pobrać indeksu archiwum.");return r.json();}).then(data=>{
@@ -48,7 +55,7 @@
         const megaFrame=item.megaUrl?megaEmbedUrl(item.megaUrl):"";
         const number=Number(item.archiveNumber)||index+1;
         const title='<div class="meta">Smaczek nr '+number+'</div>';
-        const media=megaFrame?'<iframe loading="lazy" title="SMACZEK NUMER '+number+'" src="'+escapeHtml(megaFrame)+'" allow="fullscreen"></iframe>':'<a href="'+escapeHtml(imageUrl)+'" target="_blank" rel="noopener"><img loading="lazy" src="'+escapeHtml(imageUrl)+'" alt="SMACZEK NUMER '+number+'"></a>';
+        const media=megaFrame?'<iframe loading="lazy" title="SMACZEK NUMER '+number+'" src="'+escapeHtml(megaFrame)+'" allow="fullscreen"></iframe>':(imageUrl?'<a href="'+escapeHtml(imageUrl)+'" target="_blank" rel="noopener"><img loading="lazy" src="'+escapeHtml(imageUrl)+'" alt="SMACZEK NUMER '+number+'"></a>':'<div class="meta">Nie udało się odczytać linku do obrazu.</div>');
         return '<article class="item">'+media+title+'</article>';
       }).join("");
     }).catch(error=>{status.textContent=error.message;grid.innerHTML='<p class="empty">Nie udało się wczytać archiwum.</p>';});
