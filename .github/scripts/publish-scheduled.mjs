@@ -70,7 +70,6 @@ for (const art of removed) {
     continue;
   }
 
-  // Fetch every comment before touching the published image.
   const imageData = await obtainImage(art);
   const sourceName = art.image_path || art.image_url || "";
   const extension = (path.extname(new URL(sourceName, "https://archive.invalid/").pathname).toLowerCase() || ".jpg");
