@@ -37,7 +37,7 @@
         if(u.pathname.startsWith("/file/")){
           // MEGAJS shared-folder file links contain both the folder and node handles.
           // Preserve the complete "folderHandle,fileHandle" path segment.
-          handle=(u.pathname.split("/")[2]||"").split("?")[0].split(",").pop();
+          handle=(u.pathname.split("/")[2]||"").split("?")[0];
           key=u.hash.slice(1);
         }else{
           const match=u.hash.replace(/^#/,"").match(/^!?([^!]+)!([^!]+)/);
