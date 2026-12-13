@@ -11,7 +11,7 @@ function getCounterOwnerCode(){return localStorage.getItem(OWNER_CODE_KEY)||"";}
 const OWNER_SESSION_KEY="smaczki24h-counter-owner-session";
 function getCounterAuthPayload(){
  const session=localStorage.getItem(OWNER_SESSION_KEY);
- return session?{ownerToken:session}:{...getCounterAuthPayload()};
+ return session?{ownerToken:session}:{ownerCode:getCounterOwnerCode()};
 }
 function saveCounterOwnerSession(result){
  if(result?.ownerToken)localStorage.setItem(OWNER_SESSION_KEY,result.ownerToken);
