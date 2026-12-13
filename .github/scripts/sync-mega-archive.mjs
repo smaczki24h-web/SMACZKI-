@@ -58,7 +58,7 @@ for (const entry of candidates) {
   if (item) {
     item.megaUrl = megaUrl;
     item.storage = "mega";
-    if (item.archivePath) { await fs.rm(item.archivePath, { force: true }); delete item.archivePath; }
+    // Preserve local archive copies as a fallback; never delete them after linking to MEGA.
     linked++;
   } else {
     const id = crypto.createHash("sha256").update(entry.key).digest("hex").slice(0, 24);

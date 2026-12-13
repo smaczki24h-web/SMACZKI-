@@ -55,7 +55,7 @@
         const megaFrame=item.megaUrl?megaEmbedUrl(item.megaUrl):"";
         const number=Number(item.archiveNumber)||index+1;
         const title='<div class="meta">Smaczek nr '+number+(item.megaUrl?' · <a href="'+escapeHtml(item.megaUrl)+'" target="_blank" rel="noopener">Otwórz w MEGA</a>':'')+'</div>';
-        const media=megaFrame?'<iframe loading="lazy" title="SMACZEK NUMER '+number+'" src="'+escapeHtml(megaFrame)+'" allow="fullscreen"></iframe>':(imageUrl?'<a href="'+escapeHtml(imageUrl)+'" target="_blank" rel="noopener"><img loading="lazy" src="'+escapeHtml(imageUrl)+'" alt="SMACZEK NUMER '+number+'"></a>':'<div class="meta">Nie udało się odczytać linku do obrazu.</div>');
+        const media=imageUrl?'<a href="'+escapeHtml(imageUrl)+'" target="_blank" rel="noopener"><img loading="lazy" src="'+escapeHtml(imageUrl)+'" alt="SMACZEK NUMER '+number+'"></a>':(megaFrame?'<iframe loading="lazy" title="SMACZEK NUMER '+number+'" src="'+escapeHtml(megaFrame)+'" allow="fullscreen"></iframe>':'<div class="meta">Nie udało się odczytać linku do obrazu.</div>');
         return '<article class="item">'+media+title+'</article>';
       }).join("");
     }).catch(error=>{status.textContent=error.message;grid.innerHTML='<p class="empty">Nie udało się wczytać archiwum.</p>';});
