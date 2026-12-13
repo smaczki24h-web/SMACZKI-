@@ -124,3 +124,6 @@ $function$;
 
 revoke all on function public.admin_list_artwork_view_events(integer) from public, anon;
 grant execute on function public.admin_list_artwork_view_events(integer) to authenticated;
+
+-- Wyłącz stary, publicznie dostępny zapis licznika, który omijał kontrolę IP.
+revoke all on function public.record_public_artwork_view(text) from public, anon, authenticated;
