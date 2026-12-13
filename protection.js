@@ -6,7 +6,7 @@
  style.textContent=`
  .smaczki-protected-media{position:relative!important;display:block!important;overflow:hidden!important;isolation:isolate}
  .smaczki-protected-media>img{ -webkit-user-drag:none;user-select:none;-webkit-user-select:none}
- .smaczki-protected-media:after{
+ .smaczki-watermark{
   content:"SMACZKI24h  •  SMACZKI24h  •  SMACZKI24h";
   position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;
   padding:12px;overflow:hidden;pointer-events:none;white-space:normal;text-align:center;
@@ -24,6 +24,7 @@
    const host=img.parentElement;
    if(host&&!host.classList.contains("smaczki-protected-media"))host.classList.add("smaczki-protected-media");
    img.setAttribute("draggable","false");
+   if(host&&!host.querySelector(":scope > .smaczki-watermark")){const mark=document.createElement("span");mark.className="smaczki-watermark";mark.setAttribute("aria-hidden","true");host.appendChild(mark);}
   });
  };
  protect();
