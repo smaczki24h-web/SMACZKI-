@@ -51,7 +51,7 @@ await walk(root);
 candidates.sort((a, b) => a.timestamp - b.timestamp || a.relativePath.localeCompare(b.relativePath));
 let added = 0, linked = 0;
 for (const entry of candidates) {
-  const megaUrl = await entry.child.link();
+  const megaUrl = await entry.child.link({});
   if (typeof megaUrl !== "string" || !megaUrl.startsWith("https://mega.nz/"))
     throw new Error("MEGA did not return a usable public link for: " + entry.relativePath);
   let item = entry.existing;
