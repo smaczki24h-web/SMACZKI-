@@ -24,7 +24,6 @@
    const host=img.parentElement;
    if(host&&!host.classList.contains("smaczki-protected-media"))host.classList.add("smaczki-protected-media");
    img.setAttribute("draggable","false");
-   img.setAttribute(" oncontextmenu","return false");
   });
  };
  protect();
