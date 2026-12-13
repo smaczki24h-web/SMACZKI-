@@ -70,7 +70,7 @@ function engagementMarkup(artworkId){
    '</div>'+
    '<div class="rating-actions">'+
     '<button class="like-button" type="button" aria-label="Polub ten Smaczek" title="Podoba mi się"><span class="like-heart" aria-hidden="true">♥</span><span class="like-count" aria-live="polite">…</span></button>'+
-    '<button class="dislike-button" type="button" aria-label="Jestem niezadowolony z tego Smaczka" title="Nie podoba mi się"><span class="axe-icon" aria-hidden="true">🪓</span><span class="dislike-count" aria-live="polite">…</span></button>'+
+    '<button class="dislike-button" type="button" aria-label="Jestem niezadowolony z tego Smaczka" title="Nie podoba mi się"><span class="axe-icon" aria-hidden="true">🪓</span><span class="dislike-count" aria-live="polite">…</span></button><span class="reaction-status" role="status" aria-live="polite"></span>'+
     '<span class="public-view-badge" title="Liczba wyświetleń" aria-label="Liczba wyświetleń"><svg class="public-view-eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.2 12s3.5-6.2 9.8-6.2 9.8 6.2 9.8 6.2-3.5 6.2-9.8 6.2S2.2 12 2.2 12Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span class="public-view-count" aria-live="polite">0</span></span>'+
    '<a class="archive-footer-label" href="archiwum.html" aria-label="Otwórz archiwum Smaczków">ARCHIWUM</a>'+
    '</div>'+
@@ -93,12 +93,13 @@ async function refreshEngagement(container){
   const axeButton=container.querySelector(".dislike-button");
   const axeCount=container.querySelector(".dislike-count");
   const requiredNotice=container.querySelector(".reaction-required");
-  const [likes,mine,comments,dislikes,mineReaction]=await Promise.all([
+  const [likes,mine,comments,dislikes,mineReaction,canReact]=await Promise.all([
    engagementClient.from("artwork_likes").select("id",{count:"exact",head:true}).eq("artwork_id",artworkId),
    engagementClient.from("artwork_likes").select("id").eq("artwork_id",artworkId).eq("visitor_id",visitorId).maybeSingle(),
    engagementClient.from("artwork_comments").select("id,author_name,comment,created_at").eq("artwork_id",artworkId).order("created_at",{ascending:false}).limit(30),
    engagementClient.from("artwork_reactions").select("reaction",{count:"exact",head:true}).eq("artwork_id",artworkId).eq("reaction","dislike"),
-   engagementClient.from("artwork_reactions").select("reaction").eq("artwork_id",artworkId).eq("visitor_id",visitorId).maybeSingle()
+   engagementClient.from("artwork_reactions").select("reaction").eq("artwork_id",artworkId).eq("visitor_id",visitorId).maybeSingle(),
+   engagementClient.rpc("can_react_from_this_ip")
   ]);
   if(likes.error)throw likes.error;
   if(likeCount)likeCount.textContent=String(likes.count??0);
@@ -106,6 +107,12 @@ async function refreshEngagement(container){
   if(dislikes.error)throw dislikes.error;
   if(axeCount)axeCount.textContent=String(dislikes.count??0);
   if(mineReaction.error)throw mineReaction.error;
+  const reactionAllowed=!canReact.error&&canReact.data===true;
+  container.dataset.canReact=reactionAllowed?"true":"false";
+  const reactionStatus=container.querySelector(".reaction-status");
+  if(likeButton)likeButton.disabled=!reactionAllowed;
+  if(axeButton)axeButton.disabled=!reactionAllowed;
+  if(reactionStatus)reactionStatus.textContent=reactionAllowed?"":"Reakcje z tego adresu IP są zablokowane.";
   if(mineReaction.data){
    const selected=mineReaction.data.reaction;
    if(likeButton){likeButton.disabled=true;likeButton.classList.toggle("is-liked",selected==="like");likeButton.classList.toggle("is-unselected",selected!=="like");}
@@ -119,7 +126,7 @@ async function refreshEngagement(container){
 document.addEventListener("click",async event=>{
  const rating=event.target.closest(".like-button,.dislike-button");
  if(rating){
-  const box=rating.closest(".art-engagement");if(!box||rating.disabled||!engagementClient)return;
+  const box=rating.closest(".art-engagement");if(!box||rating.disabled||box.dataset.canReact==="false"||!engagementClient)return;
   const reaction=rating.classList.contains("dislike-button")?"dislike":"like";
   const likeButton=box.querySelector(".like-button"),axeButton=box.querySelector(".dislike-button");
   likeButton.disabled=true;axeButton.disabled=true;
@@ -130,15 +137,13 @@ document.addEventListener("click",async event=>{
   rating.classList.remove("rating-pending");
   if(error||!data){
    likeButton.disabled=false;axeButton.disabled=false;
+   const status=box.querySelector(".reaction-status");if(status)status.textContent="Nie udało się zapisać reakcji. Spróbuj ponownie.";
    console.warn("Nie udało się zapisać oceny:",error);return;
   }
   if(reaction==="like"){
    if(likeButton.dataset.alreadyLiked!=="true"){
-    const {error:likeError}=await engagementClient.from("artwork_likes").insert({artwork_id:box.dataset.artworkId,visitor_id:getVisitorId()});
-    if(!likeError){
-     const count=box.querySelector(".like-count");
-     if(count)count.textContent=String((Number(count.textContent)||0)+1);
-    }
+    const count=box.querySelector(".like-count");
+    if(count)count.textContent=String((Number(count.textContent)||0)+1);
    }
    likeButton.classList.add("is-liked");
    axeButton.classList.add("is-unselected");
