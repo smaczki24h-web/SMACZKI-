@@ -23,7 +23,6 @@
    const host=img.parentElement;
    if(host&&!host.classList.contains("smaczki-protected-media"))host.classList.add("smaczki-protected-media");
    img.setAttribute("draggable","false");
-   img.setAttribute(" ondragstart","return false");
    img.setAttribute("decoding","async");
   });
   scope.querySelectorAll?.("#archive-grid a:has(img),.gallery a:has(img),.public-art-image a:has(img),.public-art-photo a:has(img)").forEach(a=>{
