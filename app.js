@@ -386,7 +386,7 @@ async function checkArtworkIpView(img){
   const response=await fetch("https://ocmgnflwxkykqsaoexrw.supabase.co/functions/v1/smaczki-ip-view",{
    method:"POST",
    headers:{"Content-Type":"application/json","apikey":"sb_publishable_lMhqr6aGQSElQ2VYABkX5A_mXTi1Zkf"},
-   body:JSON.stringify({artworkId:img.dataset.artworkId,artworkTitle:img.alt||"",ownerCode:getCounterOwnerCode()})
+   body:JSON.stringify({artworkId:img.dataset.artworkId,artworkTitle:img.alt||"",...getCounterAuthPayload()})
   });
   if(!response.ok)throw new Error("Nie udało się policzyć wyświetlenia obrazka");
   const result=await response.json();
@@ -429,7 +429,7 @@ async function isAdministrator(artworkId){
   const response=await fetch("https://ocmgnflwxkykqsaoexrw.supabase.co/functions/v1/smaczki-ip-view",{
    method:"POST",
    headers:{"Content-Type":"application/json","apikey":"sb_publishable_lMhqr6aGQSElQ2VYABkX5A_mXTi1Zkf"},
-   body:JSON.stringify({artworkId,ownerCode:getCounterOwnerCode()})
+   body:JSON.stringify({artworkId,...getCounterAuthPayload()})
   });
   if(!response.ok)return false;
   const result=await response.json();
