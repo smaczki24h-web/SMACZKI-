@@ -3114,3 +3114,9 @@ body:has(.next-publication):not(.age-confirmed)>main>.next-publication{
   box-sizing:border-box!important;
   padding-bottom:50px!important;
 }
+
+
+/* Podniesienie stopki o około dwa wiersze tekstu. */
+body:has(.next-publication):not(.age-confirmed)>footer{
+  bottom:2.8em!important;
+}
