@@ -13,6 +13,12 @@
    -webkit-user-drag:none!important;user-drag:none!important;-webkit-user-select:none!important;user-select:none!important;
    -webkit-touch-callout:none!important;pointer-events:none!important
   }
+  .smaczki-three-finger-active .smaczki-protected-media img,
+  .smaczki-three-finger-active .public-art-image img,
+  .smaczki-three-finger-active .public-art-photo img,
+  .smaczki-three-finger-active #archive-grid img,
+  .smaczki-three-finger-active .gallery img,
+  .smaczki-three-finger-active .item img{visibility:hidden!important;opacity:0!important}
   .smaczki-protected-media iframe,#archive-grid iframe{max-width:100%}
   @media print{body *{visibility:hidden!important}.smaczki-protected-media,.smaczki-protected-media *{visibility:hidden!important}}
  `;
@@ -51,6 +57,23 @@
  },true);
  document.addEventListener("copy",event=>{if(inMedia(event.target)){event.preventDefault();event.stopImmediatePropagation();}},true);
  document.addEventListener("cut",event=>{if(inMedia(event.target)){event.preventDefault();event.stopImmediatePropagation();}},true);
+ // Trzy palce: awaryjnie ukryj fotografie, gdy gest rozpoczyna się nad chronioną galerią.
+ let threeFingerHide=false;
+ const hideForThreeFinger=event=>{
+  if(inMedia(event.target)&&event.touches&&event.touches.length>=3){
+   threeFingerHide=true;
+   document.documentElement.classList.add("smaczki-three-finger-active");
+  }
+ };
+ const restoreAfterGesture=event=>{
+  if(threeFingerHide&&(!event.touches||event.touches.length===0)){
+   threeFingerHide=false;
+   document.documentElement.classList.remove("smaczki-three-finger-active");
+  }
+ };
+ document.addEventListener("touchstart",hideForThreeFinger,{capture:true,passive:true});
+ document.addEventListener("touchend",restoreAfterGesture,{capture:true,passive:true});
+ document.addEventListener("touchcancel",restoreAfterGesture,{capture:true,passive:true});
  document.addEventListener("touchstart",event=>{if(inMedia(event.target)&&event.touches.length>1)event.preventDefault();},{capture:true,passive:false});
  document.addEventListener("touchend",event=>{if(inMedia(event.target))event.preventDefault();},{capture:true,passive:false});
  document.addEventListener("gesturestart",event=>{if(inMedia(event.target))event.preventDefault();},true);
