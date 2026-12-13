@@ -3198,3 +3198,23 @@ body{
 @media(max-width:700px){
   body{background-attachment:scroll!important;background-size:100% auto!important;background-repeat:repeat-y!important;}
 }
+
+
+/* FIX: reguły ekranu startowego miały wyższy priorytet i nadpisywały tło. */
+body:has(.next-publication){
+  background-color:#050505!important;
+  background-image:linear-gradient(rgba(0,0,0,.12),rgba(0,0,0,.22)),url("./smaczki-background.webp")!important;
+  background-position:center top!important;
+  background-size:100% auto!important;
+  background-repeat:repeat-y!important;
+  background-attachment:scroll!important;
+}
+body:has(.next-publication)> .masthead{
+  background:transparent!important;
+}
+body:has(.next-publication)>main>.next-publication{
+  background:rgba(5,5,5,.18)!important;
+}
+body:has(.next-publication)>main>.gallery-section{
+  background:rgba(5,5,5,.18)!important;
+}
