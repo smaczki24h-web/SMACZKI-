@@ -171,17 +171,9 @@ async function updatePublicViewCounter(img){
  const count=img.closest(".art-card")?.querySelector(".public-view-count");
  if(!id||!count||!publicCounterClient)return;
  try{
-  let result;
-  if(img.dataset.ownerView==="true"||img.dataset.publicViewRecorded==="true"){
-   result=await publicCounterClient.rpc("get_public_artwork_views",{p_artwork_id:id});
-  }else{
-   result=await publicCounterClient.rpc("record_public_artwork_view",{p_artwork_id:id});
-   if(!result.error)img.dataset.publicViewRecorded="true";
-   else{
-    console.warn("Nie udało się zwiększyć licznika wyświetleń:",result.error);
-    result=await publicCounterClient.rpc("get_public_artwork_views",{p_artwork_id:id});
-   }
-  }
+  // Odsłonę zapisuje już serwerowy endpoint po sprawdzeniu IP i 2-minutowego okna.
+  // Przeglądarka wyłącznie odczytuje licznik, aby nie naliczyć drugiej odsłony.
+  const result=await publicCounterClient.rpc("get_public_artwork_views",{p_artwork_id:id});
   if(!result.error&&result.data!==null)count.textContent=String(result.data);
   else if(result.error)console.warn("Nie udało się odczytać licznika wyświetleń:",result.error);
  }catch(error){console.warn("Nie udało się pobrać licznika wyświetleń:",error);}
@@ -371,7 +363,7 @@ async function checkArtworkIpView(img){
   const response=await fetch("https://ocmgnflwxkykqsaoexrw.supabase.co/functions/v1/smaczki-ip-view",{
    method:"POST",
    headers:{"Content-Type":"application/json","apikey":"sb_publishable_lMhqr6aGQSElQ2VYABkX5A_mXTi1Zkf"},
-   body:JSON.stringify({artworkId:img.dataset.artworkId})
+   body:JSON.stringify({artworkId:img.dataset.artworkId,artworkTitle:img.alt||""})
   });
   if(!response.ok)throw new Error("Nie udało się policzyć wyświetlenia obrazka");
   const result=await response.json();
