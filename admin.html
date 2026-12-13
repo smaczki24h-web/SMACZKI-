@@ -16,5 +16,10 @@
 <div class="field"><label for="art-date">Data i godzina publikacji (czas lokalny urządzenia)</label><input id="art-date" type="datetime-local"></div>
 <button class="action" id="save-art-btn">Dodaj i zaplanuj publikację</button>
 <h2>Zaplanowane i opublikowane obrazy</h2><div id="art-list"><p>Połącz się z GitHub, aby wczytać listę.</p></div>
-<h2>Statystyki odsłon i odwiedzający</h2><p class="art-meta">Liczba zarejestrowanych odsłon oraz historia tego, kto oglądał poszczególne obrazki. Dla niezalogowanych osób zobaczysz status „Anonimowy odwiedzający”, a nie dane osobowe.</p><div id="view-stats-status" class="status" role="status" aria-live="polite">Sprawdzam dostęp do historii…</div><button class="action" id="refresh-view-stats" type="button">Odśwież statystyki</button><div id="view-stats-summary"></div><div id="view-stats-list"></div>
-</section></div></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="admin.js?v=20261207-schedule1"></script></body></html>
+<h2>Odsłony strony internetowej</h2>
+<p class="art-meta">Łączna liczba zarejestrowanych odsłon Smaczki24h oraz liczba odsłon aktualnego obrazka. Dane pobierane bezpośrednio z licznika serwerowego.</p>
+<div class="field"><label for="view-owner-code">Prywatny kod administratora licznika</label><input id="view-owner-code" type="password" autocomplete="off" placeholder="Kod administratora"></div>
+<button class="action" id="refresh-view-stats" type="button">Pobierz odsłony</button>
+<div id="view-stats-status" class="status" role="status" aria-live="polite">Podaj kod administratora lub użyj zapisanego kodu.</div>
+<div id="view-stats-summary" class="view-stats-cards"></div>
+</section></div></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="admin.js?v=20261213-site-views-1"></script></body></html>
