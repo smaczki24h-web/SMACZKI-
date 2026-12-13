@@ -8,9 +8,7 @@
       "sourceTimestamp": 1797112032,
       "archiveNumber": 504,
       "importedAt": "2026-12-12T21:53:13.290Z",
-      "archivePath": "archive/163d4e2b11c0bb0f275b75fc.jpg",
-      "megaUrl": "https://mega.nz/file/9IEVxaSR,Udt33aBA#0S7LWtcxIFJ5VLIH24iQsrN9IqXS83ugqCUvUJW_U94",
-      "storage": "mega"
+      "archivePath": "archive/163d4e2b11c0bb0f275b75fc.jpg"
     },
     {
       "id": "ff97e8bb548d7396bbda0103",
@@ -20,9 +18,7 @@
       "sourceTimestamp": 1797112050,
       "archiveNumber": 505,
       "importedAt": "2026-12-12T21:53:14.924Z",
-      "archivePath": "archive/ff97e8bb548d7396bbda0103.jpg",
-      "megaUrl": "https://mega.nz/file/9IEVxaSR,FIlVDSqa#RpmOsbePRo3YPMPKyxFNrRyR2f6vgwb997I86DNoZX8",
-      "storage": "mega"
+      "archivePath": "archive/ff97e8bb548d7396bbda0103.jpg"
     },
     {
       "id": "39b17a730865e808388eaede",
@@ -32,9 +28,7 @@
       "sourceTimestamp": 1797112067,
       "archiveNumber": 506,
       "importedAt": "2026-12-12T21:53:16.547Z",
-      "archivePath": "archive/39b17a730865e808388eaede.jpg",
-      "megaUrl": "https://mega.nz/file/9IEVxaSR,0F8DiYDS#HcWspqeYmyF5JSz6C9WtCxkGsXxZyCeZ0Tmnx1Ngc7E",
-      "storage": "mega"
+      "archivePath": "archive/39b17a730865e808388eaede.jpg"
     },
     {
       "id": "4313916ddeebd4800f906e35",
@@ -44,9 +38,7 @@
       "sourceTimestamp": 1797112090,
       "archiveNumber": 507,
       "importedAt": "2026-12-12T21:53:18.018Z",
-      "archivePath": "archive/4313916ddeebd4800f906e35.jpg",
-      "megaUrl": "https://mega.nz/file/9IEVxaSR,wA9xVKYS#KifqeLv_8dZMDhAiitzFkMHZ5_Bltnq0pHsnUWkn_TU",
-      "storage": "mega"
+      "archivePath": "archive/4313916ddeebd4800f906e35.jpg"
     },
     {
       "id": "589c4f39c18dfb1c83dd737e",
@@ -56,9 +48,7 @@
       "sourceTimestamp": 1797112105,
       "archiveNumber": 508,
       "importedAt": "2026-12-12T21:53:18.567Z",
-      "archivePath": "archive/589c4f39c18dfb1c83dd737e.jpg",
-      "megaUrl": "https://mega.nz/file/9IEVxaSR,gNlDgARC#-EPCB0C-woR7mpZoN1fzPkTiHDqrxz0oQpxoYfY378M",
-      "storage": "mega"
+      "archivePath": "archive/589c4f39c18dfb1c83dd737e.jpg"
     },
     {
       "id": "9ec38caf599c8c35bc4bc76a",
@@ -74,17 +64,6 @@
       "views": 0,
       "comments": [],
       "importedAt": "2026-12-13T15:37:05.738Z"
-    },
-    {
-      "id": "25b38ae8596d5dab6d0c82ce",
-      "name": "aa726af5-bda1-4034-a7a5-aaec7fe1c3c6.jpg",
-      "sourcePath": "aa726af5-bda1-4034-a7a5-aaec7fe1c3c6.jpg",
-      "sourceSize": 751416,
-      "sourceTimestamp": 1797196734,
-      "archiveNumber": 510,
-      "megaUrl": "https://mega.nz/file/9IEVxaSR,ZAUnmBSQ#uxdUj2td1iUc3UG-HdTgtvwjIZNGTtdytmzZsSWO25k",
-      "storage": "mega",
-      "importedAt": "2026-12-13T21:36:09.587Z"
     }
   ]
 }
