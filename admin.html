@@ -4,7 +4,7 @@
 <main class="admin-wrap"><div class="admin-panel">
 <span class="eyebrow">ZARZĄDZANIE PUBLIKACJAMI</span><h1>Panel administratora</h1>
 <p>Na stronie publicznej widoczny jest zawsze tylko jeden obraz. Zaplanuj datę i godzinę kolejnej publikacji — w chwili emisji nowy obraz automatycznie zastąpi poprzedni, a poprzedni plik zostanie usunięty z repozytorium GitHub.</p>
-<div class="field"><label for="gh-token">Token GitHub z uprawnieniem Contents: Read and write</label><input id="gh-token" type="password" autocomplete="off" placeholder="Wklej token GitHub (ghp_… / github_pat_…)"></div>
+<div class="field"><label for="gh-token">Token GitHub z uprawnieniami Contents: Read and write oraz Actions: Read and write</label><input id="gh-token" type="password" autocomplete="off" placeholder="Wklej token GitHub (ghp_… / github_pat_…)"></div>
 <p class="art-meta">Token jest używany tylko w tej karcie przeglądarki, nie jest zapisywany ani wysyłany do Supabase. Po zakończeniu wyczyść pole.</p>
 <button class="action" id="connect-btn">Połącz z GitHub i wczytaj publikacje</button>
 <p id="admin-status" class="status" role="status" aria-live="polite">Panel gotowy. Najpierw połącz się z GitHub.</p>
@@ -16,10 +16,14 @@
 <div class="field"><label for="art-date">Data i godzina publikacji (czas lokalny urządzenia)</label><input id="art-date" type="datetime-local"></div>
 <button class="action" id="save-art-btn">Dodaj i zaplanuj publikację</button>
 <h2>Zaplanowane i opublikowane obrazy</h2><div id="art-list"><p>Połącz się z GitHub, aby wczytać listę.</p></div>
+<h2>Synchronizacja archiwum MEGA</h2>
+<p class="art-meta">Ręcznie uruchom sprawdzenie folderu MEGA. Nowe obrazy zostaną dodane pod kolejnymi numerami; istniejące wpisy nie będą duplikowane.</p>
+<button class="action" id="sync-mega-btn" type="button">Synchronizuj MEGA z archiwum teraz</button>
+<div id="mega-sync-status" class="status" role="status" aria-live="polite">Synchronizacja uruchamiana na żądanie.</div>
 <h2>Odsłony strony internetowej</h2>
 <p class="art-meta">Łączna liczba zarejestrowanych odsłon Smaczki24h oraz liczba odsłon aktualnego obrazka. Dane pobierane bezpośrednio z licznika serwerowego.</p>
 <div class="field"><label for="view-owner-code">Prywatny kod administratora licznika</label><input id="view-owner-code" type="password" autocomplete="off" placeholder="Kod administratora"></div>
 <button class="action" id="refresh-view-stats" type="button">Pobierz odsłony</button>
 <div id="view-stats-status" class="status" role="status" aria-live="polite">Podaj kod administratora lub użyj zapisanego kodu.</div>
 <div id="view-stats-summary" class="view-stats-cards"></div>
-</section></div></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="admin.js?v=20261213-site-views-2"></script></body></html>
+</section></div></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="admin.js?v=20261213-mega-manual-sync-1"></script></body></html>
