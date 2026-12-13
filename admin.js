@@ -35,10 +35,10 @@ function render(){
  const live=artworks.filter(a=>new Date(a.publish_at).getTime()<=now).sort((a,b)=>new Date(b.publish_at)-new Date(a.publish_at));
  const future=artworks.filter(a=>new Date(a.publish_at).getTime()>now).sort((a,b)=>new Date(a.publish_at)-new Date(b.publish_at));
  const visible=[...live.slice(0,1),...future];
- if(!visible.length){root.innerHTML="<p>Brak publikacji.</p>";renderViewStats();return;}
+ if(!visible.length){root.innerHTML="<p>Brak publikacji.</p>";return;}
  root.innerHTML=visible.map(a=>'<div class="admin-item"><img src="'+esc(a.image_url)+'" alt="" loading="lazy"><div><b>'+esc(a.title)+'</b><div class="art-meta">'+new Date(a.publish_at).toLocaleString("pl-PL")+' · '+(new Date(a.publish_at)>new Date()?"ZAPLANOWANA":"AKTUALNA — zastąpi ją kolejna publikacja")+'</div></div><button type="button" data-id="'+esc(a.id)+'">Usuń</button></div>').join("");
  root.querySelectorAll("button[data-id]").forEach(b=>b.addEventListener("click",()=>removeArtwork(b.dataset.id)));
- renderViewStats();
+ 
 }
 $("refresh-view-stats")?.addEventListener("click",()=>loadViewStats());
 $("connect-btn").addEventListener("click",async()=>{token=$("gh-token").value.trim();if(!token){status("Wklej token GitHub.");return;}try{status("Sprawdzam uprawnienia i pobieram galerię…");await api("/repos/"+OWNER+"/"+REPO);await getGallery();const savedCode=localStorage.getItem("smaczki24h-counter-owner-code")||"";if(savedCode&&$("view-owner-code"))$("view-owner-code").value=savedCode;await loadViewStats();}catch(e){token="";status("Nie udało się połączyć: "+e.message+". Sprawdź token i uprawnienie Contents: Read and write.");}});
