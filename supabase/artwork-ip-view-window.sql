@@ -1,0 +1,4 @@
+-- TEN PLIK JEST ARCHIWALNY.
+-- Aktualna implementacja 2-minutowego okna IP i licznika globalnego znajduje się w:
+-- supabase/artwork-view-counter-fix.sql
+-- Nie uruchamiaj ponownie starej funkcji opartej wyłącznie na first_seen_at.

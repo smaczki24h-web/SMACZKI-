@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="Archiwum obrazów Smaczki24h wraz z komentarzami.">
+  <title>ARCHIWUM — SMACZKI24h</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:#080808;color:#f5eee2;font-family:'DM Sans',sans-serif}
+    header{max-width:1180px;margin:auto;padding:28px 20px 18px;border-bottom:1px solid #d8b77b44}
+    a{color:#e6c58e;text-decoration:none}a:hover{text-decoration:underline}
+    .back{font-size:13px;letter-spacing:.08em}.heading{font:700 clamp(30px,6vw,52px)/1.1 'Playfair Display',serif;color:#e6c58e;margin:24px 0 8px}
+    .sub{color:#bdb3a4;margin:0}.grid{max-width:1180px;margin:0 auto;padding:24px 20px 60px;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+    .item{border:1px solid #d8b77b44;background:#111;border-radius:12px;overflow:hidden}.item img{display:block;width:100%;aspect-ratio:2/3;object-fit:contain;background:#050505}
+    .meta{padding:10px 12px;color:#cfc4b4;font-size:12px;overflow-wrap:anywhere}.description{padding:0 12px 10px;color:#e6c58e;font-size:13px;line-height:1.45}
+    .comments{padding:0 12px 12px}.comments h2{font-size:12px;letter-spacing:.08em;color:#e6c58e;margin:4px 0 8px}.comment{border-top:1px solid #d8b77b33;padding:8px 0;font-size:12px;line-height:1.45;overflow-wrap:anywhere}.comment strong{color:#f5eee2}.comment p{margin:4px 0;color:#d4cabb;white-space:pre-wrap}.comment time{color:#8f867a;font-size:10px}.no-comments{color:#8f867a;font-size:11px}
+    .empty{grid-column:1/-1;color:#cfc4b4;padding:30px 0}
+  </style>
+</head>
+<body>
+  <header>
+    <a class="back" href="./">← POWRÓT DO SMACZKI24h</a>
+    <h1 class="heading">ARCHIWUM SMACZKÓW</h1>
+    <p class="sub" id="status">Wczytywanie archiwum…</p>
+  </header>
+  <main class="grid" id="archive-grid"></main>
+  <script>
+    const grid=document.getElementById("archive-grid"),status=document.getElementById("status");
+    const escapeHtml=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    const base=new URL("./",window.location.href);
+    function megaEmbedUrl(value){
+      try{
+        const u=new URL(value);let id="",key="";
+        if(u.pathname.startsWith("/file/")){id=u.pathname.split("/")[2]||"";key=u.hash.slice(1);}
+        else{const match=u.hash.replace(/^#/,"").match(/^!?([^!]+)!([^!]+)/);if(match){id=match[1];key=match[2];}}
+        return id&&key?"https://mega.nz/embed/"+id+"#"+key:"";
+      }catch{return "";}
+    }
+    fetch(new URL("archive/index.json?v="+Date.now(),base),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Nie udało się pobrać indeksu archiwum.");return r.json();}).then(data=>{
+      const items=(Array.isArray(data.items)?data.items:[]).slice().sort((a,b)=>(Number(b.archiveNumber)||0)-(Number(a.archiveNumber)||0)||(Number(b.sourceTimestamp)||0)-(Number(a.sourceTimestamp)||0));
+      status.textContent="Liczba zarchiwizowanych obrazów: "+items.length;
+      if(!items.length){grid.innerHTML='<p class="empty">Archiwum czeka na pierwsze zdjęcia.</p>';return;}
+      grid.innerHTML=items.map((item,index)=>{
+        const imageUrl=item.archivePath?new URL(String(item.archivePath),base).href:"";
+        const megaFrame=item.megaUrl?megaEmbedUrl(item.megaUrl):"";
+        const number=Number(item.archiveNumber)||index+1;
+        const title='<div class="meta">Smaczek nr '+number+'</div>';
+        const media=megaFrame?'<iframe loading="lazy" title="SMACZEK NUMER '+number+'" src="'+escapeHtml(megaFrame)+'" allow="fullscreen"></iframe>':'<a href="'+escapeHtml(imageUrl)+'" target="_blank" rel="noopener"><img loading="lazy" src="'+escapeHtml(imageUrl)+'" alt="SMACZEK NUMER '+number+'"></a>';
+        return '<article class="item">'+media+title+'</article>';
+      }).join("");
+    }).catch(error=>{status.textContent=error.message;grid.innerHTML='<p class="empty">Nie udało się wczytać archiwum.</p>';});
+  </script>
+<script src="protection.js?v=20261213-4"></script></body>
+</html>

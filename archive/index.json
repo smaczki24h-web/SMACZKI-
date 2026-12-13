@@ -1,0 +1,69 @@
+{
+  "items": [
+    {
+      "id": "163d4e2b11c0bb0f275b75fc",
+      "name": "3a3a807e-5c3e-44b0-8991-7533e2356a10.jpg",
+      "sourcePath": "3a3a807e-5c3e-44b0-8991-7533e2356a10.jpg",
+      "sourceSize": 774946,
+      "sourceTimestamp": 1797112032,
+      "archiveNumber": 504,
+      "archivePath": "archive/163d4e2b11c0bb0f275b75fc.jpg",
+      "importedAt": "2026-12-12T21:53:13.290Z"
+    },
+    {
+      "id": "ff97e8bb548d7396bbda0103",
+      "name": "45070fa9-e890-4a8d-ab40-c1fe34d8bca7.jpg",
+      "sourcePath": "45070fa9-e890-4a8d-ab40-c1fe34d8bca7.jpg",
+      "sourceSize": 681917,
+      "sourceTimestamp": 1797112050,
+      "archiveNumber": 505,
+      "archivePath": "archive/ff97e8bb548d7396bbda0103.jpg",
+      "importedAt": "2026-12-12T21:53:14.924Z"
+    },
+    {
+      "id": "39b17a730865e808388eaede",
+      "name": "239ef623-828f-465f-b45c-d7d90875db54.jpg",
+      "sourcePath": "239ef623-828f-465f-b45c-d7d90875db54.jpg",
+      "sourceSize": 642689,
+      "sourceTimestamp": 1797112067,
+      "archiveNumber": 506,
+      "archivePath": "archive/39b17a730865e808388eaede.jpg",
+      "importedAt": "2026-12-12T21:53:16.547Z"
+    },
+    {
+      "id": "4313916ddeebd4800f906e35",
+      "name": "f4ffc8f5-1e7f-46cd-a690-1b6427bfa44c.jpg",
+      "sourcePath": "f4ffc8f5-1e7f-46cd-a690-1b6427bfa44c.jpg",
+      "sourceSize": 818499,
+      "sourceTimestamp": 1797112090,
+      "archiveNumber": 507,
+      "archivePath": "archive/4313916ddeebd4800f906e35.jpg",
+      "importedAt": "2026-12-12T21:53:18.018Z"
+    },
+    {
+      "id": "589c4f39c18dfb1c83dd737e",
+      "name": "22eaf541-bc09-4307-88d1-2431995e1d94.jpg",
+      "sourcePath": "22eaf541-bc09-4307-88d1-2431995e1d94.jpg",
+      "sourceSize": 747132,
+      "sourceTimestamp": 1797112105,
+      "archiveNumber": 508,
+      "archivePath": "archive/589c4f39c18dfb1c83dd737e.jpg",
+      "importedAt": "2026-12-12T21:53:18.567Z"
+    },
+    {
+      "id": "9ec38caf599c8c35bc4bc76a",
+      "name": "9ec38caf599c8c35bc4bc76a.png",
+      "source": "website",
+      "sourceArtworkId": "2e0243f6-a4ba-4191-99ba-0cd689eb2cee",
+      "sourceTimestamp": 1797084000,
+      "archiveNumber": 509,
+      "archivePath": "archive/9ec38caf599c8c35bc4bc76a.png",
+      "title": "SMACZEK NUMER: 509",
+      "description": "SZARŻA Z KIJEM BEJSBOLOWYM, CZYLI WIELKIE AMBICJE I MAŁY ENTUZJAZM",
+      "publishAt": "2026-12-12T14:00:00.000Z",
+      "views": 0,
+      "comments": [],
+      "importedAt": "2026-12-13T15:37:05.738Z"
+    }
+  ]
+}

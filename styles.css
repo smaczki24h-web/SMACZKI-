@@ -3181,3 +3181,20 @@ body{
     background-repeat:repeat-y!important;
   }
 }
+
+
+/* Tło graficzne Smaczki24h — dodane bez zmian struktury strony. */
+body{
+  background-color:#050505!important;
+  background-image:linear-gradient(rgba(0,0,0,.18),rgba(0,0,0,.28)),url("./smaczki-background.webp")!important;
+  background-position:center top!important;
+  background-size:cover!important;
+  background-repeat:no-repeat!important;
+  background-attachment:fixed!important;
+}
+.masthead{background:transparent!important;}
+.next-publication{background:rgba(5,5,5,.28)!important;}
+.gallery-section{background:rgba(5,5,5,.22)!important;}
+@media(max-width:700px){
+  body{background-attachment:scroll!important;background-size:100% auto!important;background-repeat:repeat-y!important;}
+}
