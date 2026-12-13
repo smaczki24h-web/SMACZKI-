@@ -14,6 +14,7 @@ const archiveDir = "archive";
 const indexPath = path.join(archiveDir, "index.json");
 const ignorePath = ".github/mega-archive-ignore.json";
 const imageExtensions = new Set([".jpg", ".jpeg", ".png", ".webp", ".gif"]);
+const normalize = value => String(value).split("/").filter(Boolean).join("/");
 
 await fs.mkdir(archiveDir, { recursive: true });
 let manifest = { items: [] };
@@ -31,12 +32,12 @@ try {
 } catch (error) {
   if (error.code !== "ENOENT") throw error;
 }
-const ignored = new Set(ignoredPaths.map(value => String(value).replace(/^\\/+|\\/+/g, "")));
+const ignored = new Set(ignoredPaths.map(normalize));
 
 // Files already represented in the archive are never imported or renumbered again.
 const archivedPaths = new Set(manifest.items
   .filter(item => item.sourcePath)
-  .map(item => String(item.sourcePath).replace(/^\\/+|\\/+/g, "")));
+  .map(item => normalize(item.sourcePath)));
 
 const root = File.fromURL(shareUrl);
 await root.loadAttributes();
@@ -54,14 +55,13 @@ async function walk(folder, parentPath = "") {
       continue;
     }
     if (!imageExtensions.has(path.extname(child.name || "").toLowerCase())) continue;
-    if (ignored.has(relativePath) || archivedPaths.has(relativePath)) {
+    if (ignored.has(normalize(relativePath)) || archivedPaths.has(normalize(relativePath))) {
       skipped++;
       continue;
     }
     candidates.push({
       child,
       relativePath,
-      extension: path.extname(child.name || "").toLowerCase(),
       size: Number(child.size) || 0,
       timestamp: Number(child.timestamp) || 0
     });
@@ -102,5 +102,5 @@ for (const entry of candidates) {
   console.log("Added from MEGA:", entry.relativePath, "as archive item", item.archiveNumber);
 }
 
-await fs.writeFile(indexPath, JSON.stringify(manifest, null, 2) + "\\n");
+await fs.writeFile(indexPath, JSON.stringify(manifest, null, 2) + "\n");
 console.log(`MEGA archive sync complete. New: ${added}; ignored/already archived: ${skipped}; total: ${manifest.items.length}`);
