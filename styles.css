@@ -3068,3 +3068,8 @@ body:has(.next-publication):not(.age-confirmed) .upcoming-artwork-title strong{
 
 /* Galeria: zachowaj pełny kolor obrazu niezależnie od liczby odsłon IP. */
 .public-art-image .public-art-photo{filter:none!important;}
+
+/* Statystyki odsłon w panelu administratora */
+.view-stats-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:18px 0}
+.view-stats-cards .admin-item{align-items:center;min-height:112px}
+.view-stat-number{font-size:clamp(2rem,6vw,3.2rem);font-weight:700;line-height:1.05;letter-spacing:-.04em;margin:8px 0;color:var(--accent,#c8a96a)}
