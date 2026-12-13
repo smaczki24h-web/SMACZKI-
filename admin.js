@@ -53,7 +53,7 @@ $("sync-mega-btn")?.addEventListener("click",async()=>{
   });
   out.textContent="Synchronizacja została uruchomiona w GitHub Actions. Wynik pojawi się po zakończeniu zadania; archiwum opublikuje się automatycznie.";
  }catch(e){
-  out.textContent="Nie udało się uruchomić synchronizacji: "+e.message+". Sprawdź, czy token ma uprawnienie Actions: Read and write.";
+  out.textContent="Nie udało się wysłać żądania synchronizacji: "+e.message+". Sprawdź, czy token ma uprawnienie Contents: Read and write oraz czy repozytorium przyjmuje zapisy z tokenu."
  }finally{button.disabled=false;}
 });
 $("connect-btn").addEventListener("click",async()=>{token=$("gh-token").value.trim();if(!token){status("Wklej token GitHub.");return;}try{status("Sprawdzam uprawnienia i pobieram galerię…");await api("/repos/"+OWNER+"/"+REPO);await getGallery();const savedCode=localStorage.getItem("smaczki24h-counter-owner-code")||"";if(savedCode&&$("view-owner-code"))$("view-owner-code").value=savedCode;await loadViewStats();}catch(e){token="";status("Nie udało się połączyć: "+e.message+". Sprawdź token i uprawnienie Contents: Read and write.");}});
