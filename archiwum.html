@@ -37,7 +37,7 @@
         if(u.pathname.startsWith("/file/")){
           // MEGAJS shared-folder file links contain both the folder and node handles.
           // Preserve the complete "folderHandle,fileHandle" path segment.
-          handle=(u.pathname.split("/")[2]||"").split("?")[0];
+          handle=(u.pathname.split("/")[2]||"").split("?")[0].split(",").pop();
           key=u.hash.slice(1);
         }else{
           const match=u.hash.replace(/^#/,"").match(/^!?([^!]+)!([^!]+)/);
@@ -54,7 +54,7 @@
         const imageUrl=item.archivePath?new URL(String(item.archivePath),base).href:"";
         const megaFrame=item.megaUrl?megaEmbedUrl(item.megaUrl):"";
         const number=Number(item.archiveNumber)||index+1;
-        const title='<div class="meta">Smaczek nr '+number+'</div>';
+        const title='<div class="meta">Smaczek nr '+number+(item.megaUrl?' · <a href="'+escapeHtml(item.megaUrl)+'" target="_blank" rel="noopener">Otwórz w MEGA</a>':'')+'</div>';
         const media=megaFrame?'<iframe loading="lazy" title="SMACZEK NUMER '+number+'" src="'+escapeHtml(megaFrame)+'" allow="fullscreen"></iframe>':(imageUrl?'<a href="'+escapeHtml(imageUrl)+'" target="_blank" rel="noopener"><img loading="lazy" src="'+escapeHtml(imageUrl)+'" alt="SMACZEK NUMER '+number+'"></a>':'<div class="meta">Nie udało się odczytać linku do obrazu.</div>');
         return '<article class="item">'+media+title+'</article>';
       }).join("");
