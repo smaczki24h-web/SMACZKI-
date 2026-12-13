@@ -1,6 +1,6 @@
 (()=> {
 const OWNER="smaczki24h-web",REPO="SMACZKI-",BRANCH="main",API="https://api.github.com";
-const $=id=>document.getElementById(id);let token="",artworks=[],gallerySha="";const sb=window.supabase?.createClient("https://ocmgnflwxkykqsaoexrw.supabase.co","sb_publishable_lMhqr6aGQSElQ2VYABk");
+const $=id=>document.getElementById(id);let token="",artworks=[],gallerySha="";const sb=window.supabase?.createClient("https://ocmgnflwxkykqsaoexrw.supabase.co","sb_publishable_lMhqr6aGQSElQ2VYABkX5A_mXTi1Zkf");
 const status=t=>{$("admin-status").textContent=t;};
 const headers=()=>({Accept:"application/vnd.github+json",Authorization:"Bearer "+token,"X-GitHub-Api-Version":"2022-11-28"});
 async function api(path,options={}){const r=await fetch(API+path,{...options,headers:{...headers(),...(options.headers||{})}});const d=r.status===204?null:await r.json().catch(()=>({}));if(!r.ok)throw Error(d.message||("GitHub API: "+r.status));return d;}
@@ -18,7 +18,7 @@ async function loadViewStats(){
  status.textContent="Pobieram aktualne statystyki z serwera…";
  try{
   const response=await fetch("https://ocmgnflwxkykqsaoexrw.supabase.co/functions/v1/smaczki-ip-view",{
-   method:"POST",headers:{"Content-Type":"application/json","apikey":"sb_publishable_lMhqr6aGQSElQ2VYABk"},
+   method:"POST",headers:{"Content-Type":"application/json","apikey":"sb_publishable_lMhqr6aGQSElQ2VYABkX5A_mXTi1Zkf"},
    body:JSON.stringify({artworkId:current?.id||"__site_total__",artworkTitle:current?.title||"",ownerCode:code})
   });
   const result=await response.json().catch(()=>({}));
