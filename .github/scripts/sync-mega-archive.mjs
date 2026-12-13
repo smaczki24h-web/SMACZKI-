@@ -34,7 +34,8 @@ try {
 }
 const ignored = new Set(ignoredPaths.map(normalize));
 
-// Files already represented in the archive are never imported or renumbered again.
+// Existing MEGA entries keep their numbers, but are repaired if their image
+// was not downloaded into the repository yet.
 const archivedPaths = new Set(manifest.items
   .filter(item => item.sourcePath)
   .map(item => normalize(item.sourcePath)));
@@ -69,6 +70,40 @@ async function walk(folder, parentPath = "") {
 }
 await walk(root);
 
+// Repair existing MEGA archive entries that only have a share URL. Store the
+// actual image in the repository so the public archive does not depend on embeds.
+const filesByPath = new Map();
+async function indexFiles(folder, parentPath = "") {
+  for (const child of (Array.isArray(folder.children) ? folder.children : [])) {
+    const relativePath = [parentPath, child.name || "unnamed"].filter(Boolean).join("/");
+    if (child.directory) {
+      await child.loadAttributes();
+      await indexFiles(child, relativePath);
+    } else {
+      filesByPath.set(normalize(relativePath), child);
+    }
+  }
+}
+await indexFiles(root);
+
+let repaired = 0;
+for (const item of manifest.items) {
+  if (item.storage !== "mega" || item.archivePath || !item.sourcePath) continue;
+  const child = filesByPath.get(normalize(item.sourcePath));
+  if (!child) {
+    console.warn("Cannot repair missing MEGA source:", item.sourcePath);
+    continue;
+  }
+  const extension = path.extname(item.name || child.name || ".jpg").toLowerCase() || ".jpg";
+  const archivePath = path.join(archiveDir, item.id + extension);
+  const buffer = await child.downloadBuffer();
+  await fs.writeFile(archivePath, buffer);
+  item.archivePath = archivePath.replaceAll("\\\\", "/");
+  item.storage = "github";
+  repaired++;
+  console.log("Repaired archive item", item.archiveNumber, "from MEGA:", item.sourcePath);
+}
+
 // Import in the order files were added to MEGA; ties are resolved by filename.
 candidates.sort((a, b) => a.timestamp - b.timestamp || a.relativePath.localeCompare(b.relativePath));
 
@@ -86,6 +121,10 @@ for (const entry of candidates) {
 
   const identity = [entry.relativePath, entry.size, entry.timestamp].join("|");
   const id = crypto.createHash("sha256").update(identity).digest("hex").slice(0, 24);
+  const extension = path.extname(entry.child.name || ".jpg").toLowerCase() || ".jpg";
+  const archivePath = path.join(archiveDir, id + extension);
+  const buffer = await entry.child.downloadBuffer();
+  await fs.writeFile(archivePath, buffer);
   const item = {
     id,
     name: entry.child.name || "obraz",
@@ -93,8 +132,9 @@ for (const entry of candidates) {
     sourceSize: entry.size,
     sourceTimestamp: entry.timestamp,
     archiveNumber: ++nextNumber,
+    archivePath: archivePath.replaceAll("\\\\", "/"),
     megaUrl,
-    storage: "mega",
+    storage: "github",
     importedAt: new Date().toISOString()
   };
   manifest.items.push(item);
@@ -103,4 +143,4 @@ for (const entry of candidates) {
 }
 
 await fs.writeFile(indexPath, JSON.stringify(manifest, null, 2) + "\n");
-console.log(`MEGA archive sync complete. New: ${added}; ignored/already archived: ${skipped}; total: ${manifest.items.length}`);
+console.log(`MEGA archive sync complete. New: ${added}; repaired: ${repaired}; ignored/already archived: ${skipped}; total: ${manifest.items.length}`);
