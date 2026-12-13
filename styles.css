@@ -3126,3 +3126,37 @@ body:has(.next-publication):not(.age-confirmed)>footer{
 body:has(.next-publication):not(.age-confirmed)>footer{
   bottom:calc(env(safe-area-inset-bottom, 0px) + 5rem)!important;
 }
+
+
+/* Copyright dokładnie 2 mm pod instrukcją „Dotknij KLIK...”. */
+body:has(.next-publication):not(.age-confirmed) .age-entry-wrap>footer{
+  display:flex!important;
+  position:static!important;
+  inset:auto!important;
+  width:100%!important;
+  min-height:0!important;
+  height:auto!important;
+  box-sizing:border-box!important;
+  margin:2mm auto 0!important;
+  padding:0!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:0!important;
+  color:#fff!important;
+  background:transparent!important;
+  border:0!important;
+  font-family:"Special Elite","Courier New",monospace!important;
+  font-size:15px!important;
+  line-height:1.2!important;
+  letter-spacing:.04em!important;
+  text-align:center!important;
+  visibility:visible!important;
+  opacity:1!important;
+}
+body:has(.next-publication):not(.age-confirmed)>.masthead{
+  padding-bottom:22px!important;
+}
+body:has(.next-publication):not(.age-confirmed)>main>.next-publication{
+  padding-bottom:clamp(8px,1.3vh,14px)!important;
+}
