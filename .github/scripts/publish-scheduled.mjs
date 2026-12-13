@@ -18,14 +18,14 @@ const removed = artworks.filter(art =>
 
 if (removed.length === 0) {
   console.log("No older published images to remove from the active gallery.");
-  if (process.env.GITHUB_OUTPUT) await fs.appendFile(process.env.GITHUB_OUTPUT, "changed=false\\n");
+  if (process.env.GITHUB_OUTPUT) await fs.appendFile(process.env.GITHUB_OUTPUT, "changed=false\n");
   process.exit(0);
 }
 
 // The archive is now populated only by images manually added to MEGA.
 // Keep the original gallery files in the repository as a safety copy.
 payload.artworks = artworks.filter(art => !removed.includes(art));
-await fs.writeFile(galleryFile, JSON.stringify(payload, null, 2) + "\\n");
+await fs.writeFile(galleryFile, JSON.stringify(payload, null, 2) + "\n");
 
 console.log("Publication cleanup complete. Removed from active gallery:", removed.length);
-if (process.env.GITHUB_OUTPUT) await fs.appendFile(process.env.GITHUB_OUTPUT, "changed=true\\n");
+if (process.env.GITHUB_OUTPUT) await fs.appendFile(process.env.GITHUB_OUTPUT, "changed=true\n");
