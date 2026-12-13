@@ -1,5 +1,10 @@
 name: Sync MEGA images to SMACZKI archive
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/scripts/sync-mega-archive.mjs'
+      - '.github/workflows/mega-archive-sync.yml'
   schedule:
     - cron: "*/5 * * * *"
   workflow_dispatch:
