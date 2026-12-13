@@ -60,7 +60,7 @@
  // Trzy palce: awaryjnie ukryj fotografie, gdy gest rozpoczyna się nad chronioną galerią.
  let threeFingerHide=false;
  const hideForThreeFinger=event=>{
-  if(inMedia(event.target)&&event.touches&&event.touches.length>=3){
+  if(event.touches&&event.touches.length>=3){
    threeFingerHide=true;
    document.documentElement.classList.add("smaczki-three-finger-active");
   }
