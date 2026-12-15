@@ -349,9 +349,55 @@ function updateRepeatNotice(){
   }
  });
 }
+// Rejestruj odsłonę dopiero wtedy, gdy obraz rzeczywiście znalazł się w polu widzenia.
+function waitForQualifiedArtworkView(img,minVisibleMs=2000){
+ if(!("IntersectionObserver" in window)){
+  return new Promise(resolve=>setTimeout(()=>{
+   const rect=img.getBoundingClientRect();
+   resolve(document.visibilityState==="visible"&&img.isConnected&&rect.width>0&&rect.height>0&&rect.bottom>0&&rect.top<window.innerHeight&&rect.right>0&&rect.left<window.innerWidth);
+  },minVisibleMs));
+ }
+ return new Promise(resolve=>{
+  let timer=null,finished=false;
+  const finish=value=>{
+   if(finished)return;
+   finished=true;
+   if(timer!==null)clearTimeout(timer);
+   observer.disconnect();
+   document.removeEventListener("visibilitychange",update);
+   clearTimeout(maxWait);
+   resolve(value);
+  };
+  const update=()=>{
+   const rect=img.getBoundingClientRect();
+   const visible=document.visibilityState==="visible"&&img.isConnected&&
+    rect.width>0&&rect.height>0&&rect.bottom>0&&rect.top<window.innerHeight&&
+    rect.right>0&&rect.left<window.innerWidth;
+   if(visible){
+    if(timer===null)timer=setTimeout(()=>finish(true),minVisibleMs);
+   }else if(timer!==null){
+    clearTimeout(timer);timer=null;
+   }
+  };
+  const observer=new IntersectionObserver(entries=>{
+   const entry=entries[0];
+   if(entry&&entry.isIntersecting&&entry.intersectionRatio>=0.5)update();
+   else if(timer!==null){clearTimeout(timer);timer=null;}
+  },{threshold:[0,0.5,1]});
+  const maxWait=setTimeout(()=>finish(false),1800000);
+  observer.observe(img);
+  document.addEventListener("visibilitychange",update);
+  update();
+ });
+}
 async function checkArtworkIpView(img){
  const wrapper=img.closest(".public-art-image");
- if(!wrapper)return;
+ if(!wrapper||img.dataset.viewCheckStarted==="true")return;
+ img.dataset.viewCheckStarted="true";
+ if(!await waitForQualifiedArtworkView(img)){
+  img.dataset.viewCheckStarted="false";
+  return;
+ }
  // Obraz pozostaje widoczny podczas weryfikacji licznika — poprzedni Smaczek nie znika przedwcześnie.
  img.style.visibility="visible";
  const applyViewStage=(viewCount)=>{
