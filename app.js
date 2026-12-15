@@ -384,7 +384,7 @@ function waitForQualifiedArtworkView(img,minVisibleMs=2000){
    if(entry&&entry.isIntersecting&&entry.intersectionRatio>=0.5)update();
    else if(timer!==null){clearTimeout(timer);timer=null;}
   },{threshold:[0,0.5,1]});
-  const maxWait=setTimeout(()=>finish(false),120000);
+  const maxWait=setTimeout(()=>finish(false),1800000);
   observer.observe(img);
   document.addEventListener("visibilitychange",update);
   update();
