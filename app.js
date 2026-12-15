@@ -336,32 +336,9 @@ function updateArtworkAgeState(img){
  if(!img?.isConnected)return;
  const wrapper=img.closest(".public-art-image");
  if(!wrapper)return;
- const publishedAt=new Date(img.dataset.publishAt||"").getTime();
- if(!Number.isFinite(publishedAt))return;
- const age=Date.now()-publishedAt;
- const grayscale=age>=24*60*60*1000;
- const blurred=age>=25*60*60*1000;
- wrapper.classList.toggle("is-age-grayscale",grayscale);
- wrapper.classList.toggle("is-age-blurred",blurred);
- let notice=wrapper.querySelector(".age-publication-overlay");
- if(!blurred){notice?.remove();return;}
- if(!notice){
-  notice=document.createElement("div");
-  notice.className="age-publication-overlay";
-  notice.setAttribute("role","status");
-  wrapper.appendChild(notice);
- }
- notice.replaceChildren();
- const heading=document.createElement("strong");
- heading.textContent="NASTĘPNY SMACZEK";
- const detail=document.createElement("span");
- if(upcomingPublicationAt&&upcomingPublicationAt>Date.now()){
-  detail.textContent=dateText(upcomingPublicationAt);
- }else{
-  heading.textContent="KOLEJNY SMACZEK";
-  detail.textContent="Data publikacji nie została jeszcze podana.";
- }
- notice.append(heading,detail);
+ // Opublikowane Smaczki zawsze pozostają kolorowe i ostre — bez efektów zależnych od wieku.
+ wrapper.classList.remove("is-age-grayscale","is-age-blurred");
+ wrapper.querySelector(".age-publication-overlay")?.remove();
 }
 function updateRepeatNotice(){
  document.querySelectorAll(".ip-repeat-overlay").forEach(notice=>{
