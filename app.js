@@ -351,6 +351,12 @@ function updateRepeatNotice(){
 }
 // Rejestruj odsłonę dopiero wtedy, gdy obraz rzeczywiście znalazł się w polu widzenia.
 function waitForQualifiedArtworkView(img,minVisibleMs=2000){
+ if(!("IntersectionObserver" in window)){
+  return new Promise(resolve=>setTimeout(()=>{
+   const rect=img.getBoundingClientRect();
+   resolve(document.visibilityState==="visible"&&img.isConnected&&rect.width>0&&rect.height>0&&rect.bottom>0&&rect.top<window.innerHeight&&rect.right>0&&rect.left<window.innerWidth);
+  },minVisibleMs));
+ }
  return new Promise(resolve=>{
   let timer=null,finished=false;
   const finish=value=>{
