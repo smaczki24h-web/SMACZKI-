@@ -425,9 +425,10 @@ async function checkArtworkIpView(img){
   // Wyświetlaj licznik zwrócony przez ten sam zapis serwerowy.
   // Nie wykonuj drugiego, niezależnego odczytu RPC, który mógł pokazać nieaktualną wartość.
   const publicCount=img.closest(".art-card")?.querySelector(".public-view-count");
-  const totalViews=Number(result.totalViews);
-  if(!Number.isInteger(totalViews)||totalViews<0)throw new Error("Nieprawidłowa suma odsłon");
-  if(publicCount)publicCount.textContent=String(totalViews);
+  // Publiczny licznik dotyczy wyłącznie aktualnego obrazka, nie sumy całej witryny.
+  const artworkViews=Number(result.artworkViews);
+  if(!Number.isInteger(artworkViews)||artworkViews<0)throw new Error("Nieprawidłowa liczba odsłon obrazka");
+  if(publicCount)publicCount.textContent=String(artworkViews);
   const onImageReady=()=>{if(isOwner||viewCount<6)startChillMusic();cacheArtworkImage(img);};
   if(img.complete&&img.naturalWidth)onImageReady();
   else img.addEventListener("load",onImageReady,{once:true});
