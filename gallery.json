@@ -17,6 +17,15 @@
       "image_path": "gallery/1e70b933-e589-429c-99f5-47b7bb9a68c5.png",
       "publish_at": "2026-12-18T19:26:00.000Z",
       "views": 0
+    },
+    {
+      "id": "075d0015-041f-411d-ae63-aa0a934948d3",
+      "title": "SMACZEK NUMER: 514",
+      "description": "ŚWIĄTECZNE EMBARGO",
+      "image_url": "https://raw.githubusercontent.com/smaczki24h-web/SMACZKI-/main/gallery/075d0015-041f-411d-ae63-aa0a934948d3.png",
+      "image_path": "gallery/075d0015-041f-411d-ae63-aa0a934948d3.png",
+      "publish_at": "2026-12-19T17:55:00.000Z",
+      "views": 0
     }
   ]
 }
