@@ -1,15 +1,6 @@
 {
   "artworks": [
     {
-      "id": "8f5f9575-1b75-4c2d-883e-5d8e6978da54",
-      "title": "SMACZEK NUMER: 512",
-      "description": "BOLESNE ZDERZENIE Z RZECZYWISTOŚCIĄ",
-      "image_url": "https://raw.githubusercontent.com/smaczki24h-web/SMACZKI-/main/gallery/8f5f9575-1b75-4c2d-883e-5d8e6978da54.png",
-      "image_path": "gallery/8f5f9575-1b75-4c2d-883e-5d8e6978da54.png",
-      "publish_at": "2026-12-17T18:00:00.000Z",
-      "views": 0
-    },
-    {
       "id": "1e70b933-e589-429c-99f5-47b7bb9a68c5",
       "title": "SMACZEK NUMER: 513",
       "description": "PIELĘGNACJA KONFLIKTU",
