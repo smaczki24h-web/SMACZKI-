@@ -17,6 +17,15 @@
       "image_path": "gallery/fe74bc40-913c-4b0e-8f78-a2b9a1a0f6de.png",
       "publish_at": "2026-12-22T18:00:00.000Z",
       "views": 0
+    },
+    {
+      "id": "cca82beb-e638-4923-ac1b-e73442f261e9",
+      "title": "SMACZEK NUMER: 518",
+      "description": "NIE TEN GATUNEK",
+      "image_url": "https://raw.githubusercontent.com/smaczki24h-web/SMACZKI-/main/gallery/cca82beb-e638-4923-ac1b-e73442f261e9.png",
+      "image_path": "gallery/cca82beb-e638-4923-ac1b-e73442f261e9.png",
+      "publish_at": "2026-12-23T17:30:00.000Z",
+      "views": 0
     }
   ]
 }
