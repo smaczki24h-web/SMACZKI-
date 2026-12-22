@@ -26,6 +26,15 @@
       "image_path": "gallery/a35d7b78-ceec-48e4-ba65-157886f91b93.png",
       "publish_at": "2026-12-24T11:00:00.000Z",
       "views": 0
+    },
+    {
+      "id": "e767b102-41f0-42be-a19a-bfa8358a79b0",
+      "title": "SMACZEK NUMER: 520",
+      "description": "TWARDA GRA",
+      "image_url": "https://raw.githubusercontent.com/smaczki24h-web/SMACZKI-/main/gallery/e767b102-41f0-42be-a19a-bfa8358a79b0.png",
+      "image_path": "gallery/e767b102-41f0-42be-a19a-bfa8358a79b0.png",
+      "publish_at": "2026-12-27T14:00:00.000Z",
+      "views": 0
     }
   ]
 }
