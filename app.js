@@ -80,7 +80,7 @@ function engagementMarkup(artworkId){
  
  
  
-    '<span class="public-view-badge" title="Liczba wyświetleń" aria-label="Liczba wyświetleń"><svg class="public-view-eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.2 12s3.5-6.2 9.8-6.2 9.8 6.2 9.8 6.2-3.5 6.2-9.8 6.2S2.2 12 2.2 12Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span class="public-view-count" aria-live="polite">0</span></span>'+
+ 
    '<a class="archive-footer-label" href="archiwum.html" aria-label="Otwórz archiwum Smaczków">ARCHIWUM</a>'+
    '</div>'+
   '</div>'+
