@@ -77,9 +77,9 @@ function engagementMarkup(artworkId){
     '<button class="comments-view-toggle" type="button" aria-expanded="false"><span aria-hidden="true">▤</span> WYŚWIETL KOMENTARZE</button>'+
    '</div>'+
    '<div class="rating-actions">'+
-    '<button class="reaction-button reaction-happy" data-reaction="happy" type="button" aria-label="Zadowolony" title="Podoba mi się"><span aria-hidden="true">😃</span><span class="reaction-count happy-count" aria-live="polite">…</span></button>'+
-    '<button class="reaction-button reaction-neutral" data-reaction="neutral" type="button" aria-label="Średnio zadowolony" title="Mam mieszane odczucia"><span aria-hidden="true">😐</span><span class="reaction-count neutral-count" aria-live="polite">…</span></button>'+
-    '<button class="reaction-button reaction-sad" data-reaction="sad" type="button" aria-label="Smutny" title="Nie podoba mi się"><span aria-hidden="true">😢</span><span class="reaction-count sad-count" aria-live="polite">…</span></button>'+
+ 
+ 
+ 
     '<span class="public-view-badge" title="Liczba wyświetleń" aria-label="Liczba wyświetleń"><svg class="public-view-eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.2 12s3.5-6.2 9.8-6.2 9.8 6.2 9.8 6.2-3.5 6.2-9.8 6.2S2.2 12 2.2 12Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span class="public-view-count" aria-live="polite">0</span></span>'+
    '<a class="archive-footer-label" href="archiwum.html" aria-label="Otwórz archiwum Smaczków">ARCHIWUM</a>'+
    '</div>'+
@@ -108,9 +108,9 @@ async function refreshEngagement(container){
    engagementClient.rpc("can_react_from_this_ip")
   ]);
   for(const result of [happy,neutral,sad])if(result.error)throw result.error;
-  container.querySelector(".happy-count").textContent=String(happy.count??0);
-  container.querySelector(".neutral-count").textContent=String(neutral.count??0);
-  container.querySelector(".sad-count").textContent=String(sad.count??0);
+  container.querySelector(".happy-count")?.textContent=String(happy.count??0);
+  container.querySelector(".neutral-count")?.textContent=String(neutral.count??0);
+  container.querySelector(".sad-count")?.textContent=String(sad.count??0);
   if(mineReaction.error)throw mineReaction.error;
   const reactionAllowed=!canReact.error&&canReact.data===true;
   container.dataset.canReact=reactionAllowed?"true":"false";
