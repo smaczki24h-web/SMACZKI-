@@ -72,10 +72,6 @@ async function getCachedArtwork(id){
 function engagementMarkup(artworkId){
  return '<div class="art-engagement" data-artwork-id="'+esc(artworkId)+'">'+
   '<div class="engagement-actions">'+
-   '<div class="comment-actions">'+
-    '<button class="comment-toggle" type="button" aria-expanded="false"><span aria-hidden="true">💬</span> KOMENTARZ DO SMACZKA</button>'+
-    '<button class="comments-view-toggle" type="button" aria-expanded="false"><span aria-hidden="true">▤</span> WYŚWIETL KOMENTARZE</button>'+
-   '</div>'+
    '<div class="rating-actions">'+
  
  
