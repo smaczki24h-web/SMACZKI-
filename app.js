@@ -108,9 +108,12 @@ async function refreshEngagement(container){
    engagementClient.rpc("can_react_from_this_ip")
   ]);
   for(const result of [happy,neutral,sad])if(result.error)throw result.error;
-  container.querySelector(".happy-count")?.textContent=String(happy.count??0);
-  container.querySelector(".neutral-count")?.textContent=String(neutral.count??0);
-  container.querySelector(".sad-count")?.textContent=String(sad.count??0);
+  const happyCount=container.querySelector(".happy-count");
+  const neutralCount=container.querySelector(".neutral-count");
+  const sadCount=container.querySelector(".sad-count");
+  if(happyCount)happyCount.textContent=String(happy.count??0);
+  if(neutralCount)neutralCount.textContent=String(neutral.count??0);
+  if(sadCount)sadCount.textContent=String(sad.count??0);
   if(mineReaction.error)throw mineReaction.error;
   const reactionAllowed=!canReact.error&&canReact.data===true;
   container.dataset.canReact=reactionAllowed?"true":"false";
