@@ -3162,3 +3162,16 @@ body:has(.next-publication):not(.age-confirmed)>main>.next-publication{
 }
 
 
+
+
+/* Trzy reakcje pod każdym Smaczkiem: uśmiech, neutralna mina i smutek. */
+.rating-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.reaction-button{min-width:58px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:7px 9px;border:1px solid #d5d0c355;border-radius:10px;background:#171512;color:#f1eee7;font:inherit;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+.reaction-button>span:first-child{font-size:23px;line-height:1}
+.reaction-button .reaction-count{font-size:12px;color:#c5b99d;font-variant-numeric:tabular-nums}
+.reaction-button:hover:not(:disabled){transform:translateY(-2px);border-color:#c5b99d;background:#29241d}
+.reaction-button:disabled{cursor:default;opacity:.72}
+.reaction-button.is-selected{background:#332b20;border-color:#e4c58a;color:#fff4d8;box-shadow:0 0 0 1px #e4c58a33,0 0 14px #d5a85a22}
+.reaction-button.is-unselected{opacity:.42}
+.reaction-button.rating-pending{opacity:.55}
+@media(max-width:600px){.rating-actions{gap:5px}.reaction-button{min-width:48px;min-height:40px;padding:6px 7px}.reaction-button>span:first-child{font-size:21px}}
