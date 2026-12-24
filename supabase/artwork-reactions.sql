@@ -1,10 +1,18 @@
 create table if not exists public.artwork_reactions (
   artwork_id text not null check (char_length(artwork_id) between 1 and 120),
   visitor_id uuid not null,
-  reaction text not null check (reaction in ('like','dislike')),
+  reaction text not null check (reaction in ('happy','neutral','sad')),
   created_at timestamptz not null default now(),
   primary key (artwork_id, visitor_id)
 );
+
+-- Migracja istniejącej tabeli: zachowaj wcześniejsze głosy, przypisując
+-- polubienia do 😃, a negatywne oceny do 😢.
+alter table public.artwork_reactions drop constraint if exists artwork_reactions_reaction_check;
+update public.artwork_reactions set reaction = 'happy' where reaction = 'like';
+update public.artwork_reactions set reaction = 'sad' where reaction = 'dislike';
+alter table public.artwork_reactions
+  add constraint artwork_reactions_reaction_check check (reaction in ('happy','neutral','sad'));
 
 alter table public.artwork_reactions enable row level security;
 
@@ -79,7 +87,7 @@ begin
   if p_artwork_id is null or char_length(p_artwork_id) < 1
      or char_length(p_artwork_id) > 120
      or p_visitor_id is null
-     or p_reaction not in ('like', 'dislike') then
+     or p_reaction not in ('happy', 'neutral', 'sad') then
     raise exception 'Invalid reaction';
   end if;
 
@@ -87,7 +95,7 @@ begin
   values (p_artwork_id, p_visitor_id, p_reaction)
   on conflict (artwork_id, visitor_id) do nothing;
 
-  if found and p_reaction = 'like' then
+  if found and p_reaction = 'happy' then
     insert into public.artwork_likes (artwork_id, visitor_id)
     values (p_artwork_id, p_visitor_id)
     on conflict (artwork_id, visitor_id) do nothing;
