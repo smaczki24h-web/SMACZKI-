@@ -3532,3 +3532,28 @@ img,video,svg,canvas,iframe{max-width:100%}
  .smaczki-walk-sequence{max-width:12vw}
  body:not(.age-confirmed)>.smaczki-empty-bottle,body:not(.age-confirmed)>.smaczki-empty-bottle-right{max-width:12vw}
 }
+
+
+/* Gwóźdź 3D ustawiony zgodnie z niebieskim oznaczeniem; ostrze wbija się w prawą krawędź paska tytułu. */
+.smaczki-rusty-nail{
+  display:block!important;
+  position:fixed!important;
+  z-index:10002!important;
+  pointer-events:none!important;
+  left:76.5%!important;
+  top:42.0svh!important;
+  width:104px!important;
+  height:116px!important;
+  overflow:visible!important;
+  transform:none!important;
+  filter:drop-shadow(3px 5px 4px #000d);
+}
+.smaczki-rusty-nail svg{display:block;width:100%;height:100%;overflow:visible}
+@media(max-width:600px){
+ .smaczki-rusty-nail{
+   left:76.5%!important;
+   top:42.0svh!important;
+   width:104px!important;
+   height:116px!important;
+ }
+}
