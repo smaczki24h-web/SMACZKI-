@@ -3176,27 +3176,3 @@ body:has(.next-publication):not(.age-confirmed)>main>.next-publication{
 .reaction-button.rating-pending{opacity:.55}
 @media(max-width:600px){.rating-actions{gap:5px}.reaction-button{min-width:48px;min-height:40px;padding:6px 7px}.reaction-button>span:first-child{font-size:21px}}
 
-
-/* Animowany mężczyzna maszeruje po belce tytułu następnego Smaczka. */
-#upcoming-artwork-title{position:relative!important;overflow:visible!important;}
-#upcoming-artwork-title-value{padding-right:clamp(78px,17vw,112px)!important;}
-#upcoming-artwork-title .title-walking-man{
-  position:absolute!important;
-  z-index:4!important;
-  display:block!important;
-  width:clamp(48px,10vw,62px)!important;
-  height:clamp(62px,13vw,78px)!important;
-  max-width:none!important;
-  object-fit:contain!important;
-  right:10px!important;
-  bottom:0!important;
-  pointer-events:none!important;
-  animation:smaczki-title-walk 5.5s ease-in-out infinite!important;
-}
-@keyframes smaczki-title-walk{
-  0%,100%{transform:translateX(0)}
-  50%{transform:translateX(calc(-1 * clamp(32px,8vw,54px)))}
-}
-@media(prefers-reduced-motion:reduce){
-  #upcoming-artwork-title .title-walking-man{animation:none!important}
-}
