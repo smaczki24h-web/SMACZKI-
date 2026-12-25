@@ -3285,3 +3285,33 @@ body:not(.age-confirmed) > .smaczki-empty-bottle-right img{
 @media(prefers-reduced-motion:reduce){
   body:not(.age-confirmed) > .smaczki-walk-sequence{animation:none;display:none;}
 }
+
+
+/* Postać pośrodku — nieruchomy punkt marszu między dwiema butelkami. */
+body:not(.age-confirmed) > .smaczki-walk-sequence{
+  top:calc(27svh + 2px + 6mm)!important;
+  left:50%!important;
+  right:auto!important;
+  width:clamp(46px,7.5vw,62px)!important;
+  transform:translateX(-50%)!important;
+  animation:none!important;
+  z-index:10000!important;
+}
+body:not(.age-confirmed) > .smaczki-empty-bottle,
+body:not(.age-confirmed) > .smaczki-empty-bottle-right{
+  top:calc(27svh + 2px + 6mm)!important;
+  width:clamp(46px,7vw,58px)!important;
+  z-index:9999!important;
+}
+body:not(.age-confirmed) > .smaczki-empty-bottle{left:8%!important;right:auto!important;}
+body:not(.age-confirmed) > .smaczki-empty-bottle-right{right:8%!important;left:auto!important;}
+@media(max-width:600px){
+  body:not(.age-confirmed) > .smaczki-walk-sequence{width:clamp(42px,8vw,52px)!important;}
+  body:not(.age-confirmed) > .smaczki-empty-bottle,
+  body:not(.age-confirmed) > .smaczki-empty-bottle-right{width:clamp(42px,7vw,48px)!important;}
+  body:not(.age-confirmed) > .smaczki-empty-bottle{left:6%!important;}
+  body:not(.age-confirmed) > .smaczki-empty-bottle-right{right:6%!important;}
+}
+@media(prefers-reduced-motion:reduce){
+  body:not(.age-confirmed) > .smaczki-walk-sequence{display:block!important;}
+}
