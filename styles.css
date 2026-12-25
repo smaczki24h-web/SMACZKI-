@@ -4075,7 +4075,7 @@ body:has(.next-publication) .next-publication>*{
 
 
 
-/* Ramka miniaturki w stylu znaczka pocztowego; obraca się wyłącznie obraz wewnątrz. */
+/* Miniaturka bez ramki; sam obraz obraca się szybko wokół pionowej osi. */
 .upcoming-artwork-thumbnail{
   width:58px!important;
   height:76px!important;
@@ -4094,12 +4094,13 @@ body:has(.next-publication) .next-publication>*{
 }
 .upcoming-artwork-thumbnail img{
   position:absolute!important;
-  left:13%!important;
-  top:12%!important;
-  width:74%!important;
-  height:76%!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
   object-fit:cover!important;
+  border:0!important;
   border-radius:0!important;
+  box-shadow:none!important;
   clip-path:none!important;
   animation:upcoming-thumbnail-fast-flip .45s linear infinite!important;
   transform-origin:center center!important;
@@ -4107,17 +4108,11 @@ body:has(.next-publication) .next-publication>*{
   backface-visibility:visible!important;
   will-change:transform;
 }
-.upcoming-artwork-thumbnail::before{
-  content:""!important;
-  position:absolute!important;
-  inset:0!important;
-  z-index:2!important;
-  pointer-events:none!important;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 130'%3E%3Cpath d='M4 4 H18 C18 17 34 17 34 4 H49 C49 17 65 17 65 4 H81 C81 17 96 17 96 4 V18 C83 18 83 34 96 34 V49 C83 49 83 65 96 65 V81 C83 81 83 97 96 97 V112 C83 112 83 127 96 127 H81 C81 114 65 114 65 127 H49 C49 114 34 114 34 127 H18 C18 114 4 114 4 127 V112 C17 112 17 97 4 97 V81 C17 81 17 65 4 65 V49 C17 49 17 34 4 34 V18 C17 18 17 4 4 4 Z' fill='%23fff' fill-opacity='.02' stroke='%23101010' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M15 15 H85 V115 H15 Z' fill='none' stroke='%23101010' stroke-width='2'/%3E%3C/svg%3E")!important;
-  background-size:100% 100%!important;
-  background-repeat:no-repeat!important;
+.upcoming-artwork-thumbnail::before,
+.upcoming-artwork-thumbnail::after{
+  display:none!important;
+  content:none!important;
 }
-.upcoming-artwork-thumbnail::after{display:none!important;content:none!important}
 @keyframes upcoming-thumbnail-fast-flip{
   from{transform:rotateY(0deg)}
   to{transform:rotateY(360deg)}
