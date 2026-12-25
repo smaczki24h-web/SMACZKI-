@@ -4073,7 +4073,7 @@ body:has(.next-publication) .next-publication>*{
 }
 
 
-/* Miniatura-puzzle: 50 kawałków. Pełny obraz widoczny przez 3 s w cyklu 60 s. */
+/* Miniatura-puzzle: 50 kawałków. Pełny obraz widoczny przez 0,05 s raz na 60 s. */
 .upcoming-artwork-thumbnail{
   overflow:visible!important;
   clip-path:none!important;
@@ -4104,12 +4104,12 @@ body:has(.next-publication) .next-publication>*{
   will-change:transform,opacity;
 }
 @keyframes thumbnail-puzzle-cycle{
-  0%,5%{
+  0%,0.083333%{
     transform:translate(0,0) rotate(0deg) scale(1);
     opacity:1;
     z-index:1;
   }
-  10%,95%{
+  0.166667%,99.916667%{
     transform:translate(var(--scatter-x),var(--scatter-y)) rotate(var(--scatter-rotate)) scale(.88);
     opacity:.96;
     z-index:4;
