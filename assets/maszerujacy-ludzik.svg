@@ -22,7 +22,7 @@
 </style>
 <g class="person">
  <g class="body">
-  <circle cx="78" cy="42" r="28" fill="#050505" stroke="#f5f2e9" stroke-width="3"/>
+  <circle cx="78" cy="42" r="28" fill="none" stroke="#f5f2e9" stroke-width="3"/>
   <path class="stroke" d="M60 34q5-14 18-15M64 55q10 8 21 0"/>
   <path class="stroke" d="M72 71Q84 78 87 91L85 145"/>
   <path class="stroke" d="M77 80Q62 94 55 116L49 133"/>
