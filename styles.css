@@ -3704,3 +3704,10 @@ img,video,svg,canvas,iframe{max-width:100%}
 .art-card:has(img[data-artwork-id="e767b102-41f0-42be-a19a-bfa8358a79b0"]) .art-info > p{
   left:calc(8px + 3mm);
 }
+
+
+/* Przesunięcie tytułu zaplanowanego Smaczka nr 520 o 3 mm w prawo. */
+#upcoming-artwork-title-value[data-artwork-id="e767b102-41f0-42be-a19a-bfa8358a79b0"]{
+  position:relative!important;
+  left:3mm!important;
+}
