@@ -18,4 +18,7 @@
 </section>
 <section class="gallery-section" id="galeria"><span class="eyebrow">KOLEKCJA</span><h2>GALERIA</h2><div class="gallery" id="gallery"><div class="empty-state">Pierwsze Smaczki pojawią się tutaj już wkrótce.</div></div></section></main>
 <script>document.getElementById('copyright-year').textContent = String(new Date().getFullYear());</script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="app.js?v=20261225-fix-title-thumb-archive"></script><script src="ciekawostki.js?v=20261208-1"></script><script src="protection.js?v=20261213-4"></script></body></html>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="app.js?v=20261225-fix-title-thumb-archive"></script><script>
+/* Animacje trafiają do wydzielonego pasa pod logo, zamiast nakładać się na tytuł. */
+(()=>{const header=document.querySelector(".masthead");if(!header)return;[".smaczki-walk-sequence",".smaczki-empty-bottle:not(.smaczki-empty-bottle-right)",".smaczki-empty-bottle-right"].forEach(selector=>{const el=document.querySelector(selector);if(el&&el.parentElement!==header)header.appendChild(el);});})();
+</script><script src="ciekawostki.js?v=20261208-1"></script><script src="protection.js?v=20261213-4"></script></body></html>
