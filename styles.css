@@ -3388,3 +3388,14 @@ body:not(.age-confirmed) > .smaczki-empty-bottle-right img{
   body:not(.age-confirmed) > .smaczki-empty-bottle:not(.smaczki-empty-bottle-right){left:6%!important;}
   body:not(.age-confirmed) > .smaczki-empty-bottle-right{right:6%!important;}
 }
+
+
+/* Przesunięcie prawej przewracającej się butelki o 2 mm w lewo. */
+body:not(.age-confirmed) > .smaczki-empty-bottle-right{
+  right:calc(8% + 2mm)!important;
+}
+@media(max-width:600px){
+  body:not(.age-confirmed) > .smaczki-empty-bottle-right{
+    right:calc(6% + 2mm)!important;
+  }
+}
