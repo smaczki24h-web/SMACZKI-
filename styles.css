@@ -4164,3 +4164,29 @@ body:has(.next-publication) .next-publication>*{
   -webkit-mask-image:radial-gradient(ellipse 82% 78% at 50% 50%,#000 68%,rgba(0,0,0,.92) 79%,rgba(0,0,0,.58) 91%,transparent 100%)!important;
   mask-image:radial-gradient(ellipse 82% 78% at 50% 50%,#000 68%,rgba(0,0,0,.92) 79%,rgba(0,0,0,.58) 91%,transparent 100%)!important;
 }
+
+
+/* Pasek tytułu następnego SMACZKA — półprzezroczysty, miękko wtapiający się w tło. */
+#upcoming-artwork-title-value{
+  background-color:transparent!important;
+  background-image:linear-gradient(90deg,
+    transparent 0%,
+    rgba(190,157,112,.10) 4%,
+    rgba(211,181,139,.56) 13%,
+    rgba(225,201,164,.86) 28%,
+    rgba(225,201,164,.90) 50%,
+    rgba(225,201,164,.86) 72%,
+    rgba(211,181,139,.56) 87%,
+    rgba(190,157,112,.10) 96%,
+    transparent 100%)!important;
+  background-blend-mode:normal!important;
+  border:0!important;
+  border-radius:8px!important;
+  box-shadow:
+    0 0 10px 2px rgba(0,0,0,.62),
+    0 0 24px 7px rgba(0,0,0,.38),
+    inset 0 0 20px rgba(80,54,30,.12)!important;
+  -webkit-mask-image:none!important;
+  mask-image:none!important;
+  text-shadow:0 1px 1px rgba(255,244,225,.35)!important;
+}
