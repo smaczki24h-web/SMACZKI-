@@ -3949,3 +3949,125 @@ body:not(.age-confirmed) > .masthead > .smaczki-empty-bottle img{
     width:clamp(30px,8vw,42px)!important;
   }
 }
+
+
+/* Spójny, płynny układ na telefonach, tabletach i komputerach. */
+*,*::before,*::after{box-sizing:border-box}
+html,body{width:100%;max-width:100%;min-width:0;overflow-x:clip}
+body:has(.next-publication) main{
+  width:100%;
+  min-width:0;
+  min-height:100svh;
+  margin:0 auto;
+}
+body:has(.next-publication) .next-publication{
+  width:100%;
+  min-width:0;
+  min-height:100svh!important;
+  margin:0 auto;
+  padding:
+    clamp(22px,5.5svh,64px)
+    clamp(14px,4vw,56px)
+    clamp(24px,5svh,56px)!important;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(10px,2.2svh,22px);
+}
+body:has(.next-publication) .next-publication>*{
+  min-width:0;
+  max-width:100%;
+}
+.publication-topline{width:min(100%,1120px)}
+#upcoming-artwork-title{
+  width:min(100%,1120px);
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+#next-title{
+  width:min(100%,1120px)!important;
+  max-width:100%!important;
+  margin:clamp(12px,2.4svh,28px) auto!important;
+  font-size:clamp(34px,6.2vw,82px)!important;
+  line-height:1.12!important;
+  overflow-wrap:break-word;
+  text-wrap:balance;
+}
+#next-detail{
+  width:min(100%,900px);
+  max-width:100%;
+  font-size:clamp(16px,2.1vw,25px);
+  line-height:1.45;
+  overflow-wrap:anywhere;
+}
+.countdown{width:100%;max-width:760px;min-width:0}
+.flip-clock{max-width:100%;flex-wrap:wrap;justify-content:center}
+.age-entry-wrap{
+  width:min(100%,520px);
+  max-width:100%;
+  margin:clamp(8px,2svh,20px) auto 0;
+}
+.age-entry{max-width:100%}
+.smaczki-animation-lane{
+  width:min(84vw,520px)!important;
+  max-width:100%;
+  flex:0 0 auto;
+}
+@media(min-width:601px) and (max-width:1024px){
+  body:has(.next-publication) .next-publication{
+    padding-left:clamp(28px,6vw,64px)!important;
+    padding-right:clamp(28px,6vw,64px)!important;
+  }
+  #next-title{font-size:clamp(48px,7vw,72px)!important}
+  .smaczki-animation-lane{
+    width:min(76vw,500px)!important;
+    height:clamp(72px,10svh,90px)!important;
+  }
+}
+@media(max-width:600px){
+  body:has(.next-publication) .next-publication{
+    min-height:100svh!important;
+    justify-content:center;
+    gap:clamp(8px,1.6svh,14px);
+    padding:
+      max(18px,env(safe-area-inset-top))
+      max(12px,env(safe-area-inset-right))
+      max(20px,env(safe-area-inset-bottom))
+      max(12px,env(safe-area-inset-left))!important;
+  }
+  #next-title{
+    font-size:clamp(31px,8.8vw,52px)!important;
+    line-height:1.08!important;
+    letter-spacing:0!important;
+    margin:10px auto!important;
+  }
+  #next-detail{font-size:clamp(15px,4.4vw,21px);line-height:1.4}
+  #upcoming-artwork-title{font-size:clamp(12px,3.5vw,16px)}
+  .smaczki-animation-lane{
+    width:min(88vw,440px)!important;
+    height:clamp(58px,8.5svh,72px)!important;
+    gap:clamp(8px,4vw,22px)!important;
+    margin:6px auto!important;
+  }
+  .smaczki-animation-lane>.smaczki-walk-sequence,
+  .smaczki-animation-lane>.smaczki-empty-bottle,
+  .smaczki-animation-lane>.smaczki-empty-bottle-right{
+    width:clamp(28px,7.5vw,40px)!important;
+    max-width:18vw!important;
+  }
+  .age-entry-wrap{width:min(100%,440px);margin-top:8px}
+  .flip-clock{gap:clamp(3px,1.2vw,7px)}
+}
+@media(max-width:360px){
+  #next-title{font-size:30px!important}
+  .flip-digit{width:22px;height:36px;font-size:21px}
+  .flip-label{font-size:7px;letter-spacing:.06em}
+  .smaczki-animation-lane{width:94vw!important}
+}
+@media(min-width:1200px){
+  body:has(.next-publication) .next-publication{
+    padding-left:clamp(64px,8vw,140px)!important;
+    padding-right:clamp(64px,8vw,140px)!important;
+  }
+}
