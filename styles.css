@@ -3741,3 +3741,18 @@ img,video,svg,canvas,iframe{max-width:100%}
 .art-engagement > .archive-footer-label{
   align-self:center!important;
 }
+
+
+/* Przedłużenie jasnego paska w lewo bez przesuwania tekstu tytułu. */
+#upcoming-artwork-title-value{
+  width:calc(100% + 22px)!important;
+  margin-left:-22px!important;
+  padding-left:40px!important;
+}
+@media(max-width:600px){
+  #upcoming-artwork-title-value{
+    width:calc(100% + 14px)!important;
+    margin-left:-14px!important;
+    padding-left:26px!important;
+  }
+}
