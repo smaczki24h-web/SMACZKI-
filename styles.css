@@ -3183,8 +3183,8 @@ body:has(.next-publication):not(.age-confirmed)>main>.next-publication{
   position:absolute;
   overflow:visible;
   transform:translateY(-4mm);
-  z-index:5;
-  top:8px;
+  z-index:20;
+  top:30px;
   right:10.5%;
   width:clamp(54px,9vw,70px);
   line-height:0;
