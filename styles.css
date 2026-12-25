@@ -4326,3 +4326,17 @@ body:has(.next-publication) .next-publication>*{
     padding-right:108px!important;
   }
 }
+
+
+/* Poszerzenie papierowego tła za etykietą „TYTUŁ NASTĘPNEGO SMACZKA”. */
+.upcoming-artwork-title-label{
+  width:calc(100% + 76px)!important;
+  max-width:none!important;
+  margin-right:-76px!important;
+}
+@media(max-width:600px){
+  .upcoming-artwork-title-label{
+    width:calc(100% + 62px)!important;
+    margin-right:-62px!important;
+  }
+}
