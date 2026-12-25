@@ -3568,21 +3568,29 @@ img,video,svg,canvas,iframe{max-width:100%}
  clip-path:polygon(0 8%,8% 8%,8% 0,20% 4%,30% 0,42% 4%,53% 0,64% 4%,76% 0,88% 5%,88% 10%,100% 10%,96% 24%,100% 37%,96% 50%,100% 63%,96% 76%,100% 90%,88% 90%,88% 100%,75% 96%,63% 100%,50% 96%,38% 100%,25% 96%,12% 100%,12% 90%,0 90%,4% 76%,0 63%,4% 50%,0 37%,4% 24%);
 }
 @keyframes upcoming-thumbnail-shiver{
- 0%,100%{transform:translateY(-50%) translateX(0) scale(1) rotate(0deg)}
- 8%{transform:translateY(-50%) translateX(-2px) scale(1.02) rotate(-3deg)}
- 14%{transform:translateY(-50%) translateX(2px) scale(1.03) rotate(3deg)}
- 20%{transform:translateY(-50%) translateX(-2px) scale(1.04) rotate(-2.8deg)}
- 26%{transform:translateY(-50%) translateX(2px) scale(1.04) rotate(2.8deg)}
- 32%{transform:translateY(-50%) translateX(-1px) scale(1.05) rotate(-2deg)}
- 38%{transform:translateY(-50%) translateX(1px) scale(1.06) rotate(2deg)}
- 50%{transform:translateY(-50%) translateX(0) scale(1.13) rotate(0deg)}
- 58%{transform:translateY(-50%) translateX(2px) scale(1.05) rotate(3deg)}
- 64%{transform:translateY(-50%) translateX(-2px) scale(1.04) rotate(-3deg)}
- 70%{transform:translateY(-50%) translateX(2px) scale(1.04) rotate(2.5deg)}
- 76%{transform:translateY(-50%) translateX(-2px) scale(1.03) rotate(-2.5deg)}
- 82%{transform:translateY(-50%) translateX(1px) scale(1.02) rotate(1.5deg)}
- 88%{transform:translateY(-50%) translateX(-1px) scale(1.01) rotate(-1.5deg)}
+ 0%,100%{transform:translateY(-50%) translateX(0) rotate(0deg) scale(1)}
+ 5%{transform:translateY(-50%) translateX(-3px) rotate(-5deg) scale(1.03)}
+ 10%{transform:translateY(-50%) translateX(3px) rotate(5deg) scale(1.04)}
+ 15%{transform:translateY(-50%) translateX(-3px) rotate(-5deg) scale(1.04)}
+ 20%{transform:translateY(-50%) translateX(3px) rotate(5deg) scale(1.05)}
+ 25%{transform:translateY(-50%) translateX(-2px) rotate(-4deg) scale(1.05)}
+ 30%{transform:translateY(-50%) translateX(2px) rotate(4deg) scale(1.06)}
+ 35%{transform:translateY(-50%) translateX(-2px) rotate(-3deg) scale(1.06)}
+ 40%{transform:translateY(-50%) translateX(2px) rotate(3deg) scale(1.07)}
+ 50%{transform:translateY(-50%) translateX(0) rotate(0deg) scale(1.13)}
+ 60%{transform:translateY(-50%) translateX(-3px) rotate(-5deg) scale(1.05)}
+ 65%{transform:translateY(-50%) translateX(3px) rotate(5deg) scale(1.05)}
+ 70%{transform:translateY(-50%) translateX(-3px) rotate(-5deg) scale(1.04)}
+ 75%{transform:translateY(-50%) translateX(3px) rotate(5deg) scale(1.04)}
+ 80%{transform:translateY(-50%) translateX(-2px) rotate(-3deg) scale(1.03)}
+ 85%{transform:translateY(-50%) translateX(2px) rotate(3deg) scale(1.02)}
+ 90%{transform:translateY(-50%) translateX(-1px) rotate(-2deg) scale(1.01)}
 }
-@media(prefers-reduced-motion:reduce){
- .upcoming-artwork-thumbnail{animation:none;transform:translateY(-50%)}
+
+
+
+/* Wymuszenie widocznego ruchu znaczka także przy systemowym ograniczeniu animacji. */
+.upcoming-artwork-thumbnail{
+ animation:upcoming-thumbnail-shiver 1.35s ease-in-out infinite!important;
+ will-change:transform;
 }
