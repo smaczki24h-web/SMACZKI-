@@ -3410,3 +3410,42 @@ body:not(.age-confirmed) > .smaczki-empty-bottle-right{
     right:calc(6% + 5mm)!important;
   }
 }
+
+
+/* Ustawienie prawej butelki dokładnie w miejscu czerwonego znacznika ze zrzutu. */
+body:not(.age-confirmed) > .smaczki-empty-bottle-right{
+  right:12%!important;
+}
+@media(max-width:600px){
+  body:not(.age-confirmed) > .smaczki-empty-bottle-right{
+    right:12%!important;
+  }
+}
+
+/* Zardzewiały gwóźdź wbity w papierowy pasek tytułu — bez zmiany układu strony. */
+#upcoming-artwork-title-value{
+  position:relative!important;
+}
+#upcoming-artwork-title-value::after{
+  content:"";
+  position:absolute;
+  z-index:2;
+  width:38px;
+  height:42px;
+  right:13%;
+  top:50%;
+  transform:translate(50%,-50%) rotate(42deg);
+  pointer-events:none;
+  background-repeat:no-repeat;
+  background-position:center;
+  background-size:contain;
+  filter:drop-shadow(1px 2px 1px #4a2b17);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 64'%3E%3Cdefs%3E%3ClinearGradient id='rust' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%23b66a36'/%3E%3Cstop offset='.45' stop-color='%236b3825'/%3E%3Cstop offset='1' stop-color='%233b2923'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M23 13 L25 57 L22 62 L20 57 L21 13Z' fill='url(%23rust)' stroke='%2333211b' stroke-width='1.4'/%3E%3Cpath d='M12 12 Q12 4 22 4 Q32 4 33 12 L31 17 L14 17Z' fill='%23834a2c' stroke='%2333211b' stroke-width='2'/%3E%3Cpath d='M15 10 L29 13 M19 6 L25 15 M22 19 L24 50' stroke='%23d18a51' stroke-width='1.5' opacity='.65'/%3E%3Ccircle cx='17' cy='13' r='2' fill='%23c17a48'/%3E%3C/svg%3E");
+}
+@media(max-width:600px){
+  #upcoming-artwork-title-value::after{
+    width:34px;
+    height:38px;
+    right:13%;
+  }
+}
