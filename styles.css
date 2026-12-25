@@ -3633,3 +3633,59 @@ img,video,svg,canvas,iframe{max-width:100%}
   20%{transform:translateY(-50%) translateX(0) rotate(0deg) scale(1)}
   22%,98%{transform:translateY(-50%) translateX(0) rotate(0deg) scale(1)}
 }
+
+
+/* Elektryczna iskra obiegająca postrzępioną ramkę miniaturki. */
+.upcoming-artwork-thumbnail{
+  isolation:isolate!important;
+  right:2%!important;
+}
+.upcoming-artwork-thumbnail::after{
+  content:"";
+  position:absolute;
+  z-index:3;
+  inset:0;
+  padding:3px;
+  pointer-events:none;
+  background:conic-gradient(from 0deg,
+    transparent 0deg 205deg,
+    #6cecff 220deg,
+    #ffffff 232deg,
+    #4b9dff 244deg,
+    #b9faff 252deg,
+    transparent 270deg 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+  clip-path:polygon(0 8%,7% 8%,7% 0,17% 3%,25% 0,33% 4%,42% 0,50% 4%,59% 0,67% 4%,76% 0,84% 4%,93% 0,93% 8%,100% 8%,97% 19%,100% 28%,97% 38%,100% 48%,97% 58%,100% 68%,96% 78%,100% 88%,92% 91%,92% 100%,81% 96%,72% 100%,62% 96%,52% 100%,42% 96%,32% 100%,22% 96%,12% 100%,12% 92%,3% 92%,6% 81%,0 72%,4% 61%,0 51%,4% 41%,0 31%,4% 20%);
+  filter:drop-shadow(0 0 3px #4bdcff) drop-shadow(0 0 7px #168cff);
+  animation:upcoming-thumbnail-electricity .85s linear infinite;
+  opacity:.95;
+}
+@keyframes upcoming-thumbnail-electricity{
+  0%{transform:rotate(0deg);filter:drop-shadow(0 0 2px #4bdcff) drop-shadow(0 0 5px #168cff);opacity:.65}
+  50%{filter:drop-shadow(0 0 5px #bafaff) drop-shadow(0 0 11px #168cff);opacity:1}
+  100%{transform:rotate(360deg);filter:drop-shadow(0 0 2px #4bdcff) drop-shadow(0 0 5px #168cff);opacity:.7}
+}
+/* Stałe miejsce na znaczek: tekst zawija się przed miniaturką, także przy długich tytułach. */
+.upcoming-artwork-title{
+  position:relative!important;
+  box-sizing:border-box!important;
+  padding-left:10px!important;
+  padding-right:10px!important;
+}
+.upcoming-artwork-title strong#upcoming-artwork-title-value{
+  display:block!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  padding-left:0!important;
+  padding-right:clamp(92px,18vw,124px)!important;
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
+}
+@media(max-width:600px){
+  .upcoming-artwork-thumbnail{right:2%!important}
+  .upcoming-artwork-title strong#upcoming-artwork-title-value{
+    padding-right:82px!important;
+  }
+}
