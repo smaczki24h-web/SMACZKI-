@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 310" role="img" aria-labelledby="title desc">
+<title id="title">Pusta butelka DZIKA KACZKA kołysze się i przewraca</title>
+<desc id="desc">Pusta butelka DZIKA KACZKA kołysze się, chwieje i przewraca.</desc>
+<style>
+.empty{transform-box:view-box;transform-origin:94px 212px;animation:bottleFall 2.4s ease-in-out infinite}
+@keyframes bottleFall{0%,14%{transform:translateY(-16px) scale(1.55) rotate(0)}25%{transform:translateY(-16px) scale(1.55) rotate(-13deg)}38%{transform:translateY(-16px) scale(1.55) rotate(10deg)}52%{transform:translateY(-16px) scale(1.55) rotate(-8deg)}68%,100%{transform:translateY(-16px) scale(1.55) rotate(88deg)}}
+@media(prefers-reduced-motion:reduce){.empty{animation:none!important;transform:translateY(-16px) scale(1.55) rotate(0)}}
+</style>
+<g class="empty">
+ <path d="M82 170h24v13l7 8v55q0 7-7 7H82q-7 0-7-7v-55l7-8z" fill="#111" stroke="#f5f2e9" stroke-width="3"/>
+ <path d="M84 170v-12h20v12M88 158v-7h12v7" fill="#111" stroke="#f5f2e9" stroke-width="3" stroke-linejoin="round"/>
+ <rect x="78" y="195" width="32" height="28" rx="2" fill="#d5c19a" stroke="#f5f2e9" stroke-width="1.5"/>
+ <text x="94" y="205" font-size="5.6" text-anchor="middle" fill="#21180e" font-weight="bold">DZIKA</text>
+ <text x="94" y="212" font-size="5.6" text-anchor="middle" fill="#21180e" font-weight="bold">KACZKA</text>
+ <text x="94" y="219" font-size="4.3" text-anchor="middle" fill="#21180e">PUSTA</text>
+</g>
+</svg>
