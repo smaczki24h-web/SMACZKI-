@@ -4157,3 +4157,10 @@ body:has(.next-publication) .next-publication>*{
     0 0 42px 14px rgba(0,0,0,.32),
     inset 0 0 18px rgba(138,97,51,.20)!important;
 }
+
+
+/* Miękko zanikające krawędzie papierowego paska tytułu następnego Smaczka. */
+#upcoming-artwork-title-value{
+  -webkit-mask-image:radial-gradient(ellipse 82% 78% at 50% 50%,#000 68%,rgba(0,0,0,.92) 79%,rgba(0,0,0,.58) 91%,transparent 100%)!important;
+  mask-image:radial-gradient(ellipse 82% 78% at 50% 50%,#000 68%,rgba(0,0,0,.92) 79%,rgba(0,0,0,.58) 91%,transparent 100%)!important;
+}
