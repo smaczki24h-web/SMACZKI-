@@ -3787,3 +3787,14 @@ body.age-confirmed>main>.gallery-section{
   padding-left:0!important;
   padding-right:0!important;
 }
+
+
+/* Wcięcie pierwszej linii tytułu na jasnym pasku następnego Smaczka. */
+#upcoming-artwork-title-value{
+  text-indent:24px!important;
+}
+@media(max-width:600px){
+  #upcoming-artwork-title-value{
+    text-indent:18px!important;
+  }
+}
