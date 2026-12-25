@@ -3552,3 +3552,17 @@ img,video,svg,canvas,iframe{max-width:100%}
  .upcoming-artwork-thumbnail{right:12%!important;width:38px!important;height:52px!important}
  .upcoming-artwork-title strong#upcoming-artwork-title-value{padding-right:70px!important}
 }
+
+
+/* Średnie, płynne pulsowanie znaczka miniatury. */
+.upcoming-artwork-thumbnail{
+ animation:upcoming-thumbnail-pulse 2.4s ease-in-out infinite;
+ transform-origin:center center;
+}
+@keyframes upcoming-thumbnail-pulse{
+ 0%,100%{transform:translateY(-50%) scale(1)}
+ 50%{transform:translateY(-50%) scale(1.13)}
+}
+@media(prefers-reduced-motion:reduce){
+ .upcoming-artwork-thumbnail{animation:none}
+}
