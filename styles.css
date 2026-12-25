@@ -4129,3 +4129,10 @@ body:has(.next-publication) .next-publication>*{
   .upcoming-artwork-thumbnail{width:52px!important;height:68px!important;right:4%!important}
   .upcoming-artwork-title strong#upcoming-artwork-title-value{padding-right:82px!important}
 }
+
+
+/* Czerwona ramka wokół miniaturki zaplanowanego Smaczka. */
+.upcoming-artwork-thumbnail{
+  border:2px solid #ff2020!important;
+  box-sizing:border-box!important;
+}
