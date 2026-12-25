@@ -3659,10 +3659,10 @@ img,video,svg,canvas,iframe{max-width:100%}
 }
 
 
-/* Miniaturka przesunięta lekko w lewo; ciągły ruch bez długich przerw. */
+/* Miniaturka stale ostra, obracająca się płynnie wokół własnej osi. */
 .upcoming-artwork-thumbnail{
   right:4%!important;
-  animation:upcoming-thumbnail-continuous-shake .72s linear infinite!important;
+  animation:upcoming-thumbnail-spin 6s linear infinite!important;
   transform-origin:center center!important;
   will-change:transform;
 }
@@ -3671,16 +3671,9 @@ img,video,svg,canvas,iframe{max-width:100%}
   content:none!important;
   animation:none!important;
 }
-@keyframes upcoming-thumbnail-continuous-shake{
-  0%{transform:translateY(-50%) translateX(-2px) rotate(-3deg) scale(1.02)}
-  12.5%{transform:translateY(-50%) translateX(2px) rotate(3deg) scale(1.02)}
-  25%{transform:translateY(-50%) translateX(-2px) rotate(-3deg) scale(1.03)}
-  37.5%{transform:translateY(-50%) translateX(2px) rotate(3deg) scale(1.02)}
-  50%{transform:translateY(-50%) translateX(-2px) rotate(-3deg) scale(1.02)}
-  62.5%{transform:translateY(-50%) translateX(2px) rotate(3deg) scale(1.03)}
-  75%{transform:translateY(-50%) translateX(-2px) rotate(-3deg) scale(1.02)}
-  87.5%{transform:translateY(-50%) translateX(2px) rotate(3deg) scale(1.02)}
-  100%{transform:translateY(-50%) translateX(-2px) rotate(-3deg) scale(1.02)}
+@keyframes upcoming-thumbnail-spin{
+  from{transform:translateY(-50%) rotate(0deg)}
+  to{transform:translateY(-50%) rotate(360deg)}
 }
 @media(max-width:600px){
   .upcoming-artwork-thumbnail{right:4%!important}
