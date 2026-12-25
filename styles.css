@@ -4136,3 +4136,12 @@ body:has(.next-publication) .next-publication>*{
   border:2px solid #ff2020!important;
   box-sizing:border-box!important;
 }
+
+
+/* Głębszy, stopniowo zanikający cień dookoła miniaturki. */
+.upcoming-artwork-thumbnail{
+  filter:
+    drop-shadow(0 0 4px rgba(0,0,0,.98))
+    drop-shadow(0 0 9px rgba(0,0,0,.78))
+    drop-shadow(0 0 17px rgba(0,0,0,.48))!important;
+}
