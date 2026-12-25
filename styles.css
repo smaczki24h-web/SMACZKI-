@@ -4309,3 +4309,20 @@ body:has(.next-publication) .next-publication>*{
   -webkit-mask-image:radial-gradient(ellipse 78% 78% at 50% 50%,#000 48%,rgba(0,0,0,.88) 65%,rgba(0,0,0,.42) 83%,transparent 100%)!important;
   mask-image:radial-gradient(ellipse 78% 78% at 50% 50%,#000 48%,rgba(0,0,0,.88) 65%,rgba(0,0,0,.42) 83%,transparent 100%)!important;
 }
+
+
+/* Poszerzenie papierowego paska w prawo — także pod obszarem miniaturki. */
+#upcoming-artwork-title-value{
+  position:relative!important;
+  width:calc(100% + 76px)!important;
+  max-width:none!important;
+  margin-right:-64px!important;
+  padding-right:clamp(150px,22vw,190px)!important;
+}
+@media(max-width:600px){
+  #upcoming-artwork-title-value{
+    width:calc(100% + 62px)!important;
+    margin-right:-54px!important;
+    padding-right:108px!important;
+  }
+}
