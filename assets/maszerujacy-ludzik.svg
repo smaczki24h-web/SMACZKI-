@@ -9,7 +9,7 @@
 .leg-b{transform-box:view-box;transform-origin:85px 145px;animation:legB .62s ease-in-out infinite alternate}
 .arm{transform-box:view-box;transform-origin:88px 91px;animation:armSwing .62s ease-in-out infinite alternate}
 .held-bottle{transform-box:view-box;transform-origin:128px 124px;animation:drink 3.2s ease-in-out infinite}
-.empty{opacity:0;transform-box:view-box;transform-origin:94px 212px;transform:translateY(-10px) scale(1.55);animation:emptyShow 10s linear infinite, bottleFall 2.4s ease-in-out 5s infinite}
+.empty{opacity:0;transform-box:view-box;transform-origin:94px 212px;animation:emptyShow 10s linear infinite, bottleFall 2.4s ease-in-out 5s infinite}
 @keyframes personShow{0%,49.5%{opacity:1}50.5%,100%{opacity:0}}
 @keyframes emptyShow{0%,49.5%{opacity:0}50.5%,100%{opacity:1}}
 @keyframes bob{from{transform:translateY(0)}to{transform:translateY(-2px)}}
@@ -17,7 +17,7 @@
 @keyframes legB{from{transform:rotate(-25deg)}to{transform:rotate(25deg)}}
 @keyframes armSwing{from{transform:rotate(-4deg)}to{transform:rotate(7deg)}}
 @keyframes drink{0%,35%,100%{transform:rotate(0)}48%,70%{transform:rotate(-38deg)}}
-@keyframes bottleFall{0%,14%{transform:rotate(0)}25%{transform:rotate(-13deg)}38%{transform:rotate(10deg)}52%{transform:rotate(-8deg)}68%,100%{transform:rotate(88deg)}}
+@keyframes bottleFall{0%,14%{transform:translateY(-10px) scale(1.55) rotate(0)}25%{transform:translateY(-10px) scale(1.55) rotate(-13deg)}38%{transform:translateY(-10px) scale(1.55) rotate(10deg)}52%{transform:translateY(-10px) scale(1.55) rotate(-8deg)}68%,100%{transform:translateY(-10px) scale(1.55) rotate(88deg)}}
 @media(prefers-reduced-motion:reduce){.person,.body,.leg-a,.leg-b,.arm,.held-bottle,.empty{animation:none!important}.person{opacity:1}.empty{opacity:0}}
 </style>
 <g class="person">
@@ -42,7 +42,7 @@
  <g class="leg-a"><path class="stroke" d="M85 145L67 181L51 216Q47 224 58 225H76"/></g>
  <g class="leg-b"><path class="stroke" d="M85 145L102 180L117 216Q121 224 132 223L143 219"/></g>
 </g>
-<g class="empty" transform="translate(94 212) scale(1.55) translate(-94 -212)">
+<g class="empty">
  <path d="M82 170h24v13l7 8v55q0 7-7 7H82q-7 0-7-7v-55l7-8z" fill="#111" stroke="#f5f2e9" stroke-width="3"/>
  <path d="M84 170v-12h20v12M88 158v-7h12v7" fill="#111" stroke="#f5f2e9" stroke-width="3" stroke-linejoin="round"/>
  <rect x="78" y="195" width="32" height="28" rx="2" fill="#d5c19a" stroke="#f5f2e9" stroke-width="1.5"/>
