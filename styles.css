@@ -3503,3 +3503,32 @@ body:not(.age-confirmed) > .smaczki-empty-bottle-right{
   background-image:none!important;
   filter:none!important;
 }
+
+
+/* Responsywne wycentrowanie Smaczki24h — bez poziomego wychodzenia poza ekran. */
+html{width:100%;max-width:100%;overflow-x:clip}
+body{width:100%;max-width:100%;min-width:0;margin-left:auto;margin-right:auto;overflow-x:clip}
+body>header,body>main,body>footer,main,.masthead,.next-publication,.gallery-section{width:100%;max-width:100%;min-width:0;margin-left:auto;margin-right:auto;box-sizing:border-box}
+.masthead{align-items:center;text-align:center}
+.logo{max-width:min(94vw,760px)}
+.next-publication{align-items:center;text-align:center;padding-left:clamp(12px,4vw,32px);padding-right:clamp(12px,4vw,32px)}
+.next-publication h1,.next-publication p,#upcoming-artwork-title{width:100%;max-width:100%;overflow-wrap:anywhere}
+#upcoming-artwork-title-value{max-width:100%;overflow-wrap:anywhere}
+.age-entry-wrap,.age-entry{max-width:100%}
+.gallery-section{padding-left:clamp(12px,3vw,32px);padding-right:clamp(12px,3vw,32px)}
+.gallery{width:100%;max-width:100%;margin-left:auto;margin-right:auto}
+.art-card,.art-card img{min-width:0;max-width:100%}
+img,video,svg,canvas,iframe{max-width:100%}
+@media(max-width:600px){
+ .masthead{padding-left:12px!important;padding-right:12px!important}
+ .logo{width:min(94vw,520px);max-width:100%}
+ .tagline{max-width:100%;padding-left:4px;padding-right:4px;overflow-wrap:anywhere}
+ .next-publication{padding-left:12px!important;padding-right:12px!important}
+ .next-publication h1{font-size:clamp(32px,9vw,54px);line-height:1.12;margin-left:auto;margin-right:auto}
+ .next-publication p{font-size:clamp(18px,5vw,25px)}
+ .age-entry-wrap{width:100%}
+ .age-entry{width:min(100%,480px)}
+ .gallery-section{padding-left:12px!important;padding-right:12px!important}
+ .smaczki-walk-sequence{max-width:12vw}
+ body:not(.age-confirmed)>.smaczki-empty-bottle,body:not(.age-confirmed)>.smaczki-empty-bottle-right{max-width:12vw}
+}
