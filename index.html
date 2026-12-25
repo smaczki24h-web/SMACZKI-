@@ -1,11 +1,29 @@
 <!doctype html>
-<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050505"><meta name="description" content="SMACZKI — galeria obrazów."><title>SMACZKI — galeria</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Special+Elite&family=Metal+Mania&family=Lilita+One&family=Knewave&family=New+Rocker&family=Special+Elite&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css?v=20261225-righthand-bottle-nail-1"></head>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050505"><meta name="description" content="SMACZKI — galeria obrazów."><title>SMACZKI — galeria</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Special+Elite&family=Metal+Mania&family=Lilita+One&family=Knewave&family=New+Rocker&family=Special+Elite&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css?v=20261225-rusty-nail-impact-2"></head>
 <body>
 <div class="space-dust" aria-hidden="true"><span>✦</span><span>🍟</span><span>✧</span><span>🥨</span><span>·</span><span>🍕</span><span>✦</span><span>🍿</span><span>·</span></div>
 <header class="masthead"><a class="logo" href="./" aria-label="SMACZKI — strona główna"><img src="logo-smaczki.jpg?v=20261208-static-original" alt="Logo SMACZKI" width="520" height="312"></a><p class="tagline tagline-first" data-current="OBRAZY, KTÓRE ZOSTAJĄ">OBRAZY, KTÓRE ZOSTAJĄ</p><p class="tagline tagline-memory" data-current="W PAMIĘCI">W PAMIĘCI</p></header>
 <div class="smaczki-walk-sequence" aria-hidden="true"><img src="assets/maszerujacy-ludzik.svg?v=20261225-sequence-1" alt=""></div>
 <div class="smaczki-empty-bottle" aria-hidden="true"><img src="assets/pusta-butelka-dzika-kaczka.svg?v=20261225-left-bottle-1" alt=""></div>
 <div class="smaczki-empty-bottle smaczki-empty-bottle-right" aria-hidden="true"><img src="assets/pusta-butelka-dzika-kaczka.svg?v=20261225-right-bottle-1" alt=""></div>
+<div class="smaczki-rusty-nail" aria-hidden="true">
+<svg viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="nailIron" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9a58a"/><stop offset=".28" stop-color="#66513d"/><stop offset=".58" stop-color="#a36a38"/><stop offset="1" stop-color="#33271f"/></linearGradient>
+  <filter id="nailShadow" x="-60%" y="-40%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.2"/></filter>
+ </defs>
+ <!-- wgniecenie i rozdarcie paska dokładnie przy ostrzu -->
+ <ellipse cx="30" cy="106" rx="14" ry="7" fill="#17120d" opacity=".8" filter="url(#nailShadow)"/>
+ <path d="M17 107l8-5 5 3 6-5 7 6-5 7-8-2-7 4z" fill="#33271d" stroke="#8b6948" stroke-width="2"/>
+ <path d="M28 105l-9-8m12 8 8-10m-9 13 1 11m-7-12-10 3" fill="none" stroke="#6b5038" stroke-width="1.8" stroke-linecap="round"/>
+ <!-- trzon gwoździa -->
+ <path d="M70 13L35 100 28 109 31 96 62 12Z" fill="url(#nailIron)" stroke="#d0b18a" stroke-width="1.4"/>
+ <path d="M64 17L35 94" stroke="#d2b99a" stroke-width="2.2" opacity=".65"/>
+ <path d="M48 54l-7 5m1 9-7 5m-1 9-6 4" stroke="#8e4d27" stroke-width="3" stroke-linecap="round"/>
+ <!-- spłaszczony, zardzewiały łeb -->
+ <path d="M57 9Q67 1 80 7L87 14Q80 22 68 19L60 17Z" fill="url(#nailIron)" stroke="#c0a17b" stroke-width="2"/>
+ <path d="M63 9l15 5m-13 1 10 3" stroke="#bd7440" stroke-width="2" opacity=".8"/>
+</svg></div>
 <main><section class="next-publication"><div class="publication-topline"></div><div id="upcoming-artwork-title" class="upcoming-artwork-title" hidden><span class="upcoming-artwork-title-label">TYTUŁ NASTĘPNEGO SMACZKA:</span><strong id="upcoming-artwork-title-value"></strong></div><h1 id="next-title"><span class="headline-line">Następny SMACZEK</span></h1><p id="next-detail">Kolejna publikacja nie jest jeszcze zaplanowana.</p><div class="countdown" id="next-date" hidden></div>
 <div class="age-entry-wrap">
   <button class="age-entry" id="age-entry" type="button" aria-label="Mam 18 lat — kliknij, aby otworzyć galerię">
