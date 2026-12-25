@@ -3493,3 +3493,13 @@ body:not(.age-confirmed) > .smaczki-empty-bottle-right{
   transform:rotate(180deg)!important;
   transform-origin:30% 82%!important;
 }
+
+
+/* Usunięcie obu gwoździ oraz wszystkich pozostałości ich efektów. */
+.smaczki-rusty-nail,
+#upcoming-artwork-title-value::after{
+  display:none!important;
+  content:none!important;
+  background-image:none!important;
+  filter:none!important;
+}
