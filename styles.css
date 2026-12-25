@@ -4240,3 +4240,35 @@ body:has(.next-publication) .next-publication>*{
 }
 #upcoming-artwork-title-value::before{top:0!important;}
 #upcoming-artwork-title-value::after{bottom:0!important;background-image:linear-gradient(90deg,transparent 0%,rgba(255,249,224,.22) 8%,rgba(255,250,231,.92) 28%,rgba(255,255,245,1) 50%,rgba(255,250,231,.92) 72%,rgba(255,249,224,.22) 92%,transparent 100%)!important;}
+
+
+/* Pasek tytułu następnego SMACZKA — delikatnie zanika i kolorystycznie wtapia się w tło strony. */
+#upcoming-artwork-title-value{
+  background-color:transparent!important;
+  background-image:
+    linear-gradient(90deg,
+      transparent 0%,
+      rgba(190,157,112,.10) 7%,
+      rgba(211,181,139,.30) 18%,
+      rgba(225,201,164,.48) 36%,
+      rgba(225,201,164,.50) 50%,
+      rgba(225,201,164,.48) 64%,
+      rgba(211,181,139,.30) 82%,
+      rgba(190,157,112,.10) 93%,
+      transparent 100%),
+    linear-gradient(180deg,
+      transparent 0%,
+      rgba(225,201,164,.16) 18%,
+      rgba(225,201,164,.34) 50%,
+      rgba(225,201,164,.16) 82%,
+      transparent 100%)!important;
+  background-blend-mode:screen,normal!important;
+  border:0!important;
+  border-radius:12px!important;
+  box-shadow:
+    0 0 8px 1px rgba(0,0,0,.20),
+    0 0 20px 5px rgba(0,0,0,.10),
+    inset 0 0 18px rgba(138,97,51,.08)!important;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.32) 5%,#000 18%,#000 82%,rgba(0,0,0,.32) 95%,transparent 100%)!important;
+  mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.32) 5%,#000 18%,#000 82%,rgba(0,0,0,.32) 95%,transparent 100%)!important;
+}
