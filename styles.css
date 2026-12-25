@@ -3239,3 +3239,49 @@ body:not(.age-confirmed) > .smaczki-empty-bottle img{
 @media(prefers-reduced-motion:reduce){
   body:not(.age-confirmed) > .smaczki-empty-bottle{display:none;}
 }
+
+
+/* Mężczyzna maszeruje tam i z powrotem pomiędzy dwiema butelkami. */
+body:not(.age-confirmed) > .smaczki-walk-sequence{
+  top:calc(27svh + 2px + 6mm);
+  left:10.5%;
+  right:auto;
+  width:clamp(54px,9vw,70px);
+  animation:smaczki-walk-between 8s ease-in-out infinite;
+  transform-origin:center;
+  overflow:visible;
+}
+@keyframes smaczki-walk-between{
+  0%,4%{transform:translateX(0) scaleX(1)}
+  46%{transform:translateX(calc(79vw - clamp(54px,9vw,70px))) scaleX(1)}
+  50%,54%{transform:translateX(calc(79vw - clamp(54px,9vw,70px))) scaleX(-1)}
+  96%,100%{transform:translateX(0) scaleX(-1)}
+}
+body:not(.age-confirmed) > .smaczki-empty-bottle-right{
+  display:block;
+  position:fixed;
+  z-index:9999;
+  top:calc(27svh + 2px + 6mm);
+  right:10.5%;
+  left:auto;
+  width:clamp(54px,9vw,70px);
+  line-height:0;
+  pointer-events:none;
+  overflow:visible;
+}
+body:not(.age-confirmed) > .smaczki-empty-bottle-right img{
+  display:block;width:100%;height:auto;object-fit:contain;
+}
+@media(max-width:600px){
+  body:not(.age-confirmed) > .smaczki-walk-sequence{
+    top:calc(27svh + 2px + 6mm);
+    left:10.5%;
+  }
+  body:not(.age-confirmed) > .smaczki-empty-bottle-right{
+    top:calc(27svh + 2px + 6mm);
+    right:10.5%;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  body:not(.age-confirmed) > .smaczki-walk-sequence{animation:none;display:none;}
+}
