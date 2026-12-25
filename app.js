@@ -623,20 +623,14 @@ document.addEventListener("keydown",event=>{
 })();
 
 
-/* Rozmyta miniaturka następnego Smaczka: widoczna tylko przez pierwszą sekundę od otwarcia strony. */
+/* Miniaturka pozostaje widoczna; obraz rozmywa się 3 sekundy po uruchomieniu/odświeżeniu strony. */
+const upcomingThumbnailPageOpenedAt=performance.now();
 function showBlurredUpcomingThumbnailOnce(container,image){
  if(!container||!image)return;
- const openedAt=performance.now();
- container.hidden=true;
- image.style.filter="blur(4px)";
- const showIfTimeRemains=()=>{
-  if(!image.complete||!image.naturalWidth)return;
-  const remaining=1000-(performance.now()-openedAt);
-  if(remaining<=0){container.hidden=true;return;}
-  container.hidden=false;
-  window.setTimeout(()=>{container.hidden=true;},remaining);
- };
- if(image.complete&&image.naturalWidth)showIfTimeRemains();
- else image.addEventListener("load",showIfTimeRemains,{once:true});
- image.addEventListener("error",()=>{container.hidden=true;},{once:true});
+ container.hidden=false;
+ image.style.filter="none";
+ const blurAfter=Math.max(0,3000-(performance.now()-upcomingThumbnailPageOpenedAt));
+ window.setTimeout(()=>{
+  image.style.filter="blur(4px)";
+ },blurAfter);
 }
