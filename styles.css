@@ -4073,7 +4073,3 @@ body:has(.next-publication) .next-publication>*{
 }
 
 
-/* Rozmyta miniaturka następnego Smaczka: tylko przez pierwszą sekundę od otwarcia strony. */
-#upcoming-artwork-thumbnail img{
- filter:blur(4px)!important;
-}
