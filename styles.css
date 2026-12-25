@@ -3449,3 +3449,40 @@ body:not(.age-confirmed) > .smaczki-empty-bottle-right{
     right:13%;
   }
 }
+
+
+/* Zardzewiały gwóźdź — powiększony 2x; ostrze wbite w pasek tytułu. */
+.smaczki-rusty-nail{
+  display:block;
+  position:fixed;
+  z-index:10001;
+  left:77.2%;
+  top:calc(49.1svh - 1px);
+  width:64px;
+  height:84px;
+  pointer-events:none;
+  overflow:visible;
+  transform:rotate(0deg);
+  transform-origin:30% 82%;
+  filter:drop-shadow(1px 2px 2px #000b);
+}
+.smaczki-rusty-nail svg{display:block;width:100%;height:100%;overflow:visible}
+.smaczki-rusty-nail:after{
+  content:"";
+  position:absolute;
+  left:18%;
+  bottom:12%;
+  width:22%;
+  height:7%;
+  border-radius:50%;
+  background:radial-gradient(ellipse,#080604 0 35%,#5c4531 55%,#a58a68 72%,transparent 74%);
+  opacity:.9;
+}
+@media(max-width:600px){
+  .smaczki-rusty-nail{
+    left:77.2%;
+    top:calc(49.1svh - 1px);
+    width:64px;
+    height:84px;
+  }
+}
