@@ -4204,3 +4204,39 @@ body:has(.next-publication) .next-publication>*{
   background-image:linear-gradient(90deg,transparent 0%,rgba(211,181,139,.30) 4%,rgba(231,210,177,.88) 13%,rgba(239,222,195,.98) 28%,rgba(239,222,195,.99) 50%,rgba(239,222,195,.98) 72%,rgba(231,210,177,.88) 87%,rgba(211,181,139,.30) 96%,transparent 100%)!important;
 }
 @media(max-width:600px){#upcoming-artwork-title-value{font-size:clamp(15px,4.2vw,18px)!important;}}
+
+
+/* Jasne, wtapiające się świetlne krawędzie wyłącznie wzdłuż dłuższych boków paska tytułu. */
+#upcoming-artwork-title-value{
+  position:relative!important;
+  isolation:isolate!important;
+}
+#upcoming-artwork-title-value::before,
+#upcoming-artwork-title-value::after{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  left:4%!important;
+  right:4%!important;
+  width:92%!important;
+  height:2px!important;
+  border:0!important;
+  border-radius:50%!important;
+  pointer-events:none!important;
+  z-index:3!important;
+  background:linear-gradient(90deg,
+    transparent 0%,
+    rgba(255,249,224,.22) 8%,
+    rgba(255,250,231,.92) 28%,
+    rgba(255,255,245,1) 50%,
+    rgba(255,250,231,.92) 72%,
+    rgba(255,249,224,.22) 92%,
+    transparent 100%)!important;
+  box-shadow:
+    0 0 4px 1px rgba(255,244,204,.72),
+    0 0 10px 2px rgba(255,246,218,.42),
+    0 0 18px 3px rgba(255,250,232,.20)!important;
+  filter:blur(.25px)!important;
+}
+#upcoming-artwork-title-value::before{top:0!important;}
+#upcoming-artwork-title-value::after{bottom:0!important;background-image:linear-gradient(90deg,transparent 0%,rgba(255,249,224,.22) 8%,rgba(255,250,231,.92) 28%,rgba(255,255,245,1) 50%,rgba(255,250,231,.92) 72%,rgba(255,249,224,.22) 92%,transparent 100%)!important;}
