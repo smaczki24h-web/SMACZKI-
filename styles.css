@@ -4340,3 +4340,35 @@ body:has(.next-publication) .next-publication>*{
     margin-right:-62px!important;
   }
 }
+
+
+/* Miniaturka otoczona tym samym papierowym tłem co pasek tytułu. */
+.upcoming-artwork-thumbnail{
+  width:74px!important;
+  height:92px!important;
+  padding:0!important;
+  box-sizing:border-box!important;
+  background:#e7d2b1!important;
+  border:0!important;
+  border-radius:2px!important;
+  box-shadow:0 2px 7px rgba(0,0,0,.28),inset 0 0 12px rgba(112,76,39,.10)!important;
+  overflow:hidden!important;
+}
+.upcoming-artwork-thumbnail img{
+  inset:7px!important;
+  width:calc(100% - 14px)!important;
+  height:calc(100% - 14px)!important;
+  object-fit:cover!important;
+  opacity:.51!important;
+}
+@media(max-width:600px){
+  .upcoming-artwork-thumbnail{
+    width:66px!important;
+    height:82px!important;
+  }
+  .upcoming-artwork-thumbnail img{
+    inset:6px!important;
+    width:calc(100% - 12px)!important;
+    height:calc(100% - 12px)!important;
+  }
+}
