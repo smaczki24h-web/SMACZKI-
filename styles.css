@@ -3798,3 +3798,73 @@ body.age-confirmed>main>.gallery-section{
     text-indent:18px!important;
   }
 }
+
+
+/* Responsywny pas animacji w nagłówku: postać i butelki nie nachodzą na tytuł ani treść. */
+body:not(.age-confirmed) > .masthead{
+  position:relative!important;
+  box-sizing:border-box!important;
+  padding-bottom:clamp(76px,10vh,104px)!important;
+  overflow:visible!important;
+}
+body:not(.age-confirmed) > .masthead > .smaczki-walk-sequence{
+  display:block!important;
+  position:absolute!important;
+  top:auto!important;
+  bottom:8px!important;
+  left:50%!important;
+  right:auto!important;
+  width:clamp(38px,5.2vw,58px)!important;
+  max-width:12vw!important;
+  transform:translateX(-50%)!important;
+  animation:none!important;
+  z-index:3!important;
+  pointer-events:none!important;
+}
+body:not(.age-confirmed) > .masthead > .smaczki-empty-bottle,
+body:not(.age-confirmed) > .masthead > .smaczki-empty-bottle-right{
+  display:block!important;
+  position:absolute!important;
+  top:auto!important;
+  bottom:8px!important;
+  width:clamp(38px,5vw,56px)!important;
+  max-width:11vw!important;
+  z-index:2!important;
+  pointer-events:none!important;
+}
+body:not(.age-confirmed) > .masthead > .smaczki-empty-bottle{
+  left:8%!important;
+  right:auto!important;
+}
+body:not(.age-confirmed) > .masthead > .smaczki-empty-bottle-right{
+  right:8%!important;
+  left:auto!important;
+}
+body:not(.age-confirmed) > .masthead > .smaczki-walk-sequence img,
+body:not(.age-confirmed) > .masthead > .smaczki-empty-bottle img{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  max-width:none!important;
+  object-fit:contain!important;
+}
+@media(max-width:600px){
+  body:not(.age-confirmed) > .masthead{
+    padding-bottom:76px!important;
+  }
+  body:not(.age-confirmed) > .masthead > .smaczki-walk-sequence{
+    width:clamp(34px,8vw,46px)!important;
+  }
+  body:not(.age-confirmed) > .masthead > .smaczki-empty-bottle,
+  body:not(.age-confirmed) > .masthead > .smaczki-empty-bottle-right{
+    width:clamp(32px,7vw,42px)!important;
+  }
+  body:not(.age-confirmed) > .masthead > .smaczki-empty-bottle{left:6%!important;}
+  body:not(.age-confirmed) > .masthead > .smaczki-empty-bottle-right{right:6%!important;}
+}
+@media(max-height:520px) and (min-width:601px){
+  body:not(.age-confirmed) > .masthead{padding-bottom:66px!important;}
+  body:not(.age-confirmed) > .masthead > .smaczki-walk-sequence{width:38px!important;}
+  body:not(.age-confirmed) > .masthead > .smaczki-empty-bottle,
+  body:not(.age-confirmed) > .masthead > .smaczki-empty-bottle-right{width:36px!important;}
+}
