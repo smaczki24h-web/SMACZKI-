@@ -4102,7 +4102,9 @@ body:has(.next-publication) .next-publication>*{
   border-radius:0!important;
   box-shadow:none!important;
   clip-path:none!important;
-  animation:upcoming-thumbnail-fast-pulse-spin 1s linear infinite!important;
+  animation:none!important;
+  opacity:.16!important;
+  transform:none!important;
   transform-origin:center center!important;
   transform-style:preserve-3d!important;
   backface-visibility:visible!important;
