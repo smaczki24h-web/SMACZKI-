@@ -3486,3 +3486,10 @@ body:not(.age-confirmed) > .smaczki-empty-bottle-right{
     height:84px;
   }
 }
+
+
+/* Gwóźdź wbity od przeciwnej strony — obrót dokładnie o 180° wokół ostrza. */
+.smaczki-rusty-nail{
+  transform:rotate(180deg)!important;
+  transform-origin:30% 82%!important;
+}
