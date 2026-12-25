@@ -3662,7 +3662,7 @@ img,video,svg,canvas,iframe{max-width:100%}
 /* Miniaturka stale ostra, obracająca się płynnie wokół własnej osi. */
 .upcoming-artwork-thumbnail{
   right:4%!important;
-  animation:upcoming-thumbnail-spin 6s linear infinite!important;
+  animation:upcoming-thumbnail-spin 1s linear infinite!important;
   transform-origin:center center!important;
   will-change:transform;
 }
