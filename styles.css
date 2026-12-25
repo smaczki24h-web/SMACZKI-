@@ -4190,3 +4190,17 @@ body:has(.next-publication) .next-publication>*{
   mask-image:none!important;
   text-shadow:0 1px 1px rgba(255,244,225,.35)!important;
 }
+
+
+/* Większa czytelność tytułu na wtapiającym się pasku. */
+#upcoming-artwork-title-value{
+  color:#160d08!important;
+  -webkit-text-fill-color:#160d08!important;
+  font-weight:700!important;
+  font-size:clamp(16px,2.1vw,22px)!important;
+  line-height:1.35!important;
+  letter-spacing:.025em!important;
+  text-shadow:0 1px 0 rgba(255,250,238,.82),0 0 2px rgba(255,250,238,.5)!important;
+  background-image:linear-gradient(90deg,transparent 0%,rgba(211,181,139,.30) 4%,rgba(231,210,177,.88) 13%,rgba(239,222,195,.98) 28%,rgba(239,222,195,.99) 50%,rgba(239,222,195,.98) 72%,rgba(231,210,177,.88) 87%,rgba(211,181,139,.30) 96%,transparent 100%)!important;
+}
+@media(max-width:600px){#upcoming-artwork-title-value{font-size:clamp(15px,4.2vw,18px)!important;}}
