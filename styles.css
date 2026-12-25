@@ -3659,13 +3659,18 @@ img,video,svg,canvas,iframe{max-width:100%}
 }
 
 
-/* Miniaturka stale ostra, obracająca się płynnie wokół własnej osi. */
+/* Obraca się sam obrazek wokół pionowej osi; ramka pozostaje nieruchoma. */
 .upcoming-artwork-thumbnail{
   right:4%!important;
+  animation:none!important;
+  perspective:220px!important;
+  perspective-origin:center center!important;
+}
+.upcoming-artwork-thumbnail img{
   animation:upcoming-thumbnail-spin 1s linear infinite!important;
   transform-origin:center center!important;
   transform-style:preserve-3d!important;
-  perspective:500px!important;
+  backface-visibility:visible!important;
   will-change:transform;
 }
 .upcoming-artwork-thumbnail::after{
@@ -3674,8 +3679,8 @@ img,video,svg,canvas,iframe{max-width:100%}
   animation:none!important;
 }
 @keyframes upcoming-thumbnail-spin{
-  from{transform:translateY(-50%) rotateY(0deg)}
-  to{transform:translateY(-50%) rotateY(360deg)}
+  from{transform:rotateY(0deg)}
+  to{transform:rotateY(360deg)}
 }
 @media(max-width:600px){
   .upcoming-artwork-thumbnail{right:4%!important}
