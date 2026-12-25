@@ -3533,3 +3533,45 @@ img,video,svg,canvas,iframe{max-width:100%}
  body:not(.age-confirmed)>.smaczki-empty-bottle,body:not(.age-confirmed)>.smaczki-empty-bottle-right{max-width:12vw}
 }
 
+
+
+/* Znaczek miniatury kolejnego zaplanowanego Smaczka — tylko gdy istnieje zaplanowana publikacja. */
+.upcoming-artwork-title{position:relative}
+.upcoming-artwork-title strong#upcoming-artwork-title-value{padding-right:clamp(76px,13vw,108px)!important}
+.upcoming-artwork-thumbnail[hidden]{display:none!important}
+.upcoming-artwork-thumbnail{
+ position:absolute;
+ right:clamp(8px,2.2vw,20px);
+ bottom:clamp(24px,3vw,34px);
+ z-index:3;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ width:clamp(58px,10vw,78px);
+ height:clamp(58px,10vw,78px);
+ padding:4px;
+ box-sizing:border-box;
+ border:2px solid #c9ad72;
+ border-radius:50%;
+ background:radial-gradient(circle at 30% 25%,#54452f,#17120d 72%);
+ box-shadow:0 2px 5px #000b,inset 0 1px 3px #f4dfb255,0 0 10px #c9ad7244;
+ overflow:hidden;
+}
+.upcoming-artwork-thumbnail img{
+ display:block;
+ width:100%;
+ height:100%;
+ max-width:none;
+ object-fit:cover;
+ object-position:center;
+ border-radius:50%;
+}
+@media(max-width:600px){
+ .upcoming-artwork-title strong#upcoming-artwork-title-value{padding-right:82px!important}
+ .upcoming-artwork-thumbnail{
+  right:12px;
+  bottom:25px;
+  width:66px;
+  height:66px;
+ }
+}
