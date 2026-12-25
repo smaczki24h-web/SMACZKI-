@@ -4073,53 +4073,7 @@ body:has(.next-publication) .next-publication>*{
 }
 
 
-/* Miniatura-puzzle: 50 kawałków. Pełny obraz widoczny przez 0,05 s raz na 60 s. */
-.upcoming-artwork-thumbnail{
-  overflow:visible!important;
-  clip-path:none!important;
-  isolation:isolate!important;
-}
-.upcoming-artwork-thumbnail img{visibility:hidden!important}
-.thumbnail-puzzle{
-  position:absolute!important;
-  inset:5px!important;
-  display:block!important;
-  overflow:visible!important;
-  pointer-events:none!important;
-  z-index:8!important;
-}
-.thumbnail-puzzle-piece{
-  position:absolute!important;
-  display:block!important;
-  width:10%!important;
-  height:20%!important;
-  margin:0!important;
-  padding:0!important;
-  background-repeat:no-repeat!important;
-  border:0!important;
-  border-radius:0!important;
-  box-shadow:0 0 1px #17100b,0 1px 2px #0008!important;
-  transform-origin:center center!important;
-  animation:thumbnail-puzzle-cycle 60s linear infinite!important;
-  will-change:transform,opacity;
-}
-@keyframes thumbnail-puzzle-cycle{
-  0%,0.083333%{
-    transform:translate(0,0) rotate(0deg) scale(1);
-    opacity:1;
-    z-index:1;
-  }
-  0.166667%,99.916667%{
-    transform:translate(var(--scatter-x),var(--scatter-y)) rotate(var(--scatter-rotate)) scale(.88);
-    opacity:.96;
-    z-index:4;
-  }
-  100%{
-    transform:translate(0,0) rotate(0deg) scale(1);
-    opacity:1;
-    z-index:1;
-  }
-}
-@media(prefers-reduced-motion:reduce){
- .thumbnail-puzzle-piece{animation:none!important;transform:none!important}
+/* Rozmyta miniaturka następnego Smaczka: tylko przez pierwszą sekundę od otwarcia strony. */
+#upcoming-artwork-thumbnail img{
+ filter:blur(4px)!important;
 }
