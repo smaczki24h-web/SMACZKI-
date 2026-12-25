@@ -17,7 +17,7 @@
 @keyframes legB{from{transform:rotate(-25deg)}to{transform:rotate(25deg)}}
 @keyframes armSwing{from{transform:rotate(-4deg)}to{transform:rotate(7deg)}}
 @keyframes drink{0%,35%,100%{transform:rotate(0)}48%,70%{transform:rotate(-38deg)}}
-@keyframes bottleFall{0%,14%{transform:translateY(-10px) scale(1.55) rotate(0)}25%{transform:translateY(-10px) scale(1.55) rotate(-13deg)}38%{transform:translateY(-10px) scale(1.55) rotate(10deg)}52%{transform:translateY(-10px) scale(1.55) rotate(-8deg)}68%,100%{transform:translateY(-10px) scale(1.55) rotate(88deg)}}
+@keyframes bottleFall{0%,14%{transform:translateY(-16px) scale(1.55) rotate(0)}25%{transform:translateY(-16px) scale(1.55) rotate(-13deg)}38%{transform:translateY(-16px) scale(1.55) rotate(10deg)}52%{transform:translateY(-16px) scale(1.55) rotate(-8deg)}68%,100%{transform:translateY(-16px) scale(1.55) rotate(88deg)}}
 @media(prefers-reduced-motion:reduce){.person,.body,.leg-a,.leg-b,.arm,.held-bottle,.empty{animation:none!important}.person{opacity:1}.empty{opacity:0}}
 </style>
 <g class="person">
