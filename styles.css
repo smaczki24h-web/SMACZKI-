@@ -3534,3 +3534,21 @@ img,video,svg,canvas,iframe{max-width:100%}
 }
 
 
+
+
+/* Prostokątna miniatura następnego Smaczka przy prawym końcu paska tytułu. */
+.upcoming-artwork-title{position:relative!important}
+.upcoming-artwork-thumbnail[hidden]{display:none!important}
+.upcoming-artwork-thumbnail{
+ position:absolute!important;right:12%!important;top:50%!important;transform:translateY(-50%)!important;
+ z-index:5!important;display:flex!important;align-items:center;justify-content:center;
+ width:42px!important;height:58px!important;padding:2px!important;box-sizing:border-box!important;
+ border:2px solid #c9ad72!important;border-radius:6px!important;background:#17120d!important;
+ box-shadow:0 2px 6px #0009,inset 0 1px 2px #f4dfb255!important;overflow:hidden!important;
+}
+.upcoming-artwork-thumbnail img{display:block!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;object-position:center!important;border-radius:3px!important}
+.upcoming-artwork-title strong#upcoming-artwork-title-value{display:block;padding-right:clamp(72px,12vw,92px)!important}
+@media(max-width:600px){
+ .upcoming-artwork-thumbnail{right:12%!important;width:38px!important;height:52px!important}
+ .upcoming-artwork-title strong#upcoming-artwork-title-value{padding-right:70px!important}
+}
