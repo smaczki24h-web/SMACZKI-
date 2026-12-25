@@ -506,6 +506,7 @@ async function render(artworks){
    upcomingThumbnailImage.onerror=()=>{upcomingThumbnail.hidden=true;};
    upcomingThumbnailImage.src=upcoming.image_url;
    showBlurredUpcomingThumbnailOnce(upcomingThumbnail,upcomingThumbnailImage);
+   startArchiveThumbnailRotation(upcomingThumbnailImage);
   }else{
    upcomingThumbnailImage.removeAttribute("src");
   }
@@ -624,6 +625,30 @@ document.addEventListener("keydown",event=>{
 
 
 /* Miniaturka pozostaje stale ostra. */
+function startArchiveThumbnailRotation(image){
+ if(!image||image.dataset.archiveRotationStarted==="true")return;
+ image.dataset.archiveRotationStarted="true";
+ let archiveImages=[],lastIndex=-1,rotationTimer=null;
+ const chooseNext=()=>{
+  if(!archiveImages.length)return;
+  let index= Math.floor(Math.random()*archiveImages.length);
+  if(archiveImages.length>1&&index===lastIndex)index=(index+1+Math.floor(Math.random()*(archiveImages.length-1)))%archiveImages.length;
+  lastIndex=index;
+  image.src=archiveImages[index];
+ };
+ fetch("archive/index.json?v="+Date.now(),{cache:"no-store"})
+  .then(response=>{if(!response.ok)throw new Error("Nie udało się pobrać indeksu archiwum");return response.json();})
+  .then(data=>{
+   const base=new URL("./",window.location.href);
+   archiveImages=(Array.isArray(data.items)?data.items:[])
+    .filter(item=>item&&item.archivePath)
+    .map(item=>new URL(String(item.archivePath),base).href);
+   if(!archiveImages.length)return;
+   chooseNext();
+   rotationTimer=setInterval(chooseNext,3000);
+  })
+  .catch(error=>console.warn("Nie udało się uruchomić losowania miniaturki z archiwum:",error));
+}
 function showBlurredUpcomingThumbnailOnce(container,image){
  if(!container||!image)return;
  container.hidden=false;
