@@ -623,14 +623,9 @@ document.addEventListener("keydown",event=>{
 })();
 
 
-/* Miniaturka pozostaje widoczna; obraz rozmywa się 3 sekundy po uruchomieniu/odświeżeniu strony. */
-const upcomingThumbnailPageOpenedAt=performance.now();
+/* Miniaturka pozostaje stale ostra. */
 function showBlurredUpcomingThumbnailOnce(container,image){
  if(!container||!image)return;
  container.hidden=false;
  image.style.filter="none";
- const blurAfter=Math.max(0,3000-(performance.now()-upcomingThumbnailPageOpenedAt));
- window.setTimeout(()=>{
-  image.style.filter="blur(4px)";
- },blurAfter);
 }
