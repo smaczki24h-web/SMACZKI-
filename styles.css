@@ -3712,3 +3712,32 @@ img,video,svg,canvas,iframe{max-width:100%}
   position:relative!important;
   left:3mm!important;
 }
+
+
+/* Awaryjne wymuszenie widoczności tytułu, miniaturki i archiwum na stronie głównej. */
+#upcoming-artwork-title:not([hidden]){
+  display:flex!important;
+  visibility:visible!important;
+  opacity:1!important;
+}
+#upcoming-artwork-title-value:not([hidden]){
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+}
+#upcoming-artwork-thumbnail:not([hidden]){
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+}
+.archive-footer-label{
+  display:inline-flex!important;
+  visibility:visible!important;
+  opacity:1!important;
+  position:relative!important;
+  z-index:5!important;
+  margin:12px auto!important;
+}
+.art-engagement > .archive-footer-label{
+  align-self:center!important;
+}
