@@ -500,15 +500,14 @@ async function render(artworks){
  const upcomingThumbnail=document.getElementById("upcoming-artwork-thumbnail");
  const upcomingThumbnailImage=document.getElementById("upcoming-artwork-thumbnail-image");
  if(upcomingThumbnail&&upcomingThumbnailImage){
-  const hasScheduledThumbnail=Boolean(upcoming&&upcoming.image_url);
-  upcomingThumbnail.hidden=!hasScheduledThumbnail;
-  if(hasScheduledThumbnail){
-   upcomingThumbnailImage.onerror=()=>{upcomingThumbnail.hidden=true;};
-   upcomingThumbnailImage.src=upcoming.image_url;
-   showBlurredUpcomingThumbnailOnce(upcomingThumbnail,upcomingThumbnailImage);
-   startArchiveThumbnailRotation(upcomingThumbnailImage);
+  const hasUpcomingThumbnail=Boolean(upcoming);
+  upcomingThumbnail.hidden=!hasUpcomingThumbnail;
+  if(hasUpcomingThumbnail){
+   // Miniaturka nie pokazuje grafiki zaplanowanej publikacji — wyłącznie archiwum.
+   startArchiveThumbnailRotation(upcomingThumbnailImage,upcomingThumbnail);
   }else{
    upcomingThumbnailImage.removeAttribute("src");
+   upcomingThumbnail.hidden=true;
   }
  }
 
@@ -624,30 +623,42 @@ document.addEventListener("keydown",event=>{
 })();
 
 
-/* Miniaturka pozostaje stale ostra. */
-function startArchiveThumbnailRotation(image){
+/* Miniaturka pokazuje wyłącznie losowe obrazki zapisane w ARCHIWUM. */
+function startArchiveThumbnailRotation(image,container){
  if(!image||image.dataset.archiveRotationStarted==="true")return;
  image.dataset.archiveRotationStarted="true";
- let archiveImages=[],lastIndex=-1,rotationTimer=null;
+ if(container)container.hidden=true;
+ image.removeAttribute("src");
+ let archiveImages=[],lastIndex=-1;
  const chooseNext=()=>{
   if(!archiveImages.length)return;
-  let index= Math.floor(Math.random()*archiveImages.length);
+  let index=Math.floor(Math.random()*archiveImages.length);
   if(archiveImages.length>1&&index===lastIndex)index=(index+1+Math.floor(Math.random()*(archiveImages.length-1)))%archiveImages.length;
   lastIndex=index;
   image.src=archiveImages[index];
  };
+ image.onerror=()=>{
+  if(!archiveImages.length)return;
+  archiveImages=archiveImages.filter(url=>url!==image.src);
+  if(archiveImages.length)chooseNext();
+  else if(container)container.hidden=true;
+ };
+ image.onload=()=>{if(container)container.hidden=false;};
  fetch("archive/index.json?v="+Date.now(),{cache:"no-store"})
   .then(response=>{if(!response.ok)throw new Error("Nie udało się pobrać indeksu archiwum");return response.json();})
   .then(data=>{
    const base=new URL("./",window.location.href);
    archiveImages=(Array.isArray(data.items)?data.items:[])
-    .filter(item=>item&&item.archivePath)
+    .filter(item=>item&&typeof item.archivePath==="string"&&item.archivePath.trim())
     .map(item=>new URL(String(item.archivePath),base).href);
-   if(!archiveImages.length)return;
+   if(!archiveImages.length){if(container)container.hidden=true;return;}
    chooseNext();
-   rotationTimer=setInterval(chooseNext,3000);
+   window.setInterval(chooseNext,3000);
   })
-  .catch(error=>console.warn("Nie udało się uruchomić losowania miniaturki z archiwum:",error));
+  .catch(error=>{
+   if(container)container.hidden=true;
+   console.warn("Nie udało się wczytać obrazków z ARCHIWUM do miniaturki:",error);
+  });
 }
 function showBlurredUpcomingThumbnailOnce(container,image){
  if(!container||!image)return;
