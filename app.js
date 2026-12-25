@@ -72,14 +72,9 @@ async function getCachedArtwork(id){
 function engagementMarkup(artworkId){
  return '<div class="art-engagement" data-artwork-id="'+esc(artworkId)+'">'+
   '<div class="engagement-actions">'+
-   '<div class="rating-actions">'+
- 
- 
- 
- 
-   '<a class="archive-footer-label" href="archiwum.html" aria-label="Otwórz archiwum Smaczków">ARCHIWUM</a>'+
-   '</div>'+
+   '<div class="rating-actions"></div>'+
   '</div>'+
+  '<a class="archive-footer-label" href="archiwum.html" aria-label="Otwórz archiwum Smaczków">ARCHIWUM</a>'+
   '<p class="reaction-required" role="status" hidden>Aby zobaczyć kolejny zaplanowany Smaczek, wybierz jedną z trzech buziek.</p>'+
   '<section class="comment-panel" hidden>'+
    '<form class="comment-form">'+
