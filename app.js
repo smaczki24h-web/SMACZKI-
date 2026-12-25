@@ -501,7 +501,7 @@ async function render(artworks){
  const requiresReaction=false;
  if(countdownTimer)clearInterval(countdownTimer);
  document.getElementById("next-title").innerHTML='<span class="headline-line">Następny SMACZEK</span>';
- const upcomingTitleBox=document.getElementById("upcoming-artwork-title");const upcomingTitle=String(upcoming?.description||"").trim();if(upcomingTitleBox){upcomingTitleBox.hidden=false;const titleValue=document.getElementById("upcoming-artwork-title-value");if(titleValue){titleValue.textContent=upcomingTitle||"TYTUŁ WKRÓTCE";titleValue.hidden=false;}}
+ const upcomingTitleBox=document.getElementById("upcoming-artwork-title");const upcomingTitle=String(upcoming?.description||"").trim();if(upcomingTitleBox){upcomingTitleBox.hidden=false;const titleValue=document.getElementById("upcoming-artwork-title-value");if(titleValue){titleValue.textContent=upcomingTitle||"TYTUŁ WKRÓTCE";titleValue.dataset.artworkId=String(upcoming?.id||"");titleValue.hidden=false;}}
  const upcomingThumbnail=document.getElementById("upcoming-artwork-thumbnail");
  const upcomingThumbnailImage=document.getElementById("upcoming-artwork-thumbnail-image");
  if(upcomingThumbnail&&upcomingThumbnailImage){
