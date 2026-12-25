@@ -3540,7 +3540,7 @@ img,video,svg,canvas,iframe{max-width:100%}
 .upcoming-artwork-title{position:relative!important}
 .upcoming-artwork-thumbnail[hidden]{display:none!important}
 .upcoming-artwork-thumbnail{
- position:absolute!important;right:12%!important;top:50%!important;transform:translateY(-50%)!important;
+ position:absolute!important;right:12%!important;top:50%!important;transform:translateY(-50%);
  z-index:5!important;display:flex!important;align-items:center;justify-content:center;
  width:42px!important;height:58px!important;padding:2px!important;box-sizing:border-box!important;
  border:2px solid #c9ad72!important;border-radius:6px!important;background:#17120d!important;
@@ -3593,4 +3593,21 @@ img,video,svg,canvas,iframe{max-width:100%}
 .upcoming-artwork-thumbnail{
  animation:upcoming-thumbnail-shiver 1.35s ease-in-out infinite!important;
  will-change:transform;
+}
+
+
+/* Poprawka: nie blokuj transformacji animacji regułą !important. */
+.upcoming-artwork-thumbnail{
+ animation:upcoming-thumbnail-shiver 1.15s ease-in-out infinite!important;
+ transform-origin:center center!important;
+}
+@keyframes upcoming-thumbnail-shiver{
+ 0%,100%{transform:translate(-50%, -50%) rotate(0deg) scale(1)}
+ 12%{transform:translate(calc(-50% - 3px), -50%) rotate(-6deg) scale(1.05)}
+ 24%{transform:translate(calc(-50% + 3px), -50%) rotate(6deg) scale(1.05)}
+ 36%{transform:translate(calc(-50% - 3px), -50%) rotate(-5deg) scale(1.06)}
+ 48%{transform:translate(calc(-50% + 3px), -50%) rotate(5deg) scale(1.06)}
+ 60%{transform:translate(-50%, -50%) rotate(0deg) scale(1.13)}
+ 72%{transform:translate(calc(-50% - 2px), -50%) rotate(-4deg) scale(1.05)}
+ 84%{transform:translate(calc(-50% + 2px), -50%) rotate(4deg) scale(1.04)}
 }
