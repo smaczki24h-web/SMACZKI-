@@ -3202,8 +3202,8 @@ body:not(.age-confirmed) > .smaczki-walk-sequence img{
 }
 @media(max-width:600px){
   body:not(.age-confirmed) > .smaczki-walk-sequence{
-    top:calc(27svh + 2px);
-    right:10.5%;
+    top:calc(27svh + 2px + 6mm);
+    right:calc(10.5% + 1mm);
   }
 }
 @media(prefers-reduced-motion:reduce){
