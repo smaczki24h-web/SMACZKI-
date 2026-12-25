@@ -505,6 +505,7 @@ async function render(artworks){
   if(hasScheduledThumbnail){
    upcomingThumbnailImage.onerror=()=>{upcomingThumbnail.hidden=true;};
    upcomingThumbnailImage.src=upcoming.image_url;
+   buildUpcomingThumbnailPuzzle(upcomingThumbnail,upcomingThumbnailImage);
   }else{
    upcomingThumbnailImage.removeAttribute("src");
   }
@@ -620,3 +621,41 @@ document.addEventListener("keydown",event=>{
   }
  }catch(error){console.warn("Nie udało się wyczyścić rejestracji powiadomień:",error);}
 })();
+
+
+/* Miniaturka następnego Smaczka: 50 elementów układanki, cykl 60 sekund. */
+function buildUpcomingThumbnailPuzzle(container,image){
+ if(!container||!image)return;
+ const build=()=>{
+  const url=image.currentSrc||image.src;
+  if(!url||!image.naturalWidth)return;
+  const previous=container.querySelector(".thumbnail-puzzle");
+  if(previous)previous.remove();
+  const puzzle=document.createElement("span");
+  puzzle.className="thumbnail-puzzle";
+  puzzle.setAttribute("aria-hidden","true");
+  for(let row=0;row<5;row++){
+   for(let col=0;col<10;col++){
+    const piece=document.createElement("i");
+    const index=row*10+col;
+    const angle=((index*37)%25)-12;
+    const dx=((index*17)%2===0?1:-1)*(12+(index*13)%28);
+    const dy=((index*19)%2===0?1:-1)*(10+(index*11)%34);
+    piece.className="thumbnail-puzzle-piece";
+    piece.style.left=(col*10)+"%";
+    piece.style.top=(row*20)+"%";
+    piece.style.backgroundImage='url("'+url.replace(/["\\]/g,"\\$&")+'")';
+    piece.style.backgroundSize="1000% 500%";
+    piece.style.backgroundPosition=(col*100/9)+"% "+(row*100/4)+"%";
+    piece.style.setProperty("--scatter-x",dx+"px");
+    piece.style.setProperty("--scatter-y",dy+"px");
+    piece.style.setProperty("--scatter-rotate",angle+"deg");
+    puzzle.appendChild(piece);
+   }
+  }
+  container.appendChild(puzzle);
+  image.style.visibility="hidden";
+ };
+ if(image.complete&&image.naturalWidth)build();
+ else image.addEventListener("load",build,{once:true});
+}
