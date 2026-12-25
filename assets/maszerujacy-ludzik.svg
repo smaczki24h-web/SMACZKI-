@@ -1,37 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 250" role="img" aria-labelledby="t d">
-<title id="t">Maszerujący człowieczek z butelką</title><desc id="d">Biała postać z kresek idzie naprzód, co chwilę przechyla butelkę do ust.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 250" role="img" aria-labelledby="title desc">
+<title id="title">Kreskowy mężczyzna z butelką DZIKA KACZKA, a następnie pusta butelka</title>
+<desc id="desc">Mężczyzna maszeruje przez pięć sekund. Potem zostaje pusta butelka, która kołysze się i przewraca.</desc>
 <style>
-.line{fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-.head{fill:#050505;stroke:#fff;stroke-width:2.5}
-.legL{transform-origin:84px 143px;animation:stepL .72s ease-in-out infinite alternate}
-.legR{transform-origin:84px 143px;animation:stepR .72s ease-in-out infinite alternate}
-.arm{transform-origin:88px 91px;animation:drink 3.8s ease-in-out infinite}
-.bottle{transform-origin:128px 120px;animation:tilt 3.8s ease-in-out infinite}
-.body{animation:bob .36s ease-in-out infinite alternate}
-@keyframes stepL{from{transform:rotate(24deg)}to{transform:rotate(-25deg)}}
-@keyframes stepR{from{transform:rotate(-25deg)}to{transform:rotate(24deg)}}
-@keyframes drink{0%,30%,100%{transform:rotate(0)}48%,70%{transform:rotate(-44deg)}}
-@keyframes tilt{0%,30%,100%{transform:rotate(0)}48%,70%{transform:rotate(62deg)}}
+.stroke{fill:none;stroke:#f5f2e9;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.person{animation:personShow 10s linear infinite}
+.body{transform-box:view-box;transform-origin:88px 112px;animation:bob .32s ease-in-out infinite alternate}
+.leg-a{transform-box:view-box;transform-origin:85px 145px;animation:legA .62s ease-in-out infinite alternate}
+.leg-b{transform-box:view-box;transform-origin:85px 145px;animation:legB .62s ease-in-out infinite alternate}
+.arm{transform-box:view-box;transform-origin:88px 91px;animation:armSwing .62s ease-in-out infinite alternate}
+.held-bottle{transform-box:view-box;transform-origin:128px 124px;animation:drink 3.2s ease-in-out infinite}
+.empty{opacity:0;transform-box:view-box;transform-origin:94px 212px;animation:emptyShow 10s linear infinite, bottleFall 2.4s ease-in-out 5s infinite}
+@keyframes personShow{0%,49.5%{opacity:1}50.5%,100%{opacity:0}}
+@keyframes emptyShow{0%,49.5%{opacity:0}50.5%,100%{opacity:1}}
 @keyframes bob{from{transform:translateY(0)}to{transform:translateY(-2px)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+@keyframes legA{from{transform:rotate(25deg)}to{transform:rotate(-25deg)}}
+@keyframes legB{from{transform:rotate(-25deg)}to{transform:rotate(25deg)}}
+@keyframes armSwing{from{transform:rotate(-4deg)}to{transform:rotate(7deg)}}
+@keyframes drink{0%,35%,100%{transform:rotate(0)}48%,70%{transform:rotate(-38deg)}}
+@keyframes bottleFall{0%,14%{transform:rotate(0)}25%{transform:rotate(-13deg)}38%{transform:rotate(10deg)}52%{transform:rotate(-8deg)}68%,100%{transform:rotate(88deg)}}
+@media(prefers-reduced-motion:reduce){.person,.body,.leg-a,.leg-b,.arm,.held-bottle,.empty{animation:none!important}.person{opacity:1}.empty{opacity:0}}
 </style>
-<g class="body">
-<circle class="head" cx="78" cy="42" r="29"/>
-<path class="line" d="M59 34q5-15 18-15M64 55q10 8 21 0"/>
-<path class="line" d="M72 71 Q84 78 87 91 L84 143"/>
-<path class="line" d="M77 79 Q61 93 55 116 L49 133"/>
-<path class="line" d="M87 91 Q101 99 112 112"/>
-<path class="line" d="M49 133q-5 5-2 10 5 4 9-2"/>
-<g class="arm">
-<path class="line" d="M87 91 Q101 99 112 112 L126 119"/>
-<path class="line" d="M122 116q5-4 9 2"/>
-<g class="bottle">
-<rect x="119" y="117" width="17" height="48" rx="3" fill="#050505" stroke="#fff" stroke-width="2"/>
-<path class="line" d="M123 117v-8h9v8M125 109v-4h5v4"/>
-<path class="line" d="M122 129h11M122 150h11"/>
-<text x="127.5" y="142" fill="#fff" font-size="5" text-anchor="middle" font-family="monospace">WÓDKA</text>
-</g></g>
+<g class="person">
+ <g class="body">
+  <circle cx="78" cy="42" r="28" fill="#050505" stroke="#f5f2e9" stroke-width="3"/>
+  <path class="stroke" d="M60 34q5-14 18-15M64 55q10 8 21 0"/>
+  <path class="stroke" d="M72 71Q84 78 87 91L85 145"/>
+  <path class="stroke" d="M77 80Q62 94 55 116L49 133"/>
+  <path class="stroke" d="M49 133q-5 5-2 10 5 4 9-2"/>
+  <g class="arm">
+   <path class="stroke" d="M87 91Q101 99 112 112L126 119"/>
+   <path class="stroke" d="M122 116q5-4 9 2"/>
+   <g class="held-bottle">
+    <path d="M121 119h14v43q0 4-4 4h-6q-4 0-4-4z" fill="#111" stroke="#f5f2e9" stroke-width="2.4"/>
+    <path class="stroke" d="M124 119v-8h8v8M126 111v-5h4v5"/>
+    <rect x="122.5" y="132" width="11" height="19" rx="1" fill="#d5c19a"/>
+    <text x="128" y="139" font-size="3.5" text-anchor="middle" fill="#21180e" font-weight="bold">DZIKA</text>
+    <text x="128" y="144" font-size="3.5" text-anchor="middle" fill="#21180e" font-weight="bold">KACZKA</text>
+   </g>
+  </g>
+ </g>
+ <g class="leg-a"><path class="stroke" d="M85 145L67 181L51 216Q47 224 58 225H76"/></g>
+ <g class="leg-b"><path class="stroke" d="M85 145L102 180L117 216Q121 224 132 223L143 219"/></g>
 </g>
-<g class="legL"><path class="line" d="M84 143 L66 181 L51 216 Q47 224 58 225 L76 225"/></g>
-<g class="legR"><path class="line" d="M84 143 L101 180 L117 216 Q121 224 132 223 L143 219"/></g>
+<g class="empty">
+ <path d="M82 170h24v13l7 8v55q0 7-7 7H82q-7 0-7-7v-55l7-8z" fill="#111" stroke="#f5f2e9" stroke-width="3"/>
+ <path d="M84 170v-12h20v12M88 158v-7h12v7" fill="#111" stroke="#f5f2e9" stroke-width="3" stroke-linejoin="round"/>
+ <rect x="78" y="195" width="32" height="28" rx="2" fill="#d5c19a" stroke="#f5f2e9" stroke-width="1.5"/>
+ <text x="94" y="205" font-size="5.6" text-anchor="middle" fill="#21180e" font-weight="bold">DZIKA</text>
+ <text x="94" y="212" font-size="5.6" text-anchor="middle" fill="#21180e" font-weight="bold">KACZKA</text>
+ <text x="94" y="219" font-size="4.3" text-anchor="middle" fill="#21180e">PUSTA</text>
+</g>
 </svg>
