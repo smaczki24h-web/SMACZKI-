@@ -4075,6 +4075,11 @@ body:has(.next-publication) .next-publication>*{
 
 
 
+/* Cień miniaturki padający w lewą stronę. */
+.upcoming-artwork-thumbnail{
+  filter:drop-shadow(-9px 0 8px rgba(0,0,0,.78))!important;
+}
+
 /* Miniaturka bez ramki; sam obraz obraca się szybko wokół pionowej osi. */
 .upcoming-artwork-thumbnail{
   width:58px!important;
