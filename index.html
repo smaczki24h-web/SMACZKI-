@@ -6,6 +6,29 @@
 <div class="smaczki-walk-sequence" aria-hidden="true"><img src="assets/maszerujacy-ludzik.svg?v=20261225-sequence-1" alt=""></div>
 <div class="smaczki-empty-bottle" aria-hidden="true"><img src="assets/pusta-butelka-dzika-kaczka.svg?v=20261225-left-bottle-1" alt=""></div>
 <div class="smaczki-empty-bottle smaczki-empty-bottle-right" aria-hidden="true"><img src="assets/pusta-butelka-dzika-kaczka.svg?v=20261225-right-bottle-1" alt=""></div>
+<div class="smaczki-rusty-nail" aria-hidden="true">
+<svg viewBox="0 0 180 190" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="rustNailMetal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ead2a0"/><stop offset=".18" stop-color="#76543b"/><stop offset=".42" stop-color="#c0783e"/><stop offset=".67" stop-color="#493125"/><stop offset="1" stop-color="#171311"/></linearGradient>
+  <linearGradient id="rustNailSide" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#3b2419"/><stop offset=".5" stop-color="#b66a36"/><stop offset="1" stop-color="#241811"/></linearGradient>
+  <radialGradient id="rustImpact"><stop stop-color="#090705"/><stop offset=".55" stop-color="#302116"/><stop offset=".8" stop-color="#98734c"/><stop offset="1" stop-color="#d5b98b" stop-opacity="0"/></radialGradient>
+  <filter id="rustDepth" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="4"/></filter>
+ </defs>
+ <!-- wgniecenie, rozdarcie i cień w miejscu wejścia ostrza -->
+ <ellipse cx="145" cy="150" rx="27" ry="17" fill="#000" opacity=".8" filter="url(#rustDepth)"/>
+ <ellipse cx="145" cy="150" rx="25" ry="14" fill="url(#rustImpact)"/>
+ <path d="M119 150l12-11 10 5 10-10 12 13-9 12-13-3-10 8z" fill="#332419" stroke="#98734f" stroke-width="2.5"/>
+ <path d="M132 145l-12-11m24 13 12-13m-13 18 2 17m-12-18-15 7" fill="none" stroke="#e0c49a" stroke-width="2.4" stroke-linecap="round"/>
+ <!-- długi, przestrzenny trzon gwoździa, skierowany ostrzem w pasek -->
+ <path d="M26 25L145 139 155 151 139 145 18 33Z" fill="url(#rustNailMetal)" stroke="#d7b78b" stroke-width="2"/>
+ <path d="M27 27L140 137" stroke="#f1d7ad" stroke-width="4" opacity=".7"/>
+ <path d="M39 42l-8 9m26 10-8 9m27 16-8 9m28 17-8 9" stroke="#9d4e28" stroke-width="5" stroke-linecap="round"/>
+ <path d="M46 47l-7 5m32 25-8 7m31 24-8 7" stroke="#4a2a1c" stroke-width="3"/>
+ <!-- spłaszczony łeb gwoździa w górnym lewym końcu -->
+ <path d="M10 15Q20 4 35 13L49 25Q47 38 34 44L18 37 7 27Z" fill="url(#rustNailSide)" stroke="#e2c39a" stroke-width="2.6"/>
+ <path d="M14 18Q25 12 35 21L42 28" fill="none" stroke="#f0d7b1" stroke-width="3" opacity=".7"/>
+ <path d="M15 31l12-8m3 17 9-7" stroke="#bd6333" stroke-width="4" stroke-linecap="round"/>
+</svg></div>
 <main><section class="next-publication"><div class="publication-topline"></div><div id="upcoming-artwork-title" class="upcoming-artwork-title" hidden><span class="upcoming-artwork-title-label">TYTUŁ NASTĘPNEGO SMACZKA:</span><strong id="upcoming-artwork-title-value"></strong></div><h1 id="next-title"><span class="headline-line">Następny SMACZEK</span></h1><p id="next-detail">Kolejna publikacja nie jest jeszcze zaplanowana.</p><div class="countdown" id="next-date" hidden></div>
 <div class="age-entry-wrap">
   <button class="age-entry" id="age-entry" type="button" aria-label="Mam 18 lat — kliknij, aby otworzyć galerię">
