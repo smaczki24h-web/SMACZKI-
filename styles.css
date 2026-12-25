@@ -3178,24 +3178,34 @@ body:has(.next-publication):not(.age-confirmed)>main>.next-publication{
 
 
 
-/* Mała animacja przy prawej stronie nagłówka zapowiedzi — nie wpływa na układ. */
-.next-publication .smaczki-walk-sequence{
-  position:absolute;
-  overflow:visible;
-  transform:translateY(-4mm);
-  z-index:20;
-  top:30px;
+
+/* Animacja poza kontenerami przycinającymi, aby głowa i butelka były w całości widoczne. */
+.smaczki-walk-sequence{display:none;}
+.smaczki-walk-sequence img{display:block;}
+body:not(.age-confirmed) > .smaczki-walk-sequence{
+  display:block;
+  position:fixed;
+  z-index:9999;
+  top:calc(27svh + 2px);
   right:10.5%;
   width:clamp(54px,9vw,70px);
   line-height:0;
   pointer-events:none;
+  transform:none;
+  overflow:visible;
 }
-.next-publication .smaczki-walk-sequence img{
+body:not(.age-confirmed) > .smaczki-walk-sequence img{
   display:block;
   width:100%;
   height:auto;
   object-fit:contain;
 }
+@media(max-width:600px){
+  body:not(.age-confirmed) > .smaczki-walk-sequence{
+    top:calc(27svh + 2px);
+    right:10.5%;
+  }
+}
 @media(prefers-reduced-motion:reduce){
-  .next-publication .smaczki-walk-sequence{display:none;}
+  body:not(.age-confirmed) > .smaczki-walk-sequence{display:none;}
 }
