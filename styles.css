@@ -3691,3 +3691,10 @@ img,video,svg,canvas,iframe{max-width:100%}
 #upcoming-artwork-title{
   padding-left:14px!important;
 }
+
+
+/* Przesunięcie wyłącznie opisu „TWARDA GRA” w prawo — Smaczek nr 520. */
+.art-card:has(img[data-artwork-id="e767b102-41f0-42be-a19a-bfa8358a79b0"]) .art-info > p{
+  position:relative;
+  left:4px;
+}
