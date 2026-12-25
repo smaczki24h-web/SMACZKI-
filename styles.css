@@ -3685,3 +3685,9 @@ img,video,svg,canvas,iframe{max-width:100%}
 @media(max-width:600px){
   .upcoming-artwork-thumbnail{right:4%!important}
 }
+
+
+/* Delikatne przesunięcie tytułu następnego Smaczka w prawo. */
+#upcoming-artwork-title{
+  padding-left:14px!important;
+}
