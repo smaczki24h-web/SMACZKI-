@@ -529,7 +529,6 @@ async function render(artworks){
       <text x="0" y="33" fill="#fff" stroke="none" font-size="3.1" text-anchor="middle" font-family="serif">KACZKA</text>
      </g>
     </g>
-    <path d="M40 76q-8 5-15 13" />
     <g class="banner-man-leg-a"><path d="M40 77q-12 11-15 28l-3 14"/></g>
     <g class="banner-man-leg-b"><path d="M40 77q12 8 18 21l8 21"/></g>
    </g>
