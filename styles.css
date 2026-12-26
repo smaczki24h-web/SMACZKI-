@@ -4378,3 +4378,34 @@ body:has(.next-publication) .next-publication>*{
 .upcoming-artwork-thumbnail{display:block!important;visibility:visible!important;}
 .upcoming-artwork-thumbnail[hidden]{display:block!important;}
 .upcoming-artwork-thumbnail img{opacity:.88!important;}
+
+
+/* Mężczyzna przechodzi w pętli od lewej butelki do prawej i z powrotem. */
+.smaczki-animation-lane{--lane-item-width:clamp(34px,6vw,52px)!important;}
+.smaczki-animation-lane>.smaczki-walk-sequence{
+  position:absolute!important;
+  top:50%!important;
+  left:calc(var(--lane-item-width) + 8px)!important;
+  right:auto!important;
+  width:var(--lane-item-width)!important;
+  max-width:15vw!important;
+  margin:0!important;
+  transform:translateY(-50%)!important;
+  animation:smaczki-walk-bottle-to-bottle 5s ease-in-out infinite alternate!important;
+  z-index:3!important;
+}
+@keyframes smaczki-walk-bottle-to-bottle{
+  0%{left:calc(var(--lane-item-width) + 8px);rotate:-2deg;}
+  18%{rotate:2deg;}
+  36%{rotate:-2deg;}
+  54%{rotate:2deg;}
+  72%{rotate:-2deg;}
+  100%{left:calc(100% - var(--lane-item-width) - var(--lane-item-width) - 8px);rotate:2deg;}
+}
+@media(max-width:600px){
+  .smaczki-animation-lane{--lane-item-width:clamp(30px,8vw,42px)!important;}
+  .smaczki-animation-lane>.smaczki-walk-sequence{max-width:18vw!important;}
+}
+@media(prefers-reduced-motion:reduce){
+  .smaczki-animation-lane>.smaczki-walk-sequence{animation:none!important;left:calc(50% - var(--lane-item-width)/2)!important;}
+}
