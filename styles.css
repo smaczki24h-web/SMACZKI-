@@ -4440,3 +4440,12 @@ body:has(.next-publication) .next-publication>*{
   }
 }
 
+
+
+/* Wyłączenie animacji przewracania butelek — butelki pozostają nieruchome. */
+.smaczki-animation-lane>.smaczki-empty-bottle,
+.smaczki-animation-lane>.smaczki-empty-bottle-right{
+  animation:none!important;
+  rotate:0deg!important;
+  transform:none!important;
+}
