@@ -4380,8 +4380,10 @@ body:has(.next-publication) .next-publication>*{
 .upcoming-artwork-thumbnail img{opacity:.88!important;}
 
 
-/* Rzeczywisty ruch mężczyzny między butelkami — animujemy pozycję w pasie. */
+/* Mężczyzna porusza się w wolnej przestrzeni POMIĘDZY butelkami. */
 .smaczki-animation-lane{
+  --walk-size:clamp(34px,6vw,52px);
+  --walk-gap:clamp(12px,8vw,64px);
   position:relative!important;
   overflow:visible!important;
 }
@@ -4390,36 +4392,36 @@ body:has(.next-publication) .next-publication>*{
   display:block!important;
   top:50%!important;
   bottom:auto!important;
-  left:0!important;
+  left:calc(var(--walk-size) + var(--walk-gap))!important;
   right:auto!important;
-  width:clamp(34px,6vw,52px)!important;
+  width:var(--walk-size)!important;
   max-width:15vw!important;
   margin:0!important;
   flex:none!important;
   transform:translateY(-50%)!important;
-  animation:smaczki-walk-real-travel 5s linear infinite alternate!important;
+  animation:smaczki-walk-clear-lane 5s linear infinite alternate!important;
   animation-play-state:running!important;
   z-index:5!important;
 }
-@keyframes smaczki-walk-real-travel{
-  from{left:0;transform:translateY(-50%)}
-  to{left:calc(100% - clamp(34px,6vw,52px));transform:translateY(-50%)}
+@keyframes smaczki-walk-clear-lane{
+  from{left:calc(var(--walk-size) + var(--walk-gap));transform:translateY(-50%)}
+  to{left:calc(100% - var(--walk-size) - var(--walk-gap) - var(--walk-size));transform:translateY(-50%)}
 }
 @media(max-width:600px){
+  .smaczki-animation-lane{
+    --walk-size:clamp(30px,8vw,42px);
+    --walk-gap:clamp(8px,5vw,24px);
+  }
   .smaczki-animation-lane>.smaczki-walk-sequence{
-    width:clamp(30px,8vw,42px)!important;
+    width:var(--walk-size)!important;
     max-width:18vw!important;
   }
-  @keyframes smaczki-walk-real-travel{
-    from{left:0;transform:translateY(-50%)}
-    to{left:calc(100% - clamp(30px,8vw,42px));transform:translateY(-50%)}
-  }
 }
-/* Ruch ma działać także przy systemowym ustawieniu ograniczania animacji. */
+/* Nie wyłączaj przemieszczania przez ustawienie reduced motion urządzenia. */
 @media(prefers-reduced-motion:reduce){
   .smaczki-animation-lane>.smaczki-walk-sequence{
     display:block!important;
-    animation:smaczki-walk-real-travel 5s linear infinite alternate!important;
+    animation:smaczki-walk-clear-lane 5s linear infinite alternate!important;
     animation-play-state:running!important;
   }
 }
