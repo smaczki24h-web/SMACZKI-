@@ -4444,3 +4444,20 @@ body:has(.next-publication) .next-publication>*{
 @media(prefers-reduced-motion:reduce){
  .banner-man-leg-a,.banner-man-leg-b,.banner-man-drink-arm,.banner-man-bottle{animation:none!important}
 }
+
+
+/* Korekta rozmiaru i osadzenia postaci bez zmiany układu paska ani miniaturki. */
+.next-banner-man{
+ width:68px!important;
+ height:88px!important;
+ top:18px!important;
+ right:calc(12% + 48px)!important;
+}
+@media(max-width:600px){
+ .next-banner-man{
+  width:62px!important;
+  height:82px!important;
+  top:15px!important;
+  right:calc(12% + 43px)!important;
+ }
+}
