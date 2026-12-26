@@ -4372,3 +4372,9 @@ body:has(.next-publication) .next-publication>*{
     height:calc(100% - 12px)!important;
   }
 }
+
+
+/* Miniaturka archiwum: stale widoczna, z przezroczystością 88%. */
+.upcoming-artwork-thumbnail{display:block!important;visibility:visible!important;}
+.upcoming-artwork-thumbnail[hidden]{display:block!important;}
+.upcoming-artwork-thumbnail img{opacity:.88!important;}
