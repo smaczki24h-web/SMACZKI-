@@ -4531,3 +4531,14 @@ body:has(.next-publication) .next-publication>*{
   right:calc(12% - 10px)!important;
  }
 }
+
+
+/* Przesunięcie animowanego mężczyzny o 1 cm w lewo względem miniaturki. */
+.next-banner-man{
+ right:calc(12% + 1cm - 12px)!important;
+}
+@media(max-width:600px){
+ .next-banner-man{
+  right:calc(12% + 1cm - 10px)!important;
+ }
+}
