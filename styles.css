@@ -4390,96 +4390,42 @@ body:has(.next-publication) .next-publication>*{
 
 /* Kreskowy mężczyzna siedzący na pasku następnego Smaczka. */
 #upcoming-artwork-title{position:relative!important;overflow:visible!important;}
-.next-banner-man{
- position:absolute!important;
- z-index:12!important;
- top:clamp(-76px,-10vw,-56px)!important;
- right:clamp(78px,12vw,112px)!important;
- width:clamp(78px,10vw,104px)!important;
- height:clamp(112px,14vw,132px)!important;
- display:block!important;
- pointer-events:none!important;
- overflow:visible!important;
-}
-.next-banner-man svg{display:block;width:100%;height:100%;overflow:visible;}
-.banner-man-drawing{transform-box:fill-box;transform-origin:50% 50%;}
-.banner-man-leg-a,.banner-man-leg-b{
- transform-box:view-box;
- transform-origin:37px 65px;
- animation:banner-man-swing 1.15s ease-in-out infinite alternate;
-}
-.banner-man-leg-b{animation-delay:-.575s;transform-origin:39px 65px;}
-.banner-man-drink-arm{
- transform-box:view-box;
- transform-origin:57px 59px;
- animation:banner-man-sip 3.1s ease-in-out infinite;
-}
-.banner-man-bottle{
- transform-box:fill-box;
- transform-origin:50% 8%;
- animation:banner-bottle-tilt 3.1s ease-in-out infinite;
-}
-@keyframes banner-man-swing{
- from{transform:rotate(-17deg)}
- to{transform:rotate(19deg)}
-}
-@keyframes banner-man-sip{
- 0%,24%,100%{transform:rotate(0deg)}
- 38%,62%{transform:rotate(-13deg)}
- 76%{transform:rotate(2deg)}
-}
-@keyframes banner-bottle-tilt{
- 0%,24%,100%{transform:rotate(0deg)}
- 38%,62%{transform:rotate(-48deg)}
- 76%{transform:rotate(8deg)}
-}
+
+
+
+
+
+
+
+
+
+
 @media(max-width:600px){
- .next-banner-man{
-  width:clamp(70px,19vw,84px)!important;
-  height:104px!important;
-  top:-65px!important;
-  right:clamp(72px,19vw,88px)!important;
- }
+ 
 }
 @media(prefers-reduced-motion:reduce){
- .banner-man-leg-a,.banner-man-leg-b,.banner-man-drink-arm,.banner-man-bottle{animation:none!important}
+ 
 }
 
 
 /* Korekta rozmiaru i osadzenia postaci bez zmiany układu paska ani miniaturki. */
-.next-banner-man{
- width:68px!important;
- height:88px!important;
- top:18px!important;
- right:calc(12% + 48px)!important;
-}
+
 @media(max-width:600px){
- .next-banner-man{
-  width:62px!important;
-  height:82px!important;
-  top:15px!important;
-  right:calc(12% + 43px)!important;
- }
+ 
 }
 
 
 /* Postać stoi na górnej krawędzi miniaturki — stopy opierają się o obrazek. */
-.next-banner-man{
- top:calc(50% - 100px)!important;
- right:calc(12% - 12px)!important;
-}
+
 @media(max-width:600px){
- .next-banner-man{
-  top:calc(50% - 100px)!important;
-  right:calc(12% - 12px)!important;
- }
+ 
 }
 
 /* Punkty obrotu dopasowane do nowej pozycji rąk i nóg z obrazu wzorcowego. */
-.banner-man-leg-a,.banner-man-leg-b{transform-origin:40px 77px!important;}
-.banner-man-leg-b{transform-origin:40px 77px!important;}
-.banner-man-drink-arm{transform-origin:40px 49px!important;}
-.banner-man-bottle{transform-origin:0% 50%!important;}
+
+
+
+
 
 
 /* Animowana postać ma być nad nagłówkiem strony — głowa nie może być przez niego przycinana. */
@@ -4487,9 +4433,7 @@ body:has(.next-publication) .next-publication>*{
  position:relative!important;
  z-index:3!important;
 }
-.next-banner-man{
- z-index:999!important;
-}
+
 
 
 /* Ostateczne usunięcie przycinania animowanej postaci przy styku nagłówka i sekcji publikacji. */
@@ -4506,49 +4450,28 @@ body:has(.next-publication) .next-publication>*{
  z-index:21!important;
  overflow:visible!important;
 }
-.next-banner-man{
- z-index:1000!important;
-}
+
 
 
 /* Ustawienie postaci na środku miniaturki i całkowite odsunięcie głowy od nagłówka. */
 #upcoming-artwork-title{position:relative!important;overflow:visible!important;}
-.next-banner-man{
- position:absolute!important;
- width:62px!important;
- height:82px!important;
- top:2px!important;
- right:calc(12% - 12px)!important;
- z-index:10000!important;
- overflow:visible!important;
-}
-.next-banner-man svg{width:100%!important;height:100%!important;overflow:visible!important;}
+
+
 @media(max-width:600px){
- .next-banner-man{
-  width:58px!important;
-  height:78px!important;
-  top:2px!important;
-  right:calc(12% - 10px)!important;
- }
+ 
 }
 
 
 /* Przesunięcie animowanego mężczyzny o 1 cm w lewo względem miniaturki. */
-.next-banner-man{
- right:calc(12% + 1cm - 12px)!important;
-}
+
 @media(max-width:600px){
- .next-banner-man{
-  right:calc(12% + 1cm - 10px)!important;
- }
+ 
 }
 
 
 /* Przesunięcie kreskowego mężczyzny o 45 mm w prawo. */
-.next-banner-man{
- transform:translateX(45mm)!important;
-}
+
 
 
 /* Usunięcie kreskowego mężczyzny z paska następnego Smaczka. */
-.next-banner-man{display:none!important;}
+
