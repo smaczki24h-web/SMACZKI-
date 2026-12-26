@@ -4490,3 +4490,22 @@ body:has(.next-publication) .next-publication>*{
 .next-banner-man{
  z-index:999!important;
 }
+
+
+/* Ostateczne usunięcie przycinania animowanej postaci przy styku nagłówka i sekcji publikacji. */
+.masthead{
+ overflow:visible!important;
+}
+.next-publication{
+ position:relative!important;
+ z-index:20!important;
+ overflow:visible!important;
+}
+#upcoming-artwork-title{
+ position:relative!important;
+ z-index:21!important;
+ overflow:visible!important;
+}
+.next-banner-man{
+ z-index:1000!important;
+}
