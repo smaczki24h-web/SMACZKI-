@@ -4439,3 +4439,81 @@ body:has(.next-publication) .next-publication>*{
     max-width:clamp(20px,6vw,32px)!important;
   }
 }
+
+
+/* Poprawka widoczności pięciu postaci — stałe pozycje i osobne opóźnienia. */
+.smaczki-animation-lane{
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  width:min(92vw,650px)!important;
+  max-width:100%!important;
+  min-height:84px!important;
+  height:clamp(72px,11svh,100px)!important;
+  gap:clamp(4px,1.2vw,12px)!important;
+  margin:12px auto!important;
+  overflow:visible!important;
+  visibility:visible!important;
+}
+.smaczki-animation-lane>.smaczki-sequential-walker,
+.smaczki-animation-lane>.smaczki-sequential-walker.smaczki-walk-sequence{
+  display:block!important;
+  position:relative!important;
+  inset:auto!important;
+  flex:0 0 clamp(30px,6vw,52px)!important;
+  width:clamp(30px,6vw,52px)!important;
+  max-width:none!important;
+  min-width:0!important;
+  height:auto!important;
+  margin:0!important;
+  padding:0!important;
+  opacity:0!important;
+  visibility:visible!important;
+  transform:none!important;
+  animation-name:smaczki-five-walkers-visible!important;
+  animation-duration:5s!important;
+  animation-timing-function:linear!important;
+  animation-iteration-count:infinite!important;
+  animation-fill-mode:both!important;
+  z-index:6!important;
+}
+.smaczki-animation-lane>.smaczki-sequential-walker:nth-child(2){animation-delay:0s!important}
+.smaczki-animation-lane>.smaczki-sequential-walker:nth-child(3){animation-delay:1s!important}
+.smaczki-animation-lane>.smaczki-sequential-walker:nth-child(4){animation-delay:2s!important}
+.smaczki-animation-lane>.smaczki-sequential-walker:nth-child(5){animation-delay:3s!important}
+.smaczki-animation-lane>.smaczki-sequential-walker:nth-child(6){animation-delay:4s!important}
+.smaczki-animation-lane>.smaczki-sequential-walker img{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  max-width:none!important;
+  opacity:1!important;
+  visibility:visible!important;
+}
+@keyframes smaczki-five-walkers-visible{
+  0%,5%{opacity:0}
+  8%,17%{opacity:1}
+  20%,100%{opacity:0}
+}
+.smaczki-animation-lane>.smaczki-empty-bottle,
+.smaczki-animation-lane>.smaczki-empty-bottle-right{
+  display:block!important;
+  flex:0 0 clamp(30px,5.5vw,46px)!important;
+  width:clamp(30px,5.5vw,46px)!important;
+  max-width:none!important;
+  visibility:visible!important;
+}
+@media(max-width:600px){
+  .smaczki-animation-lane{width:94vw!important;gap:3px!important;height:70px!important}
+  .smaczki-animation-lane>.smaczki-sequential-walker,
+  .smaczki-animation-lane>.smaczki-sequential-walker.smaczki-walk-sequence{
+    flex-basis:clamp(22px,6.2vw,32px)!important;
+    width:clamp(22px,6.2vw,32px)!important;
+  }
+  .smaczki-animation-lane>.smaczki-empty-bottle,
+  .smaczki-animation-lane>.smaczki-empty-bottle-right{
+    flex-basis:clamp(24px,6.5vw,34px)!important;
+    width:clamp(24px,6.5vw,34px)!important;
+  }
+}
