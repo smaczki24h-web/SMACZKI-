@@ -4542,3 +4542,9 @@ body:has(.next-publication) .next-publication>*{
   right:calc(12% + 1cm - 10px)!important;
  }
 }
+
+
+/* Przesunięcie kreskowego mężczyzny o 45 mm w prawo. */
+.next-banner-man{
+ transform:translateX(45mm)!important;
+}
