@@ -505,36 +505,6 @@ async function render(artworks){
   startArchiveThumbnailRotation(upcomingThumbnailImage,upcomingThumbnail);
  }
 
- // Kreskowy mężczyzna siedzi na pasku tytułu, macha nogami i popija z butelki.
- const titleBox=document.getElementById("upcoming-artwork-title");
- if(titleBox&&!titleBox.querySelector(".next-banner-man")){
-  const figure=document.createElement("div");
-  figure.className="next-banner-man";
-  figure.setAttribute("aria-hidden","true");
-  figure.innerHTML=`<svg viewBox="0 0 112 132" xmlns="http://www.w3.org/2000/svg">
-   <g class="banner-man-drawing" fill="none" stroke="#fff" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="36" cy="23" r="19" fill="#050505"/>
-    <path d="M25 12q5-5 10 0M43 12l5 4M22 23q3-5 6 0M37 23q3-5 6 0M25 31q8 5 15-1"/>
-    <path d="M48 29q4-2 7-1"/>
-    <path d="M36 43q-1 16 4 34"/>
-    <path d="M37 49q-8 17-17 34"/>
-    <g class="banner-man-drink-arm">
-     <path d="M40 49q9-8 14-18l4-3"/>
-     <g class="banner-man-bottle" transform="translate(55 27) rotate(-90)">
-      <path d="M-4 0h8v6q0 3 4 7v32q0 4-4 4h-8q-4 0-4-4V13q4-4 4-7z" fill="#080808"/>
-      <path d="M-4 0h8M-4 5h8M-8 18h16M-8 39h16" stroke-width="1.2"/>
-      <rect x="-7" y="21" width="14" height="14" rx="1" fill="#111" stroke-width="1"/>
-      <path d="M-5 26h10M-5 30h10" stroke-width=".8"/>
-      <text x="0" y="29.5" fill="#fff" stroke="none" font-size="3.1" text-anchor="middle" font-family="serif">DZIKA</text>
-      <text x="0" y="33" fill="#fff" stroke="none" font-size="3.1" text-anchor="middle" font-family="serif">KACZKA</text>
-     </g>
-    </g>
-    <g class="banner-man-leg-a"><path d="M40 77q-12 11-15 28l-3 14"/></g>
-    <g class="banner-man-leg-b"><path d="M40 77q12 8 18 21l8 21"/></g>
-   </g>
-  </svg>`;
-  titleBox.appendChild(figure);
- }
 
  const nextDetail=document.getElementById("next-detail");const publishDate=upcoming?dateText(upcoming.publish_at):"";nextDetail.textContent="";if(publishDate){nextDetail.innerHTML=Array.from(publishDate).map((character,index)=>/\\d/.test(character)?`<span class="publish-date-digit" style="--digit-index:${index}">${character}</span>`:character).join("");}else{nextDetail.textContent="WKRÓTCE...";}nextDetail.dataset.current=publishDate;
  document.getElementById("next-date").hidden=!upcoming;
