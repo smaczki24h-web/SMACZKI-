@@ -4509,3 +4509,25 @@ body:has(.next-publication) .next-publication>*{
 .next-banner-man{
  z-index:1000!important;
 }
+
+
+/* Ustawienie postaci na środku miniaturki i całkowite odsunięcie głowy od nagłówka. */
+#upcoming-artwork-title{position:relative!important;overflow:visible!important;}
+.next-banner-man{
+ position:absolute!important;
+ width:62px!important;
+ height:82px!important;
+ top:2px!important;
+ right:calc(12% - 12px)!important;
+ z-index:10000!important;
+ overflow:visible!important;
+}
+.next-banner-man svg{width:100%!important;height:100%!important;overflow:visible!important;}
+@media(max-width:600px){
+ .next-banner-man{
+  width:58px!important;
+  height:78px!important;
+  top:2px!important;
+  right:calc(12% - 10px)!important;
+ }
+}
