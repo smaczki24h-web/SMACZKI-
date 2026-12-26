@@ -500,15 +500,9 @@ async function render(artworks){
  const upcomingThumbnail=document.getElementById("upcoming-artwork-thumbnail");
  const upcomingThumbnailImage=document.getElementById("upcoming-artwork-thumbnail-image");
  if(upcomingThumbnail&&upcomingThumbnailImage){
-  const hasUpcomingThumbnail=Boolean(upcoming);
-  upcomingThumbnail.hidden=!hasUpcomingThumbnail;
-  if(hasUpcomingThumbnail){
-   // Miniaturka nie pokazuje grafiki zaplanowanej publikacji — wyłącznie archiwum.
-   startArchiveThumbnailRotation(upcomingThumbnailImage,upcomingThumbnail);
-  }else{
-   upcomingThumbnailImage.removeAttribute("src");
-   upcomingThumbnail.hidden=true;
-  }
+  // Miniaturka archiwum jest widoczna stale — także bez zaplanowanej publikacji.
+  upcomingThumbnail.hidden=false;
+  startArchiveThumbnailRotation(upcomingThumbnailImage,upcomingThumbnail);
  }
 
  const nextDetail=document.getElementById("next-detail");const publishDate=upcoming?dateText(upcoming.publish_at):"";nextDetail.textContent="";if(publishDate){nextDetail.innerHTML=Array.from(publishDate).map((character,index)=>/\\d/.test(character)?`<span class="publish-date-digit" style="--digit-index:${index}">${character}</span>`:character).join("");}else{nextDetail.textContent="WKRÓTCE...";}nextDetail.dataset.current=publishDate;
@@ -623,11 +617,11 @@ document.addEventListener("keydown",event=>{
 })();
 
 
-/* Miniaturka pokazuje wyłącznie losowe obrazki zapisane w ARCHIWUM. */
+/* Miniaturka stale pokazuje losowe obrazki zapisane w ARCHIWUM. */
 function startArchiveThumbnailRotation(image,container){
  if(!image||image.dataset.archiveRotationStarted==="true")return;
  image.dataset.archiveRotationStarted="true";
- if(container)container.hidden=true;
+ if(container)container.hidden=false;
  image.removeAttribute("src");
  let archiveImages=[],lastIndex=-1;
  const chooseNext=()=>{
@@ -641,7 +635,6 @@ function startArchiveThumbnailRotation(image,container){
   if(!archiveImages.length)return;
   archiveImages=archiveImages.filter(url=>url!==image.src);
   if(archiveImages.length)chooseNext();
-  else if(container)container.hidden=true;
  };
  image.onload=()=>{if(container)container.hidden=false;};
  fetch("archive/index.json?v="+Date.now(),{cache:"no-store"})
@@ -651,12 +644,11 @@ function startArchiveThumbnailRotation(image,container){
    archiveImages=(Array.isArray(data.items)?data.items:[])
     .filter(item=>item&&typeof item.archivePath==="string"&&item.archivePath.trim())
     .map(item=>new URL(String(item.archivePath),base).href);
-   if(!archiveImages.length){if(container)container.hidden=true;return;}
+   if(!archiveImages.length)return;
    chooseNext();
-   window.setInterval(chooseNext,3000);
+   window.setInterval(chooseNext,2700);
   })
   .catch(error=>{
-   if(container)container.hidden=true;
    console.warn("Nie udało się wczytać obrazków z ARCHIWUM do miniaturki:",error);
   });
 }
