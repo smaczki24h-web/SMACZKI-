@@ -4380,48 +4380,62 @@ body:has(.next-publication) .next-publication>*{
 .upcoming-artwork-thumbnail img{opacity:.88!important;}
 
 
-/* Mężczyzna porusza się w wolnej przestrzeni POMIĘDZY butelkami. */
+/* Pięciu kreskowych mężczyzn — kolejno pojawiają się między butelkami. */
 .smaczki-animation-lane{
-  --walk-size:clamp(34px,6vw,52px);
-  --walk-gap:clamp(12px,8vw,64px);
-  position:relative!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:clamp(5px,1.5vw,14px)!important;
   overflow:visible!important;
 }
-.smaczki-animation-lane>.smaczki-walk-sequence{
-  position:absolute!important;
-  display:block!important;
-  top:50%!important;
-  bottom:auto!important;
-  left:calc(var(--walk-size) + var(--walk-gap))!important;
-  right:auto!important;
-  width:var(--walk-size)!important;
-  max-width:15vw!important;
+.smaczki-animation-lane>.smaczki-empty-bottle,
+.smaczki-animation-lane>.smaczki-empty-bottle-right{
+  position:relative!important;
+  flex:0 0 clamp(30px,5vw,44px)!important;
+  width:clamp(30px,5vw,44px)!important;
   margin:0!important;
-  flex:none!important;
-  transform:translateY(-50%)!important;
-  animation:smaczki-walk-clear-lane 5s linear infinite alternate!important;
-  animation-play-state:running!important;
+  animation:smaczki-lane-bottle 1.35s ease-in-out infinite!important;
+}
+.smaczki-animation-lane>.smaczki-sequential-walker{
+  position:relative!important;
+  display:block!important;
+  inset:auto!important;
+  top:auto!important;
+  right:auto!important;
+  bottom:auto!important;
+  left:auto!important;
+  flex:1 1 0!important;
+  min-width:0!important;
+  width:auto!important;
+  max-width:clamp(24px,5vw,42px)!important;
+  margin:0!important;
+  transform:none!important;
+  opacity:0!important;
+  animation:smaczki-walker-appear-one-by-one 5s linear infinite!important;
+  animation-delay:var(--walker-delay,0s)!important;
   z-index:5!important;
 }
-@keyframes smaczki-walk-clear-lane{
-  from{left:calc(var(--walk-size) + var(--walk-gap));transform:translateY(-50%)}
-  to{left:calc(100% - var(--walk-size) - var(--walk-gap) - var(--walk-size));transform:translateY(-50%)}
+.smaczki-animation-lane>.smaczki-sequential-walker img{
+  width:100%!important;
+  height:auto!important;
+  display:block!important;
+}
+@keyframes smaczki-walker-appear-one-by-one{
+  0%,3%{opacity:0}
+  6%,13%{opacity:1}
+  17%,100%{opacity:0}
 }
 @media(max-width:600px){
   .smaczki-animation-lane{
-    --walk-size:clamp(30px,8vw,42px);
-    --walk-gap:clamp(8px,5vw,24px);
+    width:88vw!important;
+    gap:clamp(3px,1vw,7px)!important;
   }
-  .smaczki-animation-lane>.smaczki-walk-sequence{
-    width:var(--walk-size)!important;
-    max-width:18vw!important;
+  .smaczki-animation-lane>.smaczki-empty-bottle,
+  .smaczki-animation-lane>.smaczki-empty-bottle-right{
+    flex-basis:clamp(25px,7vw,34px)!important;
+    width:clamp(25px,7vw,34px)!important;
   }
-}
-/* Nie wyłączaj przemieszczania przez ustawienie reduced motion urządzenia. */
-@media(prefers-reduced-motion:reduce){
-  .smaczki-animation-lane>.smaczki-walk-sequence{
-    display:block!important;
-    animation:smaczki-walk-clear-lane 5s linear infinite alternate!important;
-    animation-play-state:running!important;
+  .smaczki-animation-lane>.smaczki-sequential-walker{
+    max-width:clamp(20px,6vw,32px)!important;
   }
 }
