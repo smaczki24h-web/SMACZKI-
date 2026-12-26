@@ -4388,14 +4388,6 @@ body:has(.next-publication) .next-publication>*{
   gap:clamp(5px,1.5vw,14px)!important;
   overflow:visible!important;
 }
-.smaczki-animation-lane>.smaczki-empty-bottle,
-.smaczki-animation-lane>.smaczki-empty-bottle-right{
-  position:relative!important;
-  flex:0 0 clamp(30px,5vw,44px)!important;
-  width:clamp(30px,5vw,44px)!important;
-  margin:0!important;
-  animation:smaczki-lane-bottle 1.35s ease-in-out infinite!important;
-}
 .smaczki-animation-lane>.smaczki-sequential-walker{
   position:relative!important;
   display:block!important;
@@ -4430,22 +4422,9 @@ body:has(.next-publication) .next-publication>*{
     width:88vw!important;
     gap:clamp(3px,1vw,7px)!important;
   }
-  .smaczki-animation-lane>.smaczki-empty-bottle,
-  .smaczki-animation-lane>.smaczki-empty-bottle-right{
-    flex-basis:clamp(25px,7vw,34px)!important;
-    width:clamp(25px,7vw,34px)!important;
-  }
-  .smaczki-animation-lane>.smaczki-sequential-walker{
+.smaczki-animation-lane>.smaczki-sequential-walker{
     max-width:clamp(20px,6vw,32px)!important;
   }
 }
 
 
-
-/* Wyłączenie animacji przewracania butelek — butelki pozostają nieruchome. */
-.smaczki-animation-lane>.smaczki-empty-bottle,
-.smaczki-animation-lane>.smaczki-empty-bottle-right{
-  animation:none!important;
-  rotate:0deg!important;
-  transform:none!important;
-}
