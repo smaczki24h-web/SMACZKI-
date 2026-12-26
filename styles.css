@@ -4380,51 +4380,9 @@ body:has(.next-publication) .next-publication>*{
 .upcoming-artwork-thumbnail img{opacity:.88!important;}
 
 
-/* Pięciu kreskowych mężczyzn — kolejno pojawiają się między butelkami. */
-.smaczki-animation-lane{
-  display:flex!important;
-  align-items:center!important;
-  justify-content:space-between!important;
-  gap:clamp(5px,1.5vw,14px)!important;
-  overflow:visible!important;
-}
-.smaczki-animation-lane>.smaczki-sequential-walker{
-  position:relative!important;
-  display:block!important;
-  inset:auto!important;
-  top:auto!important;
-  right:auto!important;
-  bottom:auto!important;
-  left:auto!important;
-  flex:1 1 0!important;
-  min-width:0!important;
-  width:auto!important;
-  max-width:clamp(24px,5vw,42px)!important;
-  margin:0!important;
-  transform:none!important;
-  opacity:0!important;
-  animation:smaczki-walker-appear-one-by-one 5s linear infinite!important;
-  animation-delay:var(--walker-delay,0s)!important;
-  z-index:5!important;
-}
-.smaczki-animation-lane>.smaczki-sequential-walker img{
-  width:100%!important;
-  height:auto!important;
-  display:block!important;
-}
-@keyframes smaczki-walker-appear-one-by-one{
-  0%,3%{opacity:0}
-  6%,13%{opacity:1}
-  17%,100%{opacity:0}
-}
-@media(max-width:600px){
-  .smaczki-animation-lane{
-    width:88vw!important;
-    gap:clamp(3px,1vw,7px)!important;
-  }
-.smaczki-animation-lane>.smaczki-sequential-walker{
-    max-width:clamp(20px,6vw,32px)!important;
-  }
-}
 
 
+
+
+/* Usunięcie animacji kreskowych postaci — elementy i ich pas nie są wyświetlane. */
+.smaczki-walk-sequence,.smaczki-animation-lane{display:none!important;}
