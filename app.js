@@ -513,16 +513,14 @@ async function render(artworks){
   figure.setAttribute("aria-hidden","true");
   figure.innerHTML=`<svg viewBox="0 0 112 132" xmlns="http://www.w3.org/2000/svg">
    <g class="banner-man-drawing" fill="none" stroke="#fff" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="37" cy="24" r="20" fill="#050505"/>
-    <path d="M25 13q5-5 10 0M44 12l5 4M23 23q3-5 6 0M38 23q3-5 6 0M26 32q9 5 17-1"/>
-    <path d="M34 44q-3 10 3 22" />
-    <path d="M35 49q-10 5-18 17" />
-    <path d="M37 50q11 0 21 9" />
-    <g class="banner-man-leg-a"><path d="M36 64q-9 10-12 21l-2 17"/></g>
-    <g class="banner-man-leg-b"><path d="M39 64q11 8 15 20l5 17"/></g>
+    <circle cx="36" cy="23" r="19" fill="#050505"/>
+    <path d="M25 12q5-5 10 0M43 12l5 4M22 23q3-5 6 0M37 23q3-5 6 0M25 31q8 5 15-1"/>
+    <path d="M48 29q4-2 7-1"/>
+    <path d="M36 43q-1 16 4 34"/>
+    <path d="M37 49q-8 17-17 34"/>
     <g class="banner-man-drink-arm">
-     <path d="M57 59q6 2 9 7l5 2"/>
-     <g class="banner-man-bottle" transform="translate(74 68)">
+     <path d="M40 49q9-8 14-18l4-3"/>
+     <g class="banner-man-bottle" transform="translate(55 27) rotate(-90)">
       <path d="M-4 0h8v6q0 3 4 7v32q0 4-4 4h-8q-4 0-4-4V13q4-4 4-7z" fill="#080808"/>
       <path d="M-4 0h8M-4 5h8M-8 18h16M-8 39h16" stroke-width="1.2"/>
       <rect x="-7" y="21" width="14" height="14" rx="1" fill="#111" stroke-width="1"/>
@@ -531,6 +529,9 @@ async function render(artworks){
       <text x="0" y="33" fill="#fff" stroke="none" font-size="3.1" text-anchor="middle" font-family="serif">KACZKA</text>
      </g>
     </g>
+    <path d="M40 76q-8 5-15 13" />
+    <g class="banner-man-leg-a"><path d="M40 77q-12 11-15 28l-3 14"/></g>
+    <g class="banner-man-leg-b"><path d="M40 77q12 8 18 21l8 21"/></g>
    </g>
   </svg>`;
   titleBox.appendChild(figure);
