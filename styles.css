@@ -4474,3 +4474,9 @@ body:has(.next-publication) .next-publication>*{
   right:calc(12% - 12px)!important;
  }
 }
+
+/* Punkty obrotu dopasowane do nowej pozycji rąk i nóg z obrazu wzorcowego. */
+.banner-man-leg-a,.banner-man-leg-b{transform-origin:40px 77px!important;}
+.banner-man-leg-b{transform-origin:40px 77px!important;}
+.banner-man-drink-arm{transform-origin:40px 49px!important;}
+.banner-man-bottle{transform-origin:0% 50%!important;}
