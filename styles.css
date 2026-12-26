@@ -4461,3 +4461,16 @@ body:has(.next-publication) .next-publication>*{
   right:calc(12% + 43px)!important;
  }
 }
+
+
+/* Postać stoi na górnej krawędzi miniaturki — stopy opierają się o obrazek. */
+.next-banner-man{
+ top:calc(50% - 100px)!important;
+ right:calc(12% - 12px)!important;
+}
+@media(max-width:600px){
+ .next-banner-man{
+  top:calc(50% - 100px)!important;
+  right:calc(12% - 12px)!important;
+ }
+}
