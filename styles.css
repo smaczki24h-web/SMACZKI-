@@ -4386,3 +4386,61 @@ body:has(.next-publication) .next-publication>*{
 
 /* Usunięcie animacji kreskowych postaci — elementy i ich pas nie są wyświetlane. */
 .smaczki-walk-sequence,.smaczki-animation-lane{display:none!important;}
+
+
+/* Kreskowy mężczyzna siedzący na pasku następnego Smaczka. */
+#upcoming-artwork-title{position:relative!important;overflow:visible!important;}
+.next-banner-man{
+ position:absolute!important;
+ z-index:12!important;
+ top:clamp(-76px,-10vw,-56px)!important;
+ right:clamp(78px,12vw,112px)!important;
+ width:clamp(78px,10vw,104px)!important;
+ height:clamp(112px,14vw,132px)!important;
+ display:block!important;
+ pointer-events:none!important;
+ overflow:visible!important;
+}
+.next-banner-man svg{display:block;width:100%;height:100%;overflow:visible;}
+.banner-man-drawing{transform-box:fill-box;transform-origin:50% 50%;}
+.banner-man-leg-a,.banner-man-leg-b{
+ transform-box:view-box;
+ transform-origin:37px 65px;
+ animation:banner-man-swing 1.15s ease-in-out infinite alternate;
+}
+.banner-man-leg-b{animation-delay:-.575s;transform-origin:39px 65px;}
+.banner-man-drink-arm{
+ transform-box:view-box;
+ transform-origin:57px 59px;
+ animation:banner-man-sip 3.1s ease-in-out infinite;
+}
+.banner-man-bottle{
+ transform-box:fill-box;
+ transform-origin:50% 8%;
+ animation:banner-bottle-tilt 3.1s ease-in-out infinite;
+}
+@keyframes banner-man-swing{
+ from{transform:rotate(-17deg)}
+ to{transform:rotate(19deg)}
+}
+@keyframes banner-man-sip{
+ 0%,24%,100%{transform:rotate(0deg)}
+ 38%,62%{transform:rotate(-13deg)}
+ 76%{transform:rotate(2deg)}
+}
+@keyframes banner-bottle-tilt{
+ 0%,24%,100%{transform:rotate(0deg)}
+ 38%,62%{transform:rotate(-48deg)}
+ 76%{transform:rotate(8deg)}
+}
+@media(max-width:600px){
+ .next-banner-man{
+  width:clamp(70px,19vw,84px)!important;
+  height:104px!important;
+  top:-65px!important;
+  right:clamp(72px,19vw,88px)!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .banner-man-leg-a,.banner-man-leg-b,.banner-man-drink-arm,.banner-man-bottle{animation:none!important}
+}
