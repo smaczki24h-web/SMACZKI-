@@ -4475,3 +4475,20 @@ body:has(.next-publication) .next-publication>*{
 
 /* Usunięcie kreskowego mężczyzny z paska następnego Smaczka. */
 
+
+
+/* Ostateczne usunięcie kreskowego mężczyzny na wszystkich szerokościach ekranu.
+   Reguły desktopowe dodane wcześniej wymuszały display:block, więc ta reguła
+   znajduje się na samym końcu arkusza i ma wyższą specyficzność. */
+html body .smaczki-walk-sequence,
+html body:not(.age-confirmed)>.masthead>.smaczki-walk-sequence,
+html body .smaczki-animation-lane>.smaczki-walk-sequence{
+  display:none!important;
+  visibility:hidden!important;
+  opacity:0!important;
+  animation:none!important;
+}
+html body .smaczki-animation-lane{
+  display:none!important;
+  visibility:hidden!important;
+}
