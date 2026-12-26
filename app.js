@@ -521,7 +521,6 @@ async function render(artworks){
     <path d="M37 65q-8 1-13 9" />
     <g class="banner-man-leg-a"><path d="M36 64q-9 10-12 21l-2 17"/></g>
     <g class="banner-man-leg-b"><path d="M39 64q11 8 15 20l5 17"/></g>
-    <path d="M19 102l-5 2M59 102l6 2"/>
     <g class="banner-man-drink-arm">
      <path d="M57 59q10 3 15 12l7 3"/>
      <g class="banner-man-bottle" transform="translate(79 70)">
