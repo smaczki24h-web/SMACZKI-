@@ -518,12 +518,11 @@ async function render(artworks){
     <path d="M34 44q-3 10 3 22" />
     <path d="M35 49q-10 5-18 17" />
     <path d="M37 50q11 0 21 9" />
-    <path d="M37 65q-8 1-13 9" />
     <g class="banner-man-leg-a"><path d="M36 64q-9 10-12 21l-2 17"/></g>
     <g class="banner-man-leg-b"><path d="M39 64q11 8 15 20l5 17"/></g>
     <g class="banner-man-drink-arm">
-     <path d="M57 59q10 3 15 12l7 3"/>
-     <g class="banner-man-bottle" transform="translate(79 70)">
+     <path d="M57 59q6 2 9 7l5 2"/>
+     <g class="banner-man-bottle" transform="translate(74 68)">
       <path d="M-4 0h8v6q0 3 4 7v32q0 4-4 4h-8q-4 0-4-4V13q4-4 4-7z" fill="#080808"/>
       <path d="M-4 0h8M-4 5h8M-8 18h16M-8 39h16" stroke-width="1.2"/>
       <rect x="-7" y="21" width="14" height="14" rx="1" fill="#111" stroke-width="1"/>
