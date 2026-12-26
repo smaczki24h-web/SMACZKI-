@@ -4548,3 +4548,7 @@ body:has(.next-publication) .next-publication>*{
 .next-banner-man{
  transform:translateX(45mm)!important;
 }
+
+
+/* Usunięcie kreskowego mężczyzny z paska następnego Smaczka. */
+.next-banner-man{display:none!important;}
