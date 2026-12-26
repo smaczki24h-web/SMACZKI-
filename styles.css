@@ -4480,3 +4480,13 @@ body:has(.next-publication) .next-publication>*{
 .banner-man-leg-b{transform-origin:40px 77px!important;}
 .banner-man-drink-arm{transform-origin:40px 49px!important;}
 .banner-man-bottle{transform-origin:0% 50%!important;}
+
+
+/* Animowana postać ma być nad nagłówkiem strony — głowa nie może być przez niego przycinana. */
+.next-publication{
+ position:relative!important;
+ z-index:3!important;
+}
+.next-banner-man{
+ z-index:999!important;
+}
