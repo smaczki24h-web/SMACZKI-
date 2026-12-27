@@ -1,6 +1,18 @@
 package pl.smaczki24h.app;
 
 import android.app.Activity;
+import android.os.Build;
+import android.Manifest;
+import android.content.pm.PackageManager;
+import androidx.core.app.ActivityCompat;
+import androidx.work.Constraints;
+import androidx.work.ExistingPeriodicWorkPolicy;
+import androidx.work.ExistingWorkPolicy;
+import androidx.work.NetworkType;
+import androidx.work.OneTimeWorkRequest;
+import androidx.work.PeriodicWorkRequest;
+import androidx.work.WorkManager;
+import java.util.concurrent.TimeUnit;
 import android.app.DownloadManager;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
@@ -29,6 +41,11 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        PublicationNotifications.createChannel(this);
+        if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.POST_NOTIFICATIONS}, 7101);
+        }
+        schedulePublicationSync();
         // Nie rysuj WebView pod paskiem stanu ani paskiem nawigacji.
         // Dzięki temu nagłówek strony nie jest obcinany na telefonach i tabletach.
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_VISIBLE);
@@ -130,6 +147,15 @@ public class MainActivity extends Activity {
 
         if (savedInstanceState != null) webView.restoreState(savedInstanceState);
         else webView.loadUrl(HOME);
+    }
+
+    private void schedulePublicationSync() {
+        Constraints constraints = new Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build();
+        OneTimeWorkRequest firstSync = new OneTimeWorkRequest.Builder(PublicationScheduleWorker.class).setConstraints(constraints).build();
+        WorkManager.getInstance(this).enqueueUniqueWork("smaczki-publication-first-sync", ExistingWorkPolicy.REPLACE, firstSync);
+        PeriodicWorkRequest periodic = new PeriodicWorkRequest.Builder(PublicationScheduleWorker.class, 15, TimeUnit.MINUTES)
+                .setConstraints(constraints).build();
+        WorkManager.getInstance(this).enqueueUniquePeriodicWork("smaczki-publication-sync", ExistingPeriodicWorkPolicy.UPDATE, periodic);
     }
 
     private boolean routeUrl(Uri uri) {
