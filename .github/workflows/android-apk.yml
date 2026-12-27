@@ -26,6 +26,13 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+      - name: Download website logo and generate Android launcher icons
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-pil
+          mkdir -p android/app/src/main/res/mipmap-mdpi android/app/src/main/res/mipmap-hdpi android/app/src/main/res/mipmap-xhdpi android/app/src/main/res/mipmap-xxhdpi android/app/src/main/res/mipmap-xxxhdpi android/app/src/main/res/mipmap-anydpi-v26
+          curl -L --fail --silent --show-error https://raw.githubusercontent.com/smaczki24h-web/SMACZKI-/main/logo-smaczki.jpg -o /tmp/logo-smaczki.jpg
+          python3 -c "from PIL import Image; from pathlib import Path; src=Image.open('/tmp/logo-smaczki.jpg').convert('RGB'); root=Path('android/app/src/main/res'); sizes=[('mipmap-mdpi',48),('mipmap-hdpi',72),('mipmap-xhdpi',96),('mipmap-xxhdpi',144),('mipmap-xxxhdpi',192)]; exec('for folder,size in sizes:\\n canvas=Image.new(\'RGB\',(size,size),(0,0,0)); logo=src.copy(); logo.thumbnail((int(size*.88),int(size*.88)),Image.Resampling.LANCZOS); canvas.paste(logo,((size-logo.width)//2,(size-logo.height)//2)); canvas.save(root/folder/\'ic_launcher.png\',optimize=True)'); size=432; canvas=Image.new('RGBA',(size,size),(0,0,0,0)); logo=src.copy(); logo.thumbnail((int(size*.62),int(size*.62)),Image.Resampling.LANCZOS); canvas.paste(logo.convert('RGBA'),((size-logo.width)//2,(size-logo.height)//2)); canvas.save(root/'mipmap-xxxhdpi'/'ic_launcher_foreground.png',optimize=True)"
       - name: Build APK
         working-directory: android
         run: gradle assembleDebug
