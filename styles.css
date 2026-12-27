@@ -4607,3 +4607,30 @@ header.masthead::after {
   content: none !important;
   display: none !important;
 }
+
+
+/* Usunięcie widocznej ramki/pola wokół logo.
+   Logo pozostaje w oryginalnym rozmiarze i bez zmian graficznych;
+   wyłączamy obramowanie, zaokrąglenie, marginesowe pole i cień
+   kontenera oraz zaokrąglenie/wycinanie samego JPG. */
+html body:has(.next-publication):not(.age-confirmed) > .masthead > .logo{
+  padding:0!important;
+  border:0!important;
+  outline:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  overflow:visible!important;
+  background:#000000!important;
+  background-image:none!important;
+}
+html body:has(.next-publication):not(.age-confirmed) > .masthead > .logo img{
+  border:0!important;
+  outline:0!important;
+  border-radius:0!important;
+  clip-path:none!important;
+  box-shadow:none!important;
+  background:#000000!important;
+  background-color:#000000!important;
+  mix-blend-mode:normal!important;
+  filter:none!important;
+}
