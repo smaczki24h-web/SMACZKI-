@@ -4559,3 +4559,34 @@ body:has(.next-publication)>main:after{
   opacity:0!important;
   box-shadow:none!important;
 }
+
+
+/* Ostateczne usunięcie własnego poświatowego tła i maski logo.
+   Plik logo ma czarne tło — wyświetlamy go bez mieszania i filtrów,
+   na identycznej czerni jak reszta strony. */
+html body:has(.next-publication) .masthead .logo{
+  background:#000000!important;
+  background-color:#000000!important;
+  background-image:none!important;
+  -webkit-mask-image:none!important;
+  mask-image:none!important;
+  filter:none!important;
+  box-shadow:none!important;
+}
+html body:has(.next-publication) .masthead .logo img{
+  background:#000000!important;
+  background-color:#000000!important;
+  background-image:none!important;
+  mix-blend-mode:normal!important;
+  filter:none!important;
+  opacity:1!important;
+}
+html body:has(.next-publication) .masthead,
+html body:has(.next-publication) .masthead .tagline,
+html body:has(.next-publication) .masthead .tagline-first,
+html body:has(.next-publication) .masthead .tagline-memory{
+  background:#000000!important;
+  background-color:#000000!important;
+  background-image:none!important;
+  box-shadow:none!important;
+}
