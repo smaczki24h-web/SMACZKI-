@@ -4531,3 +4531,31 @@ body:has(.next-publication) > .masthead .tagline-memory {
   box-shadow: none !important;
   outline: 0 !important;
 }
+
+
+/* Ostateczne dopasowanie tła strony do czystej czerni (#000) pliku logo.
+   Nadpisuje wcześniejsze warstwy #050505 i półprzezroczyste gradienty. */
+:root{--bg:#000000!important;}
+html,html body,body:has(.next-publication),
+body:has(.next-publication)> .masthead,
+body:has(.next-publication)>main,
+body:has(.next-publication)>main>.next-publication,
+body:has(.next-publication)>main>.gallery-section,
+body:has(.next-publication)>main>.next-publication .age-entry-wrap,
+body:has(.next-publication)>main>.next-publication footer,
+body:has(.next-publication)>.space-dust{
+  background:#000000!important;
+  background-color:#000000!important;
+  background-image:none!important;
+}
+html,body{min-height:100%;}
+body:before,body:after,
+body:has(.next-publication)>.masthead:before,
+body:has(.next-publication)>.masthead:after,
+body:has(.next-publication)>main:before,
+body:has(.next-publication)>main:after{
+  background:none!important;
+  background-image:none!important;
+  opacity:0!important;
+  box-shadow:none!important;
+}
