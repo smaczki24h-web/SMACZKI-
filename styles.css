@@ -4634,3 +4634,30 @@ html body:has(.next-publication):not(.age-confirmed) > .masthead > .logo img{
   mix-blend-mode:normal!important;
   filter:none!important;
 }
+
+
+/* Ostatnie zlanie krawędzi grafiki logo z tłem strony.
+   Delikatna maska radialna wygasza wyłącznie skrajne piksele obrazu,
+   które w pliku JPG mają odcień inny niż czyste #000. */
+html body:has(.next-publication):not(.age-confirmed) > .masthead > .logo img{
+  -webkit-mask-image:radial-gradient(
+    ellipse 91% 91% at 50% 50%,
+    #000 83%,
+    rgba(0,0,0,.98) 88%,
+    rgba(0,0,0,.82) 93%,
+    rgba(0,0,0,.38) 97%,
+    transparent 100%
+  )!important;
+  mask-image:radial-gradient(
+    ellipse 91% 91% at 50% 50%,
+    #000 83%,
+    rgba(0,0,0,.98) 88%,
+    rgba(0,0,0,.82) 93%,
+    rgba(0,0,0,.38) 97%,
+    transparent 100%
+  )!important;
+  -webkit-mask-repeat:no-repeat!important;
+  mask-repeat:no-repeat!important;
+  -webkit-mask-size:100% 100%!important;
+  mask-size:100% 100%!important;
+}
