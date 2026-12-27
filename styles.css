@@ -4661,3 +4661,27 @@ html body:has(.next-publication):not(.age-confirmed) > .masthead > .logo img{
   -webkit-mask-size:100% 100%!important;
   mask-size:100% 100%!important;
 }
+
+
+/* Korekta źródła obrysu: logo jest JPG z prawie-czarnym tłem.
+   Tryb LIGHTEN usuwa ciemne tło JPG względem czystej czerni strony,
+   zamiast wyświetlać prostokątny/zaokrąglony obszar obrazu. */
+html body:has(.next-publication):not(.age-confirmed) > .masthead > .logo{
+  background:#000!important;
+  background-color:#000!important;
+  border:0!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+  padding:0!important;
+}
+html body:has(.next-publication):not(.age-confirmed) > .masthead > .logo img{
+  background:#000!important;
+  background-color:#000!important;
+  mix-blend-mode:lighten!important;
+  opacity:1!important;
+  filter:none!important;
+  -webkit-mask-image:none!important;
+  mask-image:none!important;
+  border-radius:0!important;
+  clip-path:none!important;
+}
