@@ -64,6 +64,31 @@ public class MainActivity extends Activity {
             public boolean shouldOverrideUrlLoading(WebView view, String url) {
                 return routeUrl(Uri.parse(url));
             }
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                super.onPageFinished(view, url);
+                // Dopasuj ekran zapowiedzi do rzeczywistej wysokości urządzenia.
+                // Skalowanie obejmuje cały panel, zachowuje proporcje i centruje go.
+                String fitScript = "(function(){"
+                    + "if(window.__smaczkiFitInstalled)return;window.__smaczkiFitInstalled=true;"
+                    + "function fit(){var el=document.querySelector('.next-publication');if(!el)return;"
+                    + "el.style.transform='none';el.style.transformOrigin='top center';"
+                    + "el.style.marginBottom='0px';el.style.minHeight='0';"
+                    + "var h=Math.max(el.scrollHeight,el.getBoundingClientRect().height);"
+                    + "var vh=document.documentElement.clientHeight||window.innerHeight;"
+                    + "if(!h||!vh)return;var scale=Math.min(1,(vh-8)/h);"
+                    + "el.style.transform='scale('+scale+')';"
+                    + "el.style.marginBottom=(-h*(1-scale))+'px';"
+                    + "el.style.width='100%';el.style.position='relative';"
+                    + "}"
+                    + "fit();window.addEventListener('resize',fit);"
+                    + "if(window.ResizeObserver){var ro=new ResizeObserver(fit);"
+                    + "var target=document.querySelector('.next-publication');if(target)ro.observe(target);}"
+                    + "if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);"
+                    + "setTimeout(fit,500);setTimeout(fit,1500);"
+                    + "})();";
+                view.evaluateJavascript(fitScript, null);
+            }
         });
 
         webView.setWebChromeClient(new WebChromeClient() {
