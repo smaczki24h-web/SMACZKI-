@@ -4492,3 +4492,42 @@ html body .smaczki-animation-lane{
   display:none!important;
   visibility:hidden!important;
 }
+
+ 
+/* Jednolite, głębokie tło całej strony — dopasowane do czerni wokół logo. */
+html,
+body,
+body:has(.next-publication),
+body:has(.next-publication) > .masthead,
+body:has(.next-publication) main,
+body:has(.next-publication) .next-publication,
+body:has(.next-publication) .gallery-section,
+body:has(.next-publication) footer {
+  background: #050505 !important;
+  background-color: #050505 !important;
+  background-image: none !important;
+}
+
+/* Usuń rozjaśniające poświaty i wzór kropek z tła, pozostawiając logo bez zmian. */
+body:before {
+  opacity: 0 !important;
+  background: none !important;
+  background-image: none !important;
+}
+body:has(.next-publication) > .masthead:before,
+body:has(.next-publication) > .masthead:after {
+  content: none !important;
+  display: none !important;
+}
+
+/* Hasło „OBRAZY, KTÓRE ZOSTAJĄ W PAMIĘCI” i jego otoczenie bez jaśniejszej ramki/pola. */
+body:has(.next-publication) > .masthead .tagline,
+body:has(.next-publication) > .masthead .tagline-first,
+body:has(.next-publication) > .masthead .tagline-memory {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+}
