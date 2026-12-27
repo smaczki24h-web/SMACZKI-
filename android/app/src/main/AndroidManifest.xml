@@ -5,6 +5,7 @@
     <application
         android:allowBackup="false"
         android:label="Smaczki24h"
+        android:icon="@mipmap/ic_launcher"
         android:theme="@android:style/Theme.Material.Light.NoActionBar"
         android:usesCleartextTraffic="false"
         android:supportsRtl="true">
