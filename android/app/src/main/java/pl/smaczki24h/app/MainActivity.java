@@ -31,6 +31,8 @@ public class MainActivity extends Activity {
         getWindow().getDecorView().setSystemUiVisibility(
                 View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN);
         webView = new WebView(this);
+        // Delikatnie zmniejsz widok strony, zachowując jej responsywny układ.
+        webView.setInitialScale(92);
         setContentView(webView);
 
         WebSettings settings = webView.getSettings();
