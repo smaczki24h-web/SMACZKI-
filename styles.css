@@ -4590,3 +4590,20 @@ html body:has(.next-publication) .masthead .tagline-memory{
   background-image:none!important;
   box-shadow:none!important;
 }
+
+
+/* Korekta na podstawie zrzutu ekranu: logo jest czarne (#000),
+   natomiast odsłonięty obszar nagłówka miał nadal #050505.
+   Ustawiamy jednolitą czerń bez selektorów zależnych od struktury strony. */
+html, body, body > header.masthead, header.masthead,
+header.masthead .tagline, header.masthead .tagline-first,
+header.masthead .tagline-memory {
+  background: #000000 !important;
+  background-color: #000000 !important;
+  background-image: none !important;
+}
+header.masthead::before,
+header.masthead::after {
+  content: none !important;
+  display: none !important;
+}
