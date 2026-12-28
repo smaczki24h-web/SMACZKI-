@@ -1,6 +1,7 @@
 package pl.smaczki24h.app;
 
 import android.app.Activity;
+import android.view.WindowManager;
 import android.os.Build;
 import android.Manifest;
 import android.content.pm.PackageManager;
@@ -41,6 +42,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
         PublicationNotifications.createChannel(this);
         if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
             ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.POST_NOTIFICATIONS}, 7101);
@@ -53,6 +55,8 @@ public class MainActivity extends Activity {
         getWindow().setNavigationBarColor(Color.BLACK);
         webView = new WebView(this);
         webView.setBackgroundColor(Color.BLACK);
+        webView.setLongClickable(false);
+        webView.setOnLongClickListener(v -> true);
         setContentView(webView);
 
         WebSettings settings = webView.getSettings();
