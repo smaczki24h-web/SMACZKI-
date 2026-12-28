@@ -98,6 +98,7 @@ public class MainActivity extends Activity {
                 super.onPageFinished(view, url);
                 // Dopasuj ekran zapowiedzi do rzeczywistej wysokości urządzenia.
                 // Skalowanie obejmuje cały panel, zachowuje proporcje i centruje go.
+                view.evaluateJavascript("document.documentElement.style.userSelect='none';document.documentElement.style.webkitUserSelect='none';document.addEventListener('contextmenu',function(e){e.preventDefault();},true);['copy','cut','paste','selectstart'].forEach(function(n){document.addEventListener(n,function(e){e.preventDefault();},true);});", null);
                 String fitScript = "(function(){"
                     + "if(window.__smaczkiFitInstalled)return;window.__smaczkiFitInstalled=true;"
                     + "function fit(){var el=document.querySelector('.next-publication');if(!el)return;"
