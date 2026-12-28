@@ -1,6 +1,12 @@
 package pl.smaczki24h.app;
 
 import android.app.Activity;
+import android.app.AlertDialog;
+import org.json.JSONObject;
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.net.HttpURLConnection;
+import java.net.URL;
 import android.view.WindowManager;
 import android.os.Build;
 import android.Manifest;
@@ -35,6 +41,8 @@ import android.widget.Toast;
 public class MainActivity extends Activity {
     private static final String HOME = "https://smaczki24h-web.github.io/SMACZKI-/";
     private static final String SITE_HOST = "smaczki24h-web.github.io";
+    private static final String UPDATE_CONFIG = "https://raw.githubusercontent.com/smaczki24h-web/SMACZKI-/main/android-update.json";
+    private static final String UPDATE_PAGE = "https://github.com/smaczki24h-web/SMACZKI-/releases/latest";
     private WebView webView;
     private ValueCallback<Uri[]> fileChooserCallback;
     private static final int FILE_CHOOSER_REQUEST = 4102;
@@ -151,6 +159,44 @@ public class MainActivity extends Activity {
 
         if (savedInstanceState != null) webView.restoreState(savedInstanceState);
         else webView.loadUrl(HOME);
+        checkForMandatoryUpdate();
+    }
+
+
+    private void checkForMandatoryUpdate() {
+        new Thread(() -> {
+            HttpURLConnection connection = null;
+            try {
+                connection = (HttpURLConnection) new URL(UPDATE_CONFIG).openConnection();
+                connection.setConnectTimeout(7000);
+                connection.setReadTimeout(7000);
+                connection.setUseCaches(false);
+                StringBuilder data = new StringBuilder();
+                try (BufferedReader reader = new BufferedReader(new InputStreamReader(connection.getInputStream(), "UTF-8"))) {
+                    String line;
+                    while ((line = reader.readLine()) != null) data.append(line);
+                }
+                JSONObject config = new JSONObject(data.toString());
+                int required = config.optInt("minimumVersionCode", 1);
+                int installed = getPackageManager().getPackageInfo(getPackageName(), 0).versionCode;
+                String url = config.optString("downloadUrl", UPDATE_PAGE);
+                if (installed < required) runOnUiThread(() -> {
+                    if (isFinishing() || isDestroyed()) return;
+                    new AlertDialog.Builder(this)
+                        .setTitle("Wymagana aktualizacja Smaczki24h")
+                        .setMessage("Dostępna jest nowsza wersja aplikacji. Zaktualizuj ją, aby dalej korzystać ze Smaczków.")
+                        .setCancelable(false)
+                        .setPositiveButton("AKTUALIZUJ", (dialog, which) -> {
+                            try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))); }
+                            catch (ActivityNotFoundException ignored) { }
+                            finish();
+                        }).show();
+                });
+            } catch (Exception ignored) {
+            } finally {
+                if (connection != null) connection.disconnect();
+            }
+        }).start();
     }
 
     private void schedulePublicationSync() {
