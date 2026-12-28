@@ -11,9 +11,9 @@
     <span class="age-entry-click">KLIK</span>
   </button>
   <span class="age-entry-hint">Dotknij KLIK, aby przewrócić stronę i otworzyć galerię</span>
-<footer style="border-top:1px solid var(--line);padding:26px 7vw;display:flex;justify-content:center;align-items:center;color:#fff;font-family:'Special Elite',monospace;font-size:15px;letter-spacing:.04em;text-align:center"><span>©<span id="copyright-year">2026</span></span></footer>
+<footer style="border-top:1px solid var(--line);padding:26px 7vw;display:flex;justify-content:center;align-items:center;color:#fff;font-family:'Special Elite',monospace;font-size:15px;letter-spacing:.04em;text-align:center"><span id="footer-date">®28.12.2026</span></footer>
 </div>
 </section>
 <section class="gallery-section" id="galeria"><span class="eyebrow">KOLEKCJA</span><h2>GALERIA</h2><div class="gallery" id="gallery"><div class="empty-state">Pierwsze Smaczki pojawią się tutaj już wkrótce.</div></div></section></main>
-<script>document.getElementById('copyright-year').textContent = String(new Date().getFullYear());</script>
+<script>(function(){var el=document.getElementById('footer-date');function updateDate(){var n=new Date();el.textContent='®'+String(n.getDate()).padStart(2,'0')+'.'+String(n.getMonth()+1).padStart(2,'0')+'.'+n.getFullYear();var next=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1,0,0,1);setTimeout(updateDate,Math.max(1000,next.getTime()-Date.now()));}updateDate();})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="app.js?v=20261226-thumbnail-always-88"></script><script src="ciekawostki.js?v=20261208-1"></script><script src="protection.js?v=20261213-4"></script></body></html>
