@@ -15,23 +15,149 @@ import androidx.work.WorkerParameters
 import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
+import java.text.SimpleDateFormat
+import java.util.Locale
+import java.util.TimeZone
 
 class UpdateCheckWorker(context: Context, params: WorkerParameters) : Worker(context, params) {
     override fun doWork(): Result {
-        val latest = fetchLatestRelease() ?: return Result.retry()
-        val installed = applicationContext.packageManager
-            .getPackageInfo(applicationContext.packageName, 0).versionName ?: "1.0.0-debug"
-        if (latest.buildNumber <= installedBuildNumber(installed)) return Result.success()
+        val galleryChecked = checkForNewArtwork()
+        checkForAppUpdate()
+        return if (galleryChecked) Result.success() else Result.retry()
+    }
 
-        val prefs = applicationContext.getSharedPreferences("smaczki_updates", Context.MODE_PRIVATE)
-        if (prefs.getString("notified_version", "") == latest.tag) return Result.success()
+    /**
+     * Sprawdza wyłącznie gallery.json. Nie odczytuje archive/index.json,
+     * dlatego dodanie lub przeglądanie archiwum nie może wysłać powiadomienia.
+     */
+    private fun checkForNewArtwork(): Boolean {
+        var connection: HttpURLConnection? = null
+        return try {
+            connection = (URL(GALLERY_URL).openConnection() as HttpURLConnection).apply {
+                requestMethod = "GET"
+                connectTimeout = 10000
+                readTimeout = 10000
+                setRequestProperty("Cache-Control", "no-cache")
+                setRequestProperty("User-Agent", "SMACZKI-Android")
+            }
+            if (connection.responseCode != HttpURLConnection.HTTP_OK) return false
+            val json = JSONObject(connection.inputStream.bufferedReader().use { it.readText() })
+            val artworks = json.optJSONArray("artworks") ?: return true
+            val now = System.currentTimeMillis()
+            var latestId: String? = null
+            var latestTitle = "NOWY SMACZEK!"
+            var latestPublishAt = Long.MIN_VALUE
 
+            for (i in 0 until artworks.length()) {
+                val artwork = artworks.optJSONObject(i) ?: continue
+                val id = artwork.optString("id").takeIf { it.isNotBlank() } ?: continue
+                val publishAt = parsePublishDate(artwork.optString("publish_at"))
+                if (publishAt <= now && publishAt > latestPublishAt) {
+                    latestPublishAt = publishAt
+                    latestId = id
+                    latestTitle = artwork.optString("title").ifBlank { "NOWY SMACZEK!" }
+                }
+            }
+
+            val id = latestId ?: return true
+            val prefs = applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+            val previousId = prefs.getString(KEY_LAST_ARTWORK_ID, null)
+            val previousPublishAt = prefs.getLong(KEY_LAST_ARTWORK_PUBLISH_AT, Long.MIN_VALUE)
+
+            // Pierwsze uruchomienie zapisuje bieżący obraz jako punkt odniesienia,
+            // aby nie wysyłać fałszywego powiadomienia o starej publikacji.
+            if (previousId == null) {
+                prefs.edit()
+                    .putString(KEY_LAST_ARTWORK_ID, id)
+                    .putLong(KEY_LAST_ARTWORK_PUBLISH_AT, latestPublishAt)
+                    .apply()
+                return true
+            }
+
+            if (id != previousId && latestPublishAt > previousPublishAt) {
+                showNewArtworkNotification(latestTitle, id)
+            }
+
+            if (id != previousId || latestPublishAt != previousPublishAt) {
+                prefs.edit()
+                    .putString(KEY_LAST_ARTWORK_ID, id)
+                    .putLong(KEY_LAST_ARTWORK_PUBLISH_AT, latestPublishAt)
+                    .apply()
+            }
+            true
+        } catch (_: Exception) {
+            false
+        } finally {
+            connection?.disconnect()
+        }
+    }
+
+    private fun parsePublishDate(value: String): Long {
+        val formats = listOf("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", "yyyy-MM-dd'T'HH:mm:ss'Z'")
+        for (format in formats) {
+            try {
+                val parser = SimpleDateFormat(format, Locale.US).apply {
+                    timeZone = TimeZone.getTimeZone("UTC")
+                    isLenient = false
+                }
+                val parsed = parser.parse(value)
+                if (parsed != null) return parsed.time
+            } catch (_: Exception) {
+            }
+        }
+        return Long.MIN_VALUE
+    }
+
+    private fun showNewArtworkNotification(title: String, artworkId: String) {
         if (Build.VERSION.SDK_INT >= 33 &&
             applicationContext.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
-        ) return Result.success()
+        ) return
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val channel = NotificationChannel(CHANNEL_ID, "Aktualizacje SMACZKÓW", NotificationManager.IMPORTANCE_DEFAULT)
+            val channel = NotificationChannel(
+                ARTWORK_CHANNEL_ID,
+                "Nowe SMACZKI",
+                NotificationManager.IMPORTANCE_HIGH
+            ).apply {
+                description = "Powiadomienia o opublikowaniu nowego obrazu w galerii SMACZKI"
+            }
+            applicationContext.getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
+        }
+
+        val launchIntent = Intent(applicationContext, MainActivity::class.java).apply {
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+            putExtra("published_artwork_id", artworkId)
+        }
+        val pendingIntent = PendingIntent.getActivity(
+            applicationContext, 7202, launchIntent,
+            PendingIntent.FLAG_UPDATE_CURRENT or if (Build.VERSION.SDK_INT >= 23) PendingIntent.FLAG_IMMUTABLE else 0
+        )
+        val notification = NotificationCompat.Builder(applicationContext, ARTWORK_CHANNEL_ID)
+            .setSmallIcon(R.mipmap.ic_launcher)
+            .setContentTitle("NOWY SMACZEK!")
+            .setContentText("Nowy obraz został opublikowany w galerii. Dotknij, aby go zobaczyć.")
+            .setStyle(NotificationCompat.BigTextStyle().bigText("Opublikowano: $title. Nowy obraz jest już dostępny w galerii SMACZKÓW."))
+            .setContentIntent(pendingIntent)
+            .setAutoCancel(true)
+            .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .build()
+        NotificationManagerCompat.from(applicationContext).notify(ARTWORK_NOTIFICATION_ID, notification)
+    }
+
+    private fun checkForAppUpdate() {
+        val latest = fetchLatestRelease() ?: return
+        val installed = applicationContext.packageManager
+            .getPackageInfo(applicationContext.packageName, 0).versionName ?: "1.0.0-debug"
+        if (latest.buildNumber <= installedBuildNumber(installed)) return
+
+        val prefs = applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        if (prefs.getString(KEY_NOTIFIED_VERSION, "") == latest.tag) return
+        if (Build.VERSION.SDK_INT >= 33 &&
+            applicationContext.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+        ) return
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val channel = NotificationChannel(UPDATE_CHANNEL_ID, "Aktualizacje SMACZKÓW", NotificationManager.IMPORTANCE_DEFAULT)
             applicationContext.getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
         }
 
@@ -42,7 +168,7 @@ class UpdateCheckWorker(context: Context, params: WorkerParameters) : Worker(con
             applicationContext, 7201, launchIntent,
             PendingIntent.FLAG_UPDATE_CURRENT or if (Build.VERSION.SDK_INT >= 23) PendingIntent.FLAG_IMMUTABLE else 0
         )
-        val notification = NotificationCompat.Builder(applicationContext, CHANNEL_ID)
+        val notification = NotificationCompat.Builder(applicationContext, UPDATE_CHANNEL_ID)
             .setSmallIcon(R.mipmap.ic_launcher)
             .setContentTitle("Nowa wersja SMACZKÓW")
             .setContentText("Dostępna jest aktualizacja aplikacji. Dotknij, aby ją pobrać.")
@@ -51,9 +177,8 @@ class UpdateCheckWorker(context: Context, params: WorkerParameters) : Worker(con
             .setAutoCancel(true)
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
             .build()
-        NotificationManagerCompat.from(applicationContext).notify(NOTIFICATION_ID, notification)
-        prefs.edit().putString("notified_version", latest.tag).apply()
-        return Result.success()
+        NotificationManagerCompat.from(applicationContext).notify(UPDATE_NOTIFICATION_ID, notification)
+        prefs.edit().putString(KEY_NOTIFIED_VERSION, latest.tag).apply()
     }
 
     private fun fetchLatestRelease(): ReleaseInfo? {
@@ -76,7 +201,7 @@ class UpdateCheckWorker(context: Context, params: WorkerParameters) : Worker(con
                 val asset = assets.getJSONObject(i)
                 if (asset.optString("name") == "SMACZKI-debug.apk") {
                     val apkUrl = asset.optString("browser_download_url")
-                    if (apkUrl.startsWith("https://")) return ReleaseInfo(tag, "1.0.$buildNumber-debug", buildNumber, apkUrl)
+                    if (apkUrl.startsWith("https://")) return ReleaseInfo(tag, "1.0.${buildNumber}-debug", buildNumber, apkUrl)
                 }
             }
             null
@@ -95,8 +220,15 @@ class UpdateCheckWorker(context: Context, params: WorkerParameters) : Worker(con
     data class ReleaseInfo(val tag: String, val version: String, val buildNumber: Int, val apkUrl: String)
 
     companion object {
+        private const val GALLERY_URL = "https://raw.githubusercontent.com/smaczki24h-web/SMACZKI-/main/gallery.json"
         private const val RELEASE_API = "https://api.github.com/repos/smaczki24h-web/SMACZKI-/releases/latest"
-        private const val CHANNEL_ID = "smaczki_updates"
-        private const val NOTIFICATION_ID = 7201
+        private const val PREFS_NAME = "smaczki_updates"
+        private const val KEY_LAST_ARTWORK_ID = "last_seen_gallery_artwork_id"
+        private const val KEY_LAST_ARTWORK_PUBLISH_AT = "last_seen_gallery_artwork_publish_at"
+        private const val KEY_NOTIFIED_VERSION = "notified_version"
+        private const val UPDATE_CHANNEL_ID = "smaczki_updates"
+        private const val ARTWORK_CHANNEL_ID = "smaczki_new_artwork"
+        private const val UPDATE_NOTIFICATION_ID = 7201
+        private const val ARTWORK_NOTIFICATION_ID = 7202
     }
 }
