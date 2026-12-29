@@ -26,7 +26,14 @@ html.smaczki-installed-app #smaczki-mobile-app-gate{display:none!important}
 #smaczki-mobile-app-gate .gate-help{display:none;margin-top:18px;font-size:14px;color:#ddd}
 #smaczki-mobile-app-gate .gate-help.is-visible{display:block}
 #smaczki-mobile-app-gate .gate-note{margin-top:16px;color:#aaa;font-size:12px}
-</style><script>(function(){try{if(window.matchMedia("(display-mode: standalone)").matches||window.matchMedia("(display-mode: fullscreen)").matches||window.navigator.standalone===true||/SMACZKI-Android/i.test(navigator.userAgent))document.documentElement.classList.add("smaczki-installed-app");}catch(e){}})();</script></head>
+</style><script>(function(){try{if(window.matchMedia("(display-mode: standalone)").matches||window.matchMedia("(display-mode: fullscreen)").matches||window.navigator.standalone===true||/SMACZKI-Android/i.test(navigator.userAgent))document.documentElement.classList.add("smaczki-installed-app");}catch(e){}})();</script>
+<style>
+.smaczki-footer{position:relative;box-sizing:border-box;border-top:1px solid var(--line);min-height:70px;padding:26px 7vw;color:#fff;font-family:'Special Elite',monospace;font-size:15px;letter-spacing:.04em;text-align:center;white-space:nowrap}
+.smaczki-footer #footer-brand{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.smaczki-footer #footer-date{position:absolute;left:calc(50% + 78px);top:50%;transform:translateY(-50%);font:inherit}
+@media(max-width:420px){.smaczki-footer{font-size:clamp(11px,3.6vw,14px);padding-left:3vw;padding-right:3vw}.smaczki-footer #footer-date{left:calc(50% + 66px)}}
+</style>
+</head>
 <body>
 <div id="smaczki-mobile-app-gate" role="dialog" aria-modal="true" aria-labelledby="smaczki-gate-title">
  <div class="gate-card">
@@ -89,11 +96,11 @@ html.smaczki-installed-app #smaczki-mobile-app-gate{display:none!important}
     <span class="age-entry-click">KLIK</span>
   </button>
   <span class="age-entry-hint">Dotknij KLIK, aby przewrócić stronę i otworzyć galerię</span>
-<footer style="border-top:1px solid var(--line);padding:26px 7vw;display:flex;justify-content:center;align-items:center;color:#fff;font-family:'Special Elite',monospace;font-size:15px;letter-spacing:.04em;text-align:center"><span id="footer-date">®28.12.2026</span></footer>
+<footer class="smaczki-footer"><span id="footer-brand">®SMACZKI 2026</span><span id="footer-date">29.12.2026</span></footer>
 </div>
 </section>
 <section class="gallery-section" id="galeria"><span class="eyebrow">KOLEKCJA</span><h2>GALERIA</h2><div class="gallery" id="gallery"><div class="empty-state">Pierwsze Smaczki pojawią się tutaj już wkrótce.</div></div></section></main>
-<script>(function(){var el=document.getElementById('footer-date');function updateDate(){var n=new Date();el.textContent='®'+String(n.getDate()).padStart(2,'0')+'.'+String(n.getMonth()+1).padStart(2,'0')+'.'+n.getFullYear();var next=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1,0,0,1);setTimeout(updateDate,Math.max(1000,next.getTime()-Date.now()));}updateDate();})();</script>
+<script>(function(){var brand=document.getElementById("footer-brand");var date=document.getElementById("footer-date");function updateFooter(){var now=new Date();var pad=function(v){return String(v).padStart(2,"0");};brand.textContent="®SMACZKI "+now.getFullYear();date.textContent=pad(now.getDate())+"."+pad(now.getMonth()+1)+"."+now.getFullYear();var next=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1,0,0,0,20);window.setTimeout(updateFooter,Math.max(250,next.getTime()-Date.now()));}updateFooter();})();</script>
 <script>
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
   window.addEventListener("load", () => {
