@@ -74,7 +74,8 @@ class UpdateCheckWorker(context: Context, params: WorkerParameters) : Worker(con
             }
             if (connection.responseCode != HttpURLConnection.HTTP_OK) return null
             val json = JSONObject(connection.inputStream.bufferedReader().use { it.readText() })
-            val version = Regex("""(\\d+\\.\\d+\\.\\d+)""").find(json.optString("tag_name"))?.value ?: return null
+            val tag = json.optString("tag_name")
+            val version = tag.substringAfterLast("v").takeIf { value -> value.split(".").size == 3 && value.split(".").all { it.toIntOrNull() != null } } ?: return null
             val assets = json.optJSONArray("assets") ?: return null
             for (i in 0 until assets.length()) {
                 val asset = assets.getJSONObject(i)
