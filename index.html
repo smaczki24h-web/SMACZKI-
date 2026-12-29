@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SMACZKI"><meta name="mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="./logo-smaczki.jpg"><link rel="manifest" href="./manifest.webmanifest"><meta name="description" content="SMACZKI — galeria obrazów."><title>SMACZKI — galeria</title><style>html,body{background:#000!important;background-color:#000!important;color:#fff}</style><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Special+Elite&family=Metal+Mania&family=Lilita+One&family=Knewave&family=New+Rocker&family=Special+Elite&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css?v=20261227-logo-jpg-dark-edge-fix"><style>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SMACZKI"><meta name="mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" sizes="180x180" type="image/jpeg" href="./logo-smaczki.jpg?v=20261229-ios-icon"><link rel="manifest" href="./manifest.webmanifest"><meta name="description" content="SMACZKI — galeria obrazów."><title>SMACZKI — galeria</title><style>html,body{background:#000!important;background-color:#000!important;color:#fff}</style><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Special+Elite&family=Metal+Mania&family=Lilita+One&family=Knewave&family=New+Rocker&family=Special+Elite&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css?v=20261227-logo-jpg-dark-edge-fix"><style>
 #smaczki-start-screen{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:#000;opacity:1;visibility:visible;transition:opacity .45s ease,visibility .45s ease}
 #smaczki-start-screen img{display:block;width:min(88vw,520px);height:auto;object-fit:contain;background:#000}
 #smaczki-start-screen span{position:absolute;bottom:max(34px,env(safe-area-inset-bottom));left:0;right:0;color:#fff;text-align:center;font:600 19px 'DM Sans',sans-serif;letter-spacing:.38em}
@@ -90,6 +90,14 @@ html.smaczki-installed-app #smaczki-mobile-app-gate{display:none!important}
 </section>
 <section class="gallery-section" id="galeria"><span class="eyebrow">KOLEKCJA</span><h2>GALERIA</h2><div class="gallery" id="gallery"><div class="empty-state">Pierwsze Smaczki pojawią się tutaj już wkrótce.</div></div></section></main>
 <script>(function(){var el=document.getElementById('footer-date');function updateDate(){var n=new Date();el.textContent='®'+String(n.getDate()).padStart(2,'0')+'.'+String(n.getMonth()+1).padStart(2,'0')+'.'+n.getFullYear();var next=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1,0,0,1);setTimeout(updateDate,Math.max(1000,next.getTime()-Date.now()));}updateDate();})();</script>
+<script>
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js", { scope: "./" })
+      .catch(error => console.warn("Nie udało się uruchomić trybu aplikacji SMACZKI:", error));
+  }, { once: true });
+}
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="app.js?v=20261226-thumbnail-always-88"></script><script src="ciekawostki.js?v=20261208-1"></script><script src="protection.js?v=20261213-4"></script><script>
 (function(){
  const screen=document.getElementById("smaczki-start-screen");
