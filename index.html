@@ -70,7 +70,7 @@ html.smaczki-installed-app #smaczki-mobile-app-gate{display:none!important}
    if(data.required===true&&data.version&&String(data.version)!==APP_VERSION)blockApp(data.version);
   }catch(error){console.warn("Nie udało się sprawdzić wersji SMACZKI:",error);}
  }
- button.addEventListener("click",function(){
+ button.addEventListener("click",async function(){
   button.disabled=true;button.textContent="AKTUALIZOWANIE…";
   const url=new URL(location.href);
   url.searchParams.set("smaczkiVersion",latestVersion||"latest");
