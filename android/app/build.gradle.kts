@@ -15,6 +15,10 @@ android {
         versionName = System.getenv("APP_VERSION_NAME") ?: "1.0.0"
     }
 
+    buildFeatures {
+        buildConfig = true
+    }
+
     signingConfigs {
         create("release") {
             val storeFilePath = System.getenv("ANDROID_KEYSTORE_FILE")
@@ -45,4 +49,8 @@ android {
     kotlinOptions {
         jvmTarget = "17"
     }
+}
+
+dependencies {
+    implementation("androidx.work:work-runtime-ktx:2.10.0")
 }
