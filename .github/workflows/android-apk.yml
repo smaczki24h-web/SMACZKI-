@@ -65,7 +65,7 @@ jobs:
             Instalator Android APK SMACZKI, kompilacja debug.
             Ta wersja nie jest podpisana kluczem produkcyjnym i może wymagać odinstalowania przed aktualizacją.
           files: output-debug/SMACZKI-debug.apk
-          make_latest: false
+          make_latest: true
 
       - name: Check whether release signing secrets are configured
         id: signing
