@@ -47,7 +47,6 @@ class MainActivity : Activity() {
         createNotificationChannel()
         scheduleBackgroundUpdateChecks()
         requestNotificationPermissionIfNeeded()
-        checkForUpdate(showOnlyIfNew = true)
 
         webView = WebView(this)
         setContentView(webView)
@@ -98,6 +97,7 @@ class MainActivity : Activity() {
         } else {
             webView.restoreState(savedInstanceState)
         }
+        checkForUpdate()
     }
 
     private fun scheduleBackgroundUpdateChecks() {
@@ -135,15 +135,12 @@ class MainActivity : Activity() {
         }
     }
 
-    private fun checkForUpdate(showOnlyIfNew: Boolean) {
+    private fun checkForUpdate() {
         thread(name = "smaczki-update-check") {
             val release = fetchLatestRelease() ?: return@thread
             val installed = packageManager.getPackageInfo(packageName, 0).versionName ?: "1.0.0"
             if (compareVersions(release.version, installed) <= 0) return@thread
             runOnUiThread {
-                val prefs = getSharedPreferences("smaczki_updates", MODE_PRIVATE)
-                if (showOnlyIfNew && prefs.getString("prompted_version", "") == release.version) return@runOnUiThread
-                prefs.edit().putString("prompted_version", release.version).apply()
                 AlertDialog.Builder(this)
                     .setTitle("DOSTĘPNA JEST NOWA WERSJA SMACZKÓW")
                     .setMessage("Wersja ${release.version} jest gotowa do pobrania. Zainstaluj aktualizację bez odinstalowywania obecnej aplikacji.")
