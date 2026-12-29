@@ -157,15 +157,33 @@ class MainActivity : Activity() {
                 startupCheckInProgress = false
                 if (isFinishing || isDestroyed) return@runOnUiThread
 
-                if (release != null && release.buildNumber > installedBuildNumber(installed)) {
-                    showMandatoryUpdateDialog(release)
-                } else {
-                    // Gdy GitHub jest chwilowo niedostępny, uruchom wersję już
-                    // zainstalowaną; ponowna kontrola nastąpi przy kolejnym starcie.
-                    loadHomeContent(savedInstanceState)
+                when {
+                    release == null -> showUpdateCheckErrorDialog(savedInstanceState)
+                    release.buildNumber > installedBuildNumber(installed) -> showMandatoryUpdateDialog(release)
+                    else -> loadHomeContent(savedInstanceState)
                 }
             }
         }
+    }
+
+    private fun showUpdateCheckErrorDialog(savedInstanceState: Bundle?) {
+        if (isFinishing || isDestroyed) return
+        if (requiredUpdateDialog?.isShowing == true) return
+
+        requiredUpdateDialog = AlertDialog.Builder(this)
+            .setTitle("NIE MOŻNA SPRAWDZIĆ AKTUALIZACJI")
+            .setMessage("Aby uruchomić SMACZKI, aplikacja musi najpierw połączyć się z serwerem i potwierdzić aktualną wersję. Sprawdź połączenie z internetem i spróbuj ponownie. Dostęp do aplikacji pozostaje zablokowany do czasu pomyślnego sprawdzenia.")
+            .setCancelable(false)
+            .setPositiveButton("PONÓW SPRAWDZANIE") { _, _ ->
+                checkForMandatoryUpdateBeforeLaunch(savedInstanceState)
+            }
+            .setNegativeButton("ZAMKNIJ APLIKACJĘ") { _, _ ->
+                finish()
+            }
+            .create()
+        requiredUpdateDialog?.setCanceledOnTouchOutside(false)
+        requiredUpdateDialog?.show()
+        requiredUpdateDialog?.setCanceledOnTouchOutside(false)
     }
 
     private fun showMandatoryUpdateDialog(release: ReleaseInfo) {
