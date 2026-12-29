@@ -4703,3 +4703,19 @@ html body:has(main > section.next-publication):not(.age-confirmed) > main > sect
 html body:has(main > section.next-publication).age-confirmed > main > section.next-publication > footer.smaczki-footer{
   display:none!important;
 }
+
+
+/* Stopka na tabletach: pozostaje na dole ekranu startowego,
+   ale nie nakłada się na przycisk KLIK ani jego ramkę. */
+html body:has(main > section.next-publication):not(.age-confirmed) > main > section.next-publication{
+  padding-bottom:max(92px,calc(env(safe-area-inset-bottom,0px) + 76px))!important;
+}
+html body:has(main > section.next-publication):not(.age-confirmed) > main > section.next-publication > footer.smaczki-footer{
+  position:absolute!important;
+  bottom:0!important;
+  left:0!important;
+  right:0!important;
+  width:100%!important;
+  min-height:42px!important;
+  height:42px!important;
+}
