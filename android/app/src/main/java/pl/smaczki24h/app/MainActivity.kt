@@ -169,7 +169,7 @@ class MainActivity : Activity() {
             if (connection.responseCode != HttpURLConnection.HTTP_OK) return null
             val json = JSONObject(connection.inputStream.bufferedReader().use { it.readText() })
             val tag = json.optString("tag_name")
-            val version = Regex("""(\\d+\\.\\d+\\.\\d+)""").find(tag)?.value ?: return null
+            val version = tag.substringAfterLast("v").takeIf { value -> value.split(".").size == 3 && value.split(".").all { it.toIntOrNull() != null } } ?: return null
             val assets = json.optJSONArray("assets") ?: return null
             var apkUrl: String? = null
             for (i in 0 until assets.length()) {
