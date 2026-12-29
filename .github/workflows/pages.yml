@@ -30,7 +30,9 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: .
-      # If deployment fails, start a fresh workflow run; rerunning this job can duplicate the pages artifact.
+          name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Deploy website
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
