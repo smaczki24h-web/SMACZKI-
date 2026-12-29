@@ -38,6 +38,7 @@ class MainActivity : Activity() {
     private val homeUrl = "https://smaczki24h-web.github.io/SMACZKI-/"
     private val latestReleaseApi = "https://api.github.com/repos/smaczki24h-web/SMACZKI-/releases/latest"
     private val channelId = "smaczki_updates"
+    private val artworkChannelId = "smaczki_new_artwork"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -104,12 +105,14 @@ class MainActivity : Activity() {
         val constraints = Constraints.Builder()
             .setRequiredNetworkType(NetworkType.CONNECTED)
             .build()
-        val request = PeriodicWorkRequestBuilder<UpdateCheckWorker>(6, TimeUnit.HOURS)
+        // WorkManager wymaga minimum 15 minut dla cyklicznego zadania.
+        // Zadanie sprawdza wyłącznie gallery.json, nigdy indeks archiwum.
+        val request = PeriodicWorkRequestBuilder<UpdateCheckWorker>(15, TimeUnit.MINUTES)
             .setConstraints(constraints)
             .build()
         WorkManager.getInstance(this).enqueueUniquePeriodicWork(
             "smaczki_update_check",
-            ExistingPeriodicWorkPolicy.KEEP,
+            ExistingPeriodicWorkPolicy.REPLACE,
             request
         )
     }
@@ -124,14 +127,23 @@ class MainActivity : Activity() {
 
     private fun createNotificationChannel() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val channel = NotificationChannel(
+            val manager = getSystemService(NotificationManager::class.java)
+            val updateChannel = NotificationChannel(
                 channelId,
                 "Aktualizacje SMACZKÓW",
                 NotificationManager.IMPORTANCE_DEFAULT
             ).apply {
                 description = "Informacje o nowych wersjach aplikacji SMACZKI"
             }
-            getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
+            val artworkChannel = NotificationChannel(
+                artworkChannelId,
+                "Nowe SMACZKI",
+                NotificationManager.IMPORTANCE_HIGH
+            ).apply {
+                description = "Powiadomienia o opublikowaniu nowego obrazu w galerii SMACZKI"
+            }
+            manager.createNotificationChannel(updateChannel)
+            manager.createNotificationChannel(artworkChannel)
         }
     }
 
@@ -176,7 +188,7 @@ class MainActivity : Activity() {
                 }
             }
             val url = apkUrl?.takeIf { it.startsWith("https://") } ?: return null
-            ReleaseInfo(tag, "1.0.$buildNumber-debug", buildNumber, url)
+            ReleaseInfo(tag, "1.0.${buildNumber}-debug", buildNumber, url)
         } catch (_: Exception) {
             null
         } finally {
