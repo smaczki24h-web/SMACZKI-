@@ -33,6 +33,9 @@ jobs:
         with:
           gradle-version: "8.9"
 
+      - name: Verify Android project compiles
+        run: gradle -p android --no-daemon assembleDebug
+
       - name: Check signing secrets
         env:
           KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
