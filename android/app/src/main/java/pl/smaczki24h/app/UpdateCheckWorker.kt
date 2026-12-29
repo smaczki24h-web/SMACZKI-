@@ -194,7 +194,7 @@ class UpdateCheckWorker(context: Context, params: WorkerParameters) : Worker(con
             if (connection.responseCode != HttpURLConnection.HTTP_OK) return null
             val json = JSONObject(connection.inputStream.bufferedReader().use { it.readText() })
             val tag = json.optString("tag_name")
-            val buildNumber = Regex("^android-debug-v(\\d+)$").matchEntire(tag)
+            val buildNumber = Regex("^android-debug-v(?:1\\.)?(\\d+)$").matchEntire(tag)
                 ?.groupValues?.get(1)?.toIntOrNull() ?: return null
             val assets = json.optJSONArray("assets") ?: return null
             for (i in 0 until assets.length()) {
