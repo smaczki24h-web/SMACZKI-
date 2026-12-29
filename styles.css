@@ -4685,3 +4685,21 @@ html body:has(.next-publication):not(.age-confirmed) > .masthead > .logo img{
   border-radius:0!important;
   clip-path:none!important;
 }
+
+/* Ostateczne rozstrzygnięcie konfliktu starszych reguł ukrywających stopki.
+   Stopka copyright jest widoczna wyłącznie na ekranie startowym, niezależnie
+   od wcześniejszych ogólnych selektorów footer{display:none}. */
+html body:has(main > section.next-publication):not(.age-confirmed) > main > section.next-publication > footer.smaczki-footer{
+  display:flex!important;
+  position:fixed!important;
+  left:0!important;
+  right:0!important;
+  bottom:env(safe-area-inset-bottom,0px)!important;
+  z-index:2147483000!important;
+  visibility:visible!important;
+  opacity:1!important;
+  pointer-events:none!important;
+}
+html body:has(main > section.next-publication).age-confirmed > main > section.next-publication > footer.smaczki-footer{
+  display:none!important;
+}
