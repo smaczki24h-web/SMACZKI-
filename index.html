@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#000000"><meta name="description" content="SMACZKI — galeria obrazów."><title>SMACZKI — galeria</title><style>html,body{background:#000!important;background-color:#000!important;color:#fff}</style><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Special+Elite&family=Metal+Mania&family=Lilita+One&family=Knewave&family=New+Rocker&family=Special+Elite&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css?v=20261227-logo-jpg-dark-edge-fix"><style>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#000000"><link rel="manifest" href="./manifest.webmanifest"><meta name="description" content="SMACZKI — galeria obrazów."><title>SMACZKI — galeria</title><style>html,body{background:#000!important;background-color:#000!important;color:#fff}</style><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Special+Elite&family=Metal+Mania&family=Lilita+One&family=Knewave&family=New+Rocker&family=Special+Elite&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css?v=20261227-logo-jpg-dark-edge-fix"><style>
 #smaczki-start-screen{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:#000;opacity:1;visibility:visible;transition:opacity .45s ease,visibility .45s ease}
 #smaczki-start-screen img{display:block;width:min(88vw,520px);height:auto;object-fit:contain;background:#000}
 #smaczki-start-screen span{position:absolute;bottom:max(34px,env(safe-area-inset-bottom));left:0;right:0;color:#fff;text-align:center;font:600 19px 'DM Sans',sans-serif;letter-spacing:.38em}
@@ -15,8 +15,30 @@
 #smaczki-update-lock p{margin:0 0 22px;font-size:16px;line-height:1.55}
 #smaczki-update-lock button{width:100%;min-height:54px;border:0;border-radius:12px;background:#d7b477;color:#090807;font:700 16px 'DM Sans',sans-serif;letter-spacing:.04em;cursor:pointer}
 #smaczki-update-lock button:disabled{opacity:.65;cursor:wait}
+
+#smaczki-mobile-app-gate{position:fixed;inset:0;z-index:2000000;display:none;align-items:center;justify-content:center;padding:24px;background:#000;color:#fff;text-align:center;font-family:'DM Sans',sans-serif}
+#smaczki-mobile-app-gate.is-visible{display:flex}
+#smaczki-mobile-app-gate .gate-card{width:min(100%,460px);padding:30px 22px;border:1px solid #c9a66c;border-radius:20px;background:#090807;box-shadow:0 18px 60px #000}
+#smaczki-mobile-app-gate img{display:block;width:min(70%,260px);height:auto;margin:0 auto 20px}
+#smaczki-mobile-app-gate h1{margin:0 0 14px;color:#e5c28d;font-size:clamp(23px,6vw,31px);letter-spacing:.06em}
+#smaczki-mobile-app-gate p{margin:0 0 20px;font-size:16px;line-height:1.55}
+#smaczki-mobile-app-gate button{width:100%;min-height:54px;border:0;border-radius:12px;background:#d7b477;color:#090807;font:700 16px 'DM Sans',sans-serif;letter-spacing:.04em;cursor:pointer}
+#smaczki-mobile-app-gate .gate-help{display:none;margin-top:18px;font-size:14px;color:#ddd}
+#smaczki-mobile-app-gate .gate-help.is-visible{display:block}
+#smaczki-mobile-app-gate .gate-note{margin-top:16px;color:#aaa;font-size:12px}
 </style></head>
 <body>
+<div id="smaczki-mobile-app-gate" role="dialog" aria-modal="true" aria-labelledby="smaczki-gate-title">
+ <div class="gate-card">
+  <img src="./logo-smaczki.jpg?v=20261208-static-original" alt="SMACZKI">
+  <h1 id="smaczki-gate-title">SMACZKI — TYLKO W APLIKACJI</h1>
+  <p>Od dziś SMACZKI są dostępne wyłącznie w aplikacji mobilnej. Zainstaluj aplikację na telefonie, aby przeglądać galerię i korzystać ze wszystkich funkcji.</p>
+  <button id="smaczki-install-app" type="button">ZAINSTALUJ APLIKACJĘ SMACZKI</button>
+  <div id="smaczki-install-help" class="gate-help">Jeśli instalacja nie uruchomiła się automatycznie, otwórz menu przeglądarki i wybierz „Zainstaluj aplikację” lub „Dodaj do ekranu głównego”. Następnie uruchom SMACZKI z nowej ikony na ekranie telefonu.</div>
+  <div class="gate-note">Wersja przeglądarkowa jest zablokowana. Dostęp pozostaje możliwy po uruchomieniu zainstalowanej aplikacji.</div>
+ </div>
+</div>
+
 <div id="smaczki-update-lock" role="alertdialog" aria-modal="true" aria-labelledby="smaczki-update-title" aria-describedby="smaczki-update-message"><div class="update-card"><h2 id="smaczki-update-title">WYMAGANA AKTUALIZACJA</h2><p id="smaczki-update-message">Dostępna jest nowa wersja aplikacji SMACZKI. Aby nadal korzystać z aplikacji, musisz ją zaktualizować. Aktualizacja jest obowiązkowa.</p><button id="smaczki-update-button" type="button">AKTUALIZUJ TERAZ</button></div></div>
 <script>
 (function(){
@@ -77,4 +99,36 @@
  window.addEventListener("load",()=>window.setTimeout(hide,4000),{once:true});
  window.setTimeout(hide,10000);
 })();
-</script></body></html>
+</script>
+<script>
+(function(){
+ const gate=document.getElementById("smaczki-mobile-app-gate");
+ const installButton=document.getElementById("smaczki-install-app");
+ const help=document.getElementById("smaczki-install-help");
+ let installPrompt=null;
+ const isInstalledApp=()=>window.matchMedia("(display-mode: standalone)").matches||window.matchMedia("(display-mode: fullscreen)").matches||window.navigator.standalone===true;
+ if(!isInstalledApp()){
+  gate.classList.add("is-visible");
+  document.documentElement.style.overflow="hidden";
+  document.body.style.overflow="hidden";
+ }
+ window.addEventListener("beforeinstallprompt",event=>{
+  event.preventDefault();
+  installPrompt=event;
+ });
+ installButton.addEventListener("click",async()=>{
+  if(installPrompt){
+   installPrompt.prompt();
+   const choice=await installPrompt.userChoice;
+   installPrompt=null;
+   if(choice?.outcome==="accepted")help.textContent="Aplikacja jest instalowana. Po zakończeniu uruchom ją z ikony na ekranie telefonu.";
+   else help.classList.add("is-visible");
+  }else{
+   help.classList.add("is-visible");
+  }
+ });
+ window.addEventListener("appinstalled",()=>{help.textContent="Aplikacja została zainstalowana. Uruchom ją z ikony SMACZKI na ekranie telefonu.";help.classList.add("is-visible");});
+ if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(error=>console.warn("Rejestracja aplikacji SMACZKI:",error)));}
+})();
+</script>
+</body></html>
