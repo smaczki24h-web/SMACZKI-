@@ -42,7 +42,7 @@ html.smaczki-installed-app #smaczki-mobile-app-gate{display:none!important}
 <div id="smaczki-update-lock" role="alertdialog" aria-modal="true" aria-labelledby="smaczki-update-title" aria-describedby="smaczki-update-message"><div class="update-card"><h2 id="smaczki-update-title">WYMAGANA AKTUALIZACJA</h2><p id="smaczki-update-message">Dostępna jest nowa wersja aplikacji SMACZKI. Aby nadal korzystać z aplikacji, musisz ją zaktualizować. Aktualizacja jest obowiązkowa.</p><button id="smaczki-update-button" type="button">AKTUALIZUJ TERAZ</button></div></div>
 <script>
 (function(){
- const APP_VERSION="2026.12.29.1";
+ const APP_VERSION="2026.12.29.2";
  const lock=document.getElementById("smaczki-update-lock");
  const button=document.getElementById("smaczki-update-button");
  let latestVersion=null;
@@ -117,14 +117,29 @@ html.smaczki-installed-app #smaczki-mobile-app-gate{display:none!important}
   installPrompt=event;
  });
  installButton.addEventListener("click",async()=>{
-  if(installPrompt){
-   installPrompt.prompt();
-   const choice=await installPrompt.userChoice;
-   installPrompt=null;
-   if(choice?.outcome==="accepted")help.textContent="Aplikacja jest instalowana. Po zakończeniu uruchom ją z ikony na ekranie telefonu.";
-   else help.classList.add("is-visible");
-  }else{
+  installButton.disabled=true;
+  try{
+   if(installPrompt){
+    const promptEvent=installPrompt;
+    installPrompt=null;
+    await promptEvent.prompt();
+    const choice=await promptEvent.userChoice;
+    if(choice?.outcome==="accepted"){
+     help.textContent="Potwierdzono instalację. Poczekaj na zakończenie, a następnie uruchom SMACZKI z ikony na ekranie telefonu.";
+    }else{
+     help.textContent="Instalacja nie została potwierdzona. W Chrome otwórz menu ⋮ i wybierz „Zainstaluj aplikację” lub „Dodaj do ekranu głównego”.";
+    }
+    help.classList.add("is-visible");
+   }else{
+    help.textContent="Automatyczny instalator nie jest dostępny w tej przeglądarce. Na Androidzie otwórz tę stronę w Google Chrome, dotknij menu ⋮ w prawym górnym rogu i wybierz „Zainstaluj aplikację” lub „Dodaj do ekranu głównego”.";
+    help.classList.add("is-visible");
+   }
+  }catch(error){
+   help.textContent="Nie udało się uruchomić instalatora. Otwórz menu przeglądarki ⋮ i wybierz „Zainstaluj aplikację” lub „Dodaj do ekranu głównego”.";
    help.classList.add("is-visible");
+   console.warn("Instalacja SMACZKI:",error);
+  }finally{
+   installButton.disabled=false;
   }
  });
  window.addEventListener("appinstalled",()=>{help.textContent="Aplikacja została zainstalowana. Uruchom ją z ikony SMACZKI na ekranie telefonu.";help.classList.add("is-visible");});
