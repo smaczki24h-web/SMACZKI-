@@ -26,14 +26,14 @@ html.smaczki-installed-app #smaczki-mobile-app-gate{display:none!important}
 #smaczki-mobile-app-gate .gate-help{display:none;margin-top:18px;font-size:14px;color:#ddd}
 #smaczki-mobile-app-gate .gate-help.is-visible{display:block}
 #smaczki-mobile-app-gate .gate-note{margin-top:16px;color:#aaa;font-size:12px}
-</style><script>(function(){try{if(window.matchMedia("(display-mode: standalone)").matches||window.matchMedia("(display-mode: fullscreen)").matches||window.navigator.standalone===true)document.documentElement.classList.add("smaczki-installed-app");}catch(e){}})();</script></head>
+</style><script>(function(){try{if(window.matchMedia("(display-mode: standalone)").matches||window.matchMedia("(display-mode: fullscreen)").matches||window.navigator.standalone===true||/SMACZKI-Android/i.test(navigator.userAgent))document.documentElement.classList.add("smaczki-installed-app");}catch(e){}})();</script></head>
 <body>
 <div id="smaczki-mobile-app-gate" role="dialog" aria-modal="true" aria-labelledby="smaczki-gate-title">
  <div class="gate-card">
   <img src="./logo-smaczki.jpg?v=20261208-static-original" alt="SMACZKI">
   <h1 id="smaczki-gate-title">SMACZKI — TYLKO W APLIKACJI</h1>
   <p>Od 29.12.2026 r. SMACZKI są dostępne wyłącznie w aplikacji mobilnej. Zainstaluj aplikację na telefonie, aby przeglądać galerię i korzystać ze wszystkich funkcji. WŁĄCZ POWIADOMIENIA W APLIKACJI SMACZKI ABY OTRZYMYWAĆ POWIADOMIENIA O KOLEJNYM SMACZKU!</p>
-  <button id="smaczki-install-app" type="button">ZAINSTALUJ APLIKACJĘ SMACZKI</button>
+  <button id="smaczki-install-app" type="button">POBIERZ APLIKACJĘ SMACZKI (APK)</button>
   <div id="smaczki-install-help" class="gate-help">Jeśli instalacja nie uruchomiła się automatycznie, otwórz menu przeglądarki i wybierz „Zainstaluj aplikację” lub „Dodaj do ekranu głównego”. Następnie uruchom SMACZKI z nowej ikony na ekranie telefonu.</div>
   <div class="gate-note">Wersja przeglądarkowa jest zablokowana. Dostęp pozostaje możliwy po uruchomieniu zainstalowanej aplikacji.</div>
  </div>
@@ -104,46 +104,20 @@ html.smaczki-installed-app #smaczki-mobile-app-gate{display:none!important}
 (function(){
  const gate=document.getElementById("smaczki-mobile-app-gate");
  const installButton=document.getElementById("smaczki-install-app");
- const help=document.getElementById("smaczki-install-help");
- let installPrompt=null;
- const isInstalledApp=()=>window.matchMedia("(display-mode: standalone)").matches||window.matchMedia("(display-mode: fullscreen)").matches||window.navigator.standalone===true;
- if(!isInstalledApp()){
-  gate.classList.add("is-visible");
-  document.documentElement.style.overflow="hidden";
-  document.body.style.overflow="hidden";
- }else{gate.remove();}
- window.addEventListener("beforeinstallprompt",event=>{
-  event.preventDefault();
-  installPrompt=event;
+ const isInstalledApp=()=>window.matchMedia("(display-mode: standalone)").matches||window.matchMedia("(display-mode: fullscreen)").matches||window.navigator.standalone===true||/SMACZKI-Android/i.test(navigator.userAgent);
+ if(isInstalledApp()){gate.remove();return;}
+ gate.classList.add("is-visible");
+ document.documentElement.style.overflow="hidden";
+ document.body.style.overflow="hidden";
+ installButton.addEventListener("click",()=>{
+   installButton.disabled=true;
+   installButton.textContent="OTWIERANIE POBIERANIA APK…";
+   location.href="https://github.com/smaczki24h-web/SMACZKI-/releases/latest/download/SMACZKI.apk";
+   window.setTimeout(()=>{
+     installButton.disabled=false;
+     installButton.textContent="POBIERZ APLIKACJĘ SMACZKI (APK)";
+   },5000);
  });
- installButton.addEventListener("click",async()=>{
-  installButton.disabled=true;
-  try{
-   if(installPrompt){
-    const promptEvent=installPrompt;
-    installPrompt=null;
-    await promptEvent.prompt();
-    const choice=await promptEvent.userChoice;
-    if(choice?.outcome==="accepted"){
-     help.textContent="Potwierdzono instalację. Poczekaj na zakończenie, a następnie uruchom SMACZKI z ikony na ekranie telefonu.";
-    }else{
-     help.textContent="Instalacja nie została potwierdzona. W Chrome otwórz menu ⋮ i wybierz „Zainstaluj aplikację” lub „Dodaj do ekranu głównego”.";
-    }
-    help.classList.add("is-visible");
-   }else{
-    help.textContent="Automatyczny instalator nie jest dostępny w tej przeglądarce. Na Androidzie otwórz tę stronę w Google Chrome, dotknij menu ⋮ w prawym górnym rogu i wybierz „Zainstaluj aplikację” lub „Dodaj do ekranu głównego”.";
-    help.classList.add("is-visible");
-   }
-  }catch(error){
-   help.textContent="Nie udało się uruchomić instalatora. Otwórz menu przeglądarki ⋮ i wybierz „Zainstaluj aplikację” lub „Dodaj do ekranu głównego”.";
-   help.classList.add("is-visible");
-   console.warn("Instalacja SMACZKI:",error);
-  }finally{
-   installButton.disabled=false;
-  }
- });
- window.addEventListener("appinstalled",()=>{help.textContent="Aplikacja została zainstalowana. Uruchom ją z ikony SMACZKI na ekranie telefonu.";help.classList.add("is-visible");});
- if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(error=>console.warn("Rejestracja aplikacji SMACZKI:",error)));}
 })();
 </script>
 </body></html>
