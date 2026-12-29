@@ -453,6 +453,44 @@ async function isAdministrator(artworkId){
   return administratorStatus;
  }catch(error){console.warn("Nie udało się rozpoznać administratora:",error);return false;}
 }
+let upcomingNoticeTimer=null,upcomingNoticeArtworkId=null;
+function notifySmaczki(title,body,tag){
+ const toast=document.createElement("div");
+ toast.className="smaczki-notice-toast";
+ toast.setAttribute("role","status");
+ toast.textContent=body;
+ document.body.appendChild(toast);
+ window.setTimeout(()=>toast.remove(),9000);
+ if("Notification" in window&&Notification.permission==="granted"){
+  try{new Notification(title,{body,tag,icon:new URL("logo-smaczki.jpg",location.href).href,renotify:false});}catch(error){console.warn("Nie udało się wyświetlić powiadomienia:",error);}
+ }
+}
+function scheduleUpcomingNotice(upcoming){
+ if(upcomingNoticeTimer!==null){clearTimeout(upcomingNoticeTimer);upcomingNoticeTimer=null;}
+ upcomingNoticeArtworkId=upcoming?String(upcoming.id):null;
+ if(!upcoming)return;
+ const publishAt=new Date(upcoming.publish_at).getTime();
+ if(!Number.isFinite(publishAt))return;
+ const key="smaczki24h-60min-notice-"+upcoming.id;
+ if(localStorage.getItem(key)==="sent")return;
+ const delay=publishAt-Date.now()-60*60*1000;
+ const send=()=>{
+  if(localStorage.getItem(key)==="sent")return;
+  localStorage.setItem(key,"sent");
+  notifySmaczki("SMACZKI","Za 60 minut nowy SMACZEK!","smaczki-60-"+upcoming.id);
+ };
+ if(delay<=0&&delay>-5*60*1000)send();
+ else if(delay>0)upcomingNoticeTimer=window.setTimeout(send,delay);
+}
+function notifyPublishedArtwork(artwork){
+ if(!artwork||!artwork.id)return;
+ const publishedAt=new Date(artwork.publish_at).getTime();
+ if(!Number.isFinite(publishedAt)||Date.now()-publishedAt>15*60*1000)return;
+ const key="smaczki24h-published-notice-"+artwork.id;
+ if(localStorage.getItem(key)==="sent")return;
+ localStorage.setItem(key,"sent");
+ notifySmaczki("NOWY SMACZEK!","Nowy obraz został opublikowany w galerii.","smaczki-live-"+artwork.id);
+}
 let countdownTimer=null,refreshTimer=null;
 async function isArtworkImageReady(url){
  if(!url)return false;
@@ -479,6 +517,7 @@ async function loadGallery(){
 async function render(artworks){
  const now=Date.now(),upcoming=artworks.filter(a=>new Date(a.publish_at).getTime()>now).sort((a,b)=>new Date(a.publish_at)-new Date(b.publish_at))[0]||null;
  upcomingPublicationAt=upcoming?new Date(upcoming.publish_at).getTime():null;
+ scheduleUpcomingNotice(upcoming);
  const live=artworks.filter(a=>new Date(a.publish_at).getTime()<=now).sort((a,b)=>new Date(b.publish_at)-new Date(a.publish_at));
  const galleryRoot=document.getElementById("gallery");
  const existingImage=galleryRoot.querySelector(".public-art-photo");
@@ -494,6 +533,7 @@ async function render(artworks){
  }
  // Każdy opublikowany Smaczek jest dostępny bez obowiązku oceniania.
  const requiresReaction=false;
+ if(a)notifyPublishedArtwork(a);
  if(countdownTimer)clearInterval(countdownTimer);
  document.getElementById("next-title").innerHTML='<span class="headline-line">Następny SMACZEK</span>';
  const upcomingTitleBox=document.getElementById("upcoming-artwork-title");const upcomingTitle=String(upcoming?.description||"").trim();if(upcomingTitleBox){upcomingTitleBox.hidden=false;const titleValue=document.getElementById("upcoming-artwork-title-value");if(titleValue){titleValue.textContent=upcomingTitle||"TYTUŁ WKRÓTCE";titleValue.dataset.artworkId=String(upcoming?.id||"");titleValue.hidden=false;}}
@@ -561,6 +601,7 @@ document.addEventListener("DOMContentLoaded",()=>{
  if(!entry||!gallery)return;
  entry.addEventListener("click",()=>{
   unlockCountdownSound();
+  if("Notification" in window&&Notification.permission==="default")Notification.requestPermission().catch(error=>console.warn("Nie udało się poprosić o zgodę na powiadomienia:",error));
   if(document.body.classList.contains("age-turning")||document.body.classList.contains("age-confirmed"))return;
   const sheet=document.createElement("div");
   sheet.className="page-turn-sheet";
@@ -600,22 +641,8 @@ document.addEventListener("keydown",event=>{
 });
 
 
-// Jednorazowe sprzątanie po wycofaniu powiadomień Web Push.
-(async()=>{
- if(!("serviceWorker" in navigator))return;
- try{
-  const base=new URL("./",location.href).href;
-  const registrations=await navigator.serviceWorker.getRegistrations();
-  for(const registration of registrations){
-   if(!registration.scope.startsWith(base))continue;
-   try{
-    const subscription=await registration.pushManager?.getSubscription();
-    if(subscription)await subscription.unsubscribe();
-   }catch(error){console.warn("Nie udało się usunąć lokalnej subskrypcji powiadomień:",error);}
-   await registration.unregister();
-  }
- }catch(error){console.warn("Nie udało się wyczyścić rejestracji powiadomień:",error);}
-})();
+// Nie wyrejestrowuj automatycznie subskrypcji powiadomień użytkownika.
+
 
 
 /* Miniaturka stale pokazuje losowe obrazki zapisane w ARCHIWUM. */
