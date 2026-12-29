@@ -1,6 +1,15 @@
 <!doctype html>
-<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#000000"><meta name="description" content="SMACZKI — galeria obrazów."><title>SMACZKI — galeria</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Special+Elite&family=Metal+Mania&family=Lilita+One&family=Knewave&family=New+Rocker&family=Special+Elite&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css?v=20261227-logo-jpg-dark-edge-fix"></head>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#000000"><meta name="description" content="SMACZKI — galeria obrazów."><title>SMACZKI — galeria</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Special+Elite&family=Metal+Mania&family=Lilita+One&family=Knewave&family=New+Rocker&family=Special+Elite&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css?v=20261227-logo-jpg-dark-edge-fix"><style>
+#smaczki-start-screen{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:#000;opacity:1;visibility:visible;transition:opacity .45s ease,visibility .45s ease}
+#smaczki-start-screen img{display:block;width:min(88vw,520px);height:auto;object-fit:contain;background:#000}
+#smaczki-start-screen span{position:absolute;bottom:max(34px,env(safe-area-inset-bottom));left:0;right:0;color:#fff;text-align:center;font:600 19px 'DM Sans',sans-serif;letter-spacing:.38em}
+#smaczki-start-screen.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+.smaczki-notice-toast{position:fixed;z-index:99990;left:16px;right:16px;top:max(16px,env(safe-area-inset-top));padding:16px 18px;border:1px solid #c9a66c;border-radius:14px;background:#080706;color:#fff;font:600 16px/1.45 'DM Sans',sans-serif;text-align:center;box-shadow:0 10px 35px #000b;animation:smaczkiNoticeIn .25s ease-out}
+@keyframes smaczkiNoticeIn{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){#smaczki-start-screen{transition:none}.smaczki-notice-toast{animation:none}}
+</style></head>
 <body>
+<div id="smaczki-start-screen" aria-label="SMACZKI — ekran startowy"><img src="logo-smaczki.jpg?v=20261208-static-original" alt="SMACZKI"><span>WELCOME</span></div>
 <div class="space-dust" aria-hidden="true"><span>✦</span><span>🍟</span><span>✧</span><span>🥨</span><span>·</span><span>🍕</span><span>✦</span><span>🍿</span><span>·</span></div>
 <header class="masthead"><a class="logo" href="./" aria-label="SMACZKI — strona główna"><img src="logo-smaczki.jpg?v=20261208-static-original" alt="Logo SMACZKI" width="520" height="312"></a><p class="tagline tagline-first" data-current="OBRAZY, KTÓRE ZOSTAJĄ">OBRAZY, KTÓRE ZOSTAJĄ</p><p class="tagline tagline-memory" data-current="W PAMIĘCI">W PAMIĘCI</p></header>
 <main><section class="next-publication"><div class="publication-topline"></div><div id="upcoming-artwork-title" class="upcoming-artwork-title" hidden><span class="upcoming-artwork-title-label">TYTUŁ NASTĘPNEGO SMACZKA:</span><strong id="upcoming-artwork-title-value"></strong><span id="upcoming-artwork-thumbnail" class="upcoming-artwork-thumbnail" hidden aria-label="Miniatura następnego zaplanowanego Smaczka"><img id="upcoming-artwork-thumbnail-image" alt=""></span></div><h1 id="next-title"><span class="headline-line">Następny SMACZEK</span></h1><p id="next-detail">Kolejna publikacja nie jest jeszcze zaplanowana.</p><div class="countdown" id="next-date" hidden></div>
@@ -16,4 +25,13 @@
 </section>
 <section class="gallery-section" id="galeria"><span class="eyebrow">KOLEKCJA</span><h2>GALERIA</h2><div class="gallery" id="gallery"><div class="empty-state">Pierwsze Smaczki pojawią się tutaj już wkrótce.</div></div></section></main>
 <script>(function(){var el=document.getElementById('footer-date');function updateDate(){var n=new Date();el.textContent='®'+String(n.getDate()).padStart(2,'0')+'.'+String(n.getMonth()+1).padStart(2,'0')+'.'+n.getFullYear();var next=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1,0,0,1);setTimeout(updateDate,Math.max(1000,next.getTime()-Date.now()));}updateDate();})();</script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="app.js?v=20261226-thumbnail-always-88"></script><script src="ciekawostki.js?v=20261208-1"></script><script src="protection.js?v=20261213-4"></script></body></html>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="app.js?v=20261226-thumbnail-always-88"></script><script src="ciekawostki.js?v=20261208-1"></script><script src="protection.js?v=20261213-4"></script><script>
+(function(){
+ const screen=document.getElementById("smaczki-start-screen");
+ if(!screen)return;
+ let hidden=false;
+ const hide=()=>{if(hidden)return;hidden=true;screen.classList.add("is-hidden");window.setTimeout(()=>screen.remove(),550);};
+ window.addEventListener("load",()=>window.setTimeout(hide,650),{once:true});
+ window.setTimeout(hide,5000);
+})();
+</script></body></html>
