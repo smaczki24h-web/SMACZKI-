@@ -7,8 +7,51 @@
 .smaczki-notice-toast{position:fixed;z-index:99990;left:16px;right:16px;top:max(16px,env(safe-area-inset-top));padding:16px 18px;border:1px solid #c9a66c;border-radius:14px;background:#080706;color:#fff;font:600 16px/1.45 'DM Sans',sans-serif;text-align:center;box-shadow:0 10px 35px #000b;animation:smaczkiNoticeIn .25s ease-out}
 @keyframes smaczkiNoticeIn{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){#smaczki-start-screen{transition:none}.smaczki-notice-toast{animation:none}}
+
+#smaczki-update-lock{position:fixed;inset:0;z-index:1000000;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,.98);color:#fff;text-align:center;font-family:'DM Sans',sans-serif}
+#smaczki-update-lock.is-visible{display:flex}
+#smaczki-update-lock .update-card{width:min(100%,440px);padding:30px 22px;border:1px solid #c9a66c;border-radius:18px;background:#090807;box-shadow:0 18px 60px #000}
+#smaczki-update-lock h2{margin:0 0 14px;color:#e5c28d;font-size:clamp(22px,6vw,30px);letter-spacing:.06em}
+#smaczki-update-lock p{margin:0 0 22px;font-size:16px;line-height:1.55}
+#smaczki-update-lock button{width:100%;min-height:54px;border:0;border-radius:12px;background:#d7b477;color:#090807;font:700 16px 'DM Sans',sans-serif;letter-spacing:.04em;cursor:pointer}
+#smaczki-update-lock button:disabled{opacity:.65;cursor:wait}
 </style></head>
 <body>
+<div id="smaczki-update-lock" role="alertdialog" aria-modal="true" aria-labelledby="smaczki-update-title" aria-describedby="smaczki-update-message"><div class="update-card"><h2 id="smaczki-update-title">WYMAGANA AKTUALIZACJA</h2><p id="smaczki-update-message">Dostępna jest nowa wersja aplikacji SMACZKI. Aby nadal korzystać z aplikacji, musisz ją zaktualizować. Aktualizacja jest obowiązkowa.</p><button id="smaczki-update-button" type="button">AKTUALIZUJ TERAZ</button></div></div>
+<script>
+(function(){
+ const APP_VERSION="2026.12.29.1";
+ const lock=document.getElementById("smaczki-update-lock");
+ const button=document.getElementById("smaczki-update-button");
+ let latestVersion=null;
+ function blockApp(version){
+  latestVersion=version||"latest";
+  lock.classList.add("is-visible");
+  document.documentElement.style.overflow="hidden";
+  document.body.style.overflow="hidden";
+  button.disabled=false;
+  button.textContent="AKTUALIZUJ TERAZ";
+ }
+ async function checkVersion(){
+  try{
+   const response=await fetch("./version.json?check="+Date.now(),{cache:"no-store",headers:{"Cache-Control":"no-cache"}});
+   if(!response.ok)throw new Error("Version check failed");
+   const data=await response.json();
+   if(data.version&&String(data.version)!==APP_VERSION)blockApp(data.version);
+  }catch(error){console.warn("Nie udało się sprawdzić wersji SMACZKI:",error);}
+ }
+ button.addEventListener("click",function(){
+  button.disabled=true;button.textContent="AKTUALIZOWANIE…";
+  const url=new URL(location.href);
+  url.searchParams.set("smaczkiVersion",latestVersion||"latest");
+  url.searchParams.set("refresh",String(Date.now()));
+  location.replace(url.toString());
+ });
+ checkVersion();
+ window.setInterval(checkVersion,60000);
+})();
+</script>
+
 <div id="smaczki-start-screen" aria-label="SMACZKI — ekran startowy"><img src="logo-smaczki.jpg?v=20261208-static-original" alt="SMACZKI"><span>WELCOME</span></div>
 <div class="space-dust" aria-hidden="true"><span>✦</span><span>🍟</span><span>✧</span><span>🥨</span><span>·</span><span>🍕</span><span>✦</span><span>🍿</span><span>·</span></div>
 <header class="masthead"><a class="logo" href="./" aria-label="SMACZKI — strona główna"><img src="logo-smaczki.jpg?v=20261208-static-original" alt="Logo SMACZKI" width="520" height="312"></a><p class="tagline tagline-first" data-current="OBRAZY, KTÓRE ZOSTAJĄ">OBRAZY, KTÓRE ZOSTAJĄ</p><p class="tagline tagline-memory" data-current="W PAMIĘCI">W PAMIĘCI</p></header>
