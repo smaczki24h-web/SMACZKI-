@@ -42,7 +42,7 @@ html.smaczki-installed-app #smaczki-mobile-app-gate{display:none!important}
 <div id="smaczki-update-lock" role="alertdialog" aria-modal="true" aria-labelledby="smaczki-update-title" aria-describedby="smaczki-update-message"><div class="update-card"><h2 id="smaczki-update-title">WYMAGANA AKTUALIZACJA</h2><p id="smaczki-update-message">Dostępna jest nowa wersja aplikacji SMACZKI. Aby nadal korzystać z aplikacji, musisz ją zaktualizować. Aktualizacja jest obowiązkowa.</p><button id="smaczki-update-button" type="button">AKTUALIZUJ TERAZ</button></div></div>
 <script>
 (function(){
- const APP_VERSION="2026.12.29.2";
+ const APP_VERSION="2026.12.29.3";
  const lock=document.getElementById("smaczki-update-lock");
  const button=document.getElementById("smaczki-update-button");
  let latestVersion=null;
@@ -59,7 +59,7 @@ html.smaczki-installed-app #smaczki-mobile-app-gate{display:none!important}
    const response=await fetch("./version.json?check="+Date.now(),{cache:"no-store",headers:{"Cache-Control":"no-cache"}});
    if(!response.ok)throw new Error("Version check failed");
    const data=await response.json();
-   if(data.version&&String(data.version)!==APP_VERSION)blockApp(data.version);
+   if(data.required===true&&data.version&&String(data.version)!==APP_VERSION)blockApp(data.version);
   }catch(error){console.warn("Nie udało się sprawdzić wersji SMACZKI:",error);}
  }
  button.addEventListener("click",function(){
@@ -67,6 +67,10 @@ html.smaczki-installed-app #smaczki-mobile-app-gate{display:none!important}
   const url=new URL(location.href);
   url.searchParams.set("smaczkiVersion",latestVersion||"latest");
   url.searchParams.set("refresh",String(Date.now()));
+  try{
+   const registration=await navigator.serviceWorker?.getRegistration();
+   if(registration)await registration.update();
+  }catch(error){console.warn("Aktualizacja SMACZKÓW:",error);}
   location.replace(url.toString());
  });
  checkVersion();
