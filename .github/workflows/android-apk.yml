@@ -1,4 +1,4 @@
-name: Build signed SMACZKI Android APK
+name: Build SMACZKI Android APK
 
 on:
   push:
@@ -38,29 +38,40 @@ jobs:
           python -m pip install --quiet Pillow
           python android/create_icons.py
 
-      - name: Verify Android project compiles
-        run: gradle -p android --no-daemon assembleDebug
+      - name: Build installable debug APK
+        env:
+          APP_VERSION_CODE: ${{ github.run_number }}
+          APP_VERSION_NAME: 1.0.${{ github.run_number }}
+        run: |
+          gradle -p android --no-daemon assembleDebug
+          mkdir -p output-debug
+          cp android/app/build/outputs/apk/debug/app-debug.apk output-debug/SMACZKI-debug.apk
 
-      - name: Check signing secrets
+      - name: Upload installable debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: SMACZKI-debug-APK
+          path: output-debug/SMACZKI-debug.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Check whether release signing secrets are configured
+        id: signing
         env:
           KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
-          missing=0
-          for name in KEYSTORE STORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
-            if [ -z "${!name}" ]; then
-              echo "::error::Missing required GitHub Actions secret for Android signing: $name"
-              missing=1
-            fi
-          done
-          if [ "$missing" -ne 0 ]; then
-            echo "Add the four Android signing secrets in Settings > Secrets and variables > Actions, then run this workflow again."
-            exit 1
+          if [ -n "$KEYSTORE" ] && [ -n "$STORE_PASSWORD" ] && [ -n "$KEY_ALIAS" ] && [ -n "$KEY_PASSWORD" ]; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "Signing secrets are not configured. The installable debug APK was uploaded as a workflow artifact."
           fi
 
       - name: Prepare signing key
+        if: steps.signing.outputs.available == 'true'
         env:
           KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
         run: |
@@ -68,6 +79,7 @@ jobs:
           test -s "$RUNNER_TEMP/smaczki-release.jks"
 
       - name: Build signed APK
+        if: steps.signing.outputs.available == 'true'
         env:
           ANDROID_KEYSTORE_FILE: ${{ runner.temp }}/smaczki-release.jks
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
@@ -79,7 +91,8 @@ jobs:
           gradle -p android --no-daemon clean assembleRelease
           cp android/app/build/outputs/apk/release/app-release.apk SMACZKI.apk
 
-      - name: Publish APK release
+      - name: Publish signed APK release
+        if: steps.signing.outputs.available == 'true'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: android-v1.${{ github.run_number }}
