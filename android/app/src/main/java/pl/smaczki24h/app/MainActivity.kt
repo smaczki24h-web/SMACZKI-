@@ -138,15 +138,13 @@ class MainActivity : Activity() {
     private fun checkForUpdate() {
         thread(name = "smaczki-update-check") {
             val release = fetchLatestRelease() ?: return@thread
-            val installed = packageManager.getPackageInfo(packageName, 0).versionName ?: "1.0.0"
-            if (compareVersions(release.version, installed) <= 0) return@thread
+            val installed = packageManager.getPackageInfo(packageName, 0).versionName ?: "1.0.0-debug"
+            if (release.buildNumber <= installedBuildNumber(installed)) return@thread
             runOnUiThread {
                 AlertDialog.Builder(this)
                     .setTitle("DOSTĘPNA JEST NOWA WERSJA SMACZKÓW")
-                    .setMessage("Wersja ${release.version} jest gotowa do pobrania. Zainstaluj aktualizację bez odinstalowywania obecnej aplikacji.")
-                    .setPositiveButton("POBIERZ AKTUALIZACJĘ") { _, _ ->
-                        openExternal(Uri.parse(release.apkUrl))
-                    }
+                    .setMessage("Wersja ${release.version} jest gotowa do pobrania. Pobierz plik APK i uruchom instalację. W przypadku komunikatu o niezgodnym podpisie może być konieczne odinstalowanie poprzedniej wersji testowej.")
+                    .setPositiveButton("POBIERZ AKTUALIZACJĘ") { _, _ -> openExternal(Uri.parse(release.apkUrl)) }
                     .setNegativeButton("PÓŹNIEJ", null)
                     .show()
             }
@@ -166,18 +164,19 @@ class MainActivity : Activity() {
             if (connection.responseCode != HttpURLConnection.HTTP_OK) return null
             val json = JSONObject(connection.inputStream.bufferedReader().use { it.readText() })
             val tag = json.optString("tag_name")
-            val version = tag.substringAfterLast("v").takeIf { value -> value.split(".").size == 3 && value.split(".").all { it.toIntOrNull() != null } } ?: return null
+            val buildNumber = Regex("^android-debug-v(\\d+)$").matchEntire(tag)
+                ?.groupValues?.get(1)?.toIntOrNull() ?: return null
             val assets = json.optJSONArray("assets") ?: return null
             var apkUrl: String? = null
             for (i in 0 until assets.length()) {
                 val asset = assets.getJSONObject(i)
-                if (asset.optString("name") == "SMACZKI.apk") {
+                if (asset.optString("name") == "SMACZKI-debug.apk") {
                     apkUrl = asset.optString("browser_download_url")
                     break
                 }
             }
-            val url = apkUrl ?: return null
-            ReleaseInfo(version, url)
+            val url = apkUrl?.takeIf { it.startsWith("https://") } ?: return null
+            ReleaseInfo(tag, "1.0.$buildNumber-debug", buildNumber, url)
         } catch (_: Exception) {
             null
         } finally {
@@ -185,14 +184,9 @@ class MainActivity : Activity() {
         }
     }
 
-    private fun compareVersions(first: String, second: String): Int {
-        val a = first.split(".").map { it.toIntOrNull() ?: 0 }
-        val b = second.split(".").map { it.toIntOrNull() ?: 0 }
-        for (i in 0 until maxOf(a.size, b.size)) {
-            val diff = (a.getOrElse(i) { 0 }).compareTo(b.getOrElse(i) { 0 })
-            if (diff != 0) return diff
-        }
-        return 0
+    private fun installedBuildNumber(version: String): Int {
+        val match = Regex("^\\d+\\.\\d+\\.(\\d+)(?:-debug)?$").matchEntire(version)
+        return match?.groupValues?.get(1)?.toIntOrNull() ?: 0
     }
 
     private fun openExternal(uri: Uri): Boolean {
@@ -234,5 +228,5 @@ class MainActivity : Activity() {
         super.onDestroy()
     }
 
-    data class ReleaseInfo(val version: String, val apkUrl: String)
+    data class ReleaseInfo(val tag: String, val version: String, val buildNumber: Int, val apkUrl: String)
 }
