@@ -17,6 +17,15 @@
       "image_path": "gallery/eae5b72b-20bc-455d-8fe1-8893a49a9fc8.png",
       "publish_at": "2026-12-30T21:00:00.000Z",
       "views": 0
+    },
+    {
+      "id": "1d37f49a-eed1-4ed9-890f-011e222b7936",
+      "title": "SMACZEK NUMER: 524",
+      "description": "SZCZĘŚLIWEGO NOWEGO ROKU!",
+      "image_url": "https://raw.githubusercontent.com/smaczki24h-web/SMACZKI-/main/gallery/1d37f49a-eed1-4ed9-890f-011e222b7936.webp",
+      "image_path": "gallery/1d37f49a-eed1-4ed9-890f-011e222b7936.webp",
+      "publish_at": "2026-12-31T23:00:00.000Z",
+      "views": 0
     }
   ]
 }
