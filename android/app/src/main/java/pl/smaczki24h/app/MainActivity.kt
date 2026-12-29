@@ -39,6 +39,9 @@ class MainActivity : Activity() {
     private val latestReleaseApi = "https://api.github.com/repos/smaczki24h-web/SMACZKI-/releases/latest"
     private val channelId = "smaczki_updates"
     private val artworkChannelId = "smaczki_new_artwork"
+    private var startupCheckInProgress = false
+    private var homeContentLoaded = false
+    private var requiredUpdateDialog: AlertDialog? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -93,12 +96,9 @@ class MainActivity : Activity() {
             }
         }
 
-        if (savedInstanceState == null) {
-            webView.loadUrl(homeUrl)
-        } else {
-            webView.restoreState(savedInstanceState)
-        }
-        checkForUpdate()
+        // Najpierw sprawdź wersję. Treść aplikacji nie zostanie uruchomiona,
+        // dopóki dostępna aktualizacja nie zostanie zainstalowana.
+        checkForMandatoryUpdateBeforeLaunch(savedInstanceState)
     }
 
     private fun scheduleBackgroundUpdateChecks() {
@@ -147,19 +147,59 @@ class MainActivity : Activity() {
         }
     }
 
-    private fun checkForUpdate() {
-        thread(name = "smaczki-update-check") {
-            val release = fetchLatestRelease() ?: return@thread
+    private fun checkForMandatoryUpdateBeforeLaunch(savedInstanceState: Bundle?) {
+        if (startupCheckInProgress || homeContentLoaded) return
+        startupCheckInProgress = true
+        thread(name = "smaczki-startup-update-check") {
+            val release = fetchLatestRelease()
             val installed = packageManager.getPackageInfo(packageName, 0).versionName ?: "1.0.0-debug"
-            if (release.buildNumber <= installedBuildNumber(installed)) return@thread
             runOnUiThread {
-                AlertDialog.Builder(this)
-                    .setTitle("DOSTĘPNA JEST NOWA WERSJA SMACZKÓW")
-                    .setMessage("Wersja ${release.version} jest gotowa do pobrania. Pobierz plik APK i uruchom instalację. W przypadku komunikatu o niezgodnym podpisie może być konieczne odinstalowanie poprzedniej wersji testowej.")
-                    .setPositiveButton("POBIERZ AKTUALIZACJĘ") { _, _ -> openExternal(Uri.parse(release.apkUrl)) }
-                    .setNegativeButton("PÓŹNIEJ", null)
-                    .show()
+                startupCheckInProgress = false
+                if (isFinishing || isDestroyed) return@runOnUiThread
+
+                if (release != null && release.buildNumber > installedBuildNumber(installed)) {
+                    showMandatoryUpdateDialog(release)
+                } else {
+                    // Gdy GitHub jest chwilowo niedostępny, uruchom wersję już
+                    // zainstalowaną; ponowna kontrola nastąpi przy kolejnym starcie.
+                    loadHomeContent(savedInstanceState)
+                }
             }
+        }
+    }
+
+    private fun showMandatoryUpdateDialog(release: ReleaseInfo) {
+        if (isFinishing || isDestroyed) return
+        if (requiredUpdateDialog?.isShowing == true) return
+
+        requiredUpdateDialog = AlertDialog.Builder(this)
+            .setTitle("WYMAGANA AKTUALIZACJA SMACZKÓW")
+            .setMessage("Ta wersja aplikacji jest nieaktualna. Aby korzystać ze SMACZKÓW, zainstaluj wersję ${release.version}. Po pobraniu APK uruchom instalator. W przypadku komunikatu o niezgodnym podpisie może być konieczne odinstalowanie poprzedniej wersji testowej. Do czasu aktualizacji aplikacja pozostanie zablokowana.")
+            .setCancelable(false)
+            .setPositiveButton("POBIERZ I ZAKTUALIZUJ") { _, _ ->
+                openExternal(Uri.parse(release.apkUrl))
+            }
+            .create()
+        requiredUpdateDialog?.setCanceledOnTouchOutside(false)
+        requiredUpdateDialog?.show()
+        requiredUpdateDialog?.setCanceledOnTouchOutside(false)
+    }
+
+    private fun loadHomeContent(savedInstanceState: Bundle?) {
+        if (homeContentLoaded || isFinishing || isDestroyed) return
+        homeContentLoaded = true
+        if (savedInstanceState == null) {
+            webView.loadUrl(homeUrl)
+        } else {
+            webView.restoreState(savedInstanceState)
+            if (webView.url.isNullOrBlank()) webView.loadUrl(homeUrl)
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (::webView.isInitialized && !homeContentLoaded && !startupCheckInProgress) {
+            checkForMandatoryUpdateBeforeLaunch(null)
         }
     }
 
@@ -176,7 +216,7 @@ class MainActivity : Activity() {
             if (connection.responseCode != HttpURLConnection.HTTP_OK) return null
             val json = JSONObject(connection.inputStream.bufferedReader().use { it.readText() })
             val tag = json.optString("tag_name")
-            val buildNumber = Regex("^android-debug-v(\\d+)$").matchEntire(tag)
+            val buildNumber = Regex("^android-debug-v(?:1\\.)?(\\d+)$").matchEntire(tag)
                 ?.groupValues?.get(1)?.toIntOrNull() ?: return null
             val assets = json.optJSONArray("assets") ?: return null
             var apkUrl: String? = null
