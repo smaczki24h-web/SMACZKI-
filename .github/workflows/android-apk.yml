@@ -33,6 +33,11 @@ jobs:
         with:
           gradle-version: "8.9"
 
+      - name: Generate launcher icons from the current SMACZKI logo
+        run: |
+          python -m pip install --quiet Pillow
+          python android/create_icons.py
+
       - name: Verify Android project compiles
         run: gradle -p android --no-daemon assembleDebug
 
@@ -61,11 +66,6 @@ jobs:
         run: |
           echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/smaczki-release.jks"
           test -s "$RUNNER_TEMP/smaczki-release.jks"
-
-      - name: Generate launcher icons from the current SMACZKI logo
-        run: |
-          python -m pip install --quiet Pillow
-          python android/create_icons.py
 
       - name: Build signed APK
         env:
