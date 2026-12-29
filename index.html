@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#000000"><meta name="description" content="SMACZKI — galeria obrazów."><title>SMACZKI — galeria</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Special+Elite&family=Metal+Mania&family=Lilita+One&family=Knewave&family=New+Rocker&family=Special+Elite&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css?v=20261227-logo-jpg-dark-edge-fix"><style>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#000000"><meta name="description" content="SMACZKI — galeria obrazów."><title>SMACZKI — galeria</title><style>html,body{background:#000!important;background-color:#000!important;color:#fff}</style><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Special+Elite&family=Metal+Mania&family=Lilita+One&family=Knewave&family=New+Rocker&family=Special+Elite&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css?v=20261227-logo-jpg-dark-edge-fix"><style>
 #smaczki-start-screen{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:#000;opacity:1;visibility:visible;transition:opacity .45s ease,visibility .45s ease}
 #smaczki-start-screen img{display:block;width:min(88vw,520px);height:auto;object-fit:contain;background:#000}
 #smaczki-start-screen span{position:absolute;bottom:max(34px,env(safe-area-inset-bottom));left:0;right:0;color:#fff;text-align:center;font:600 19px 'DM Sans',sans-serif;letter-spacing:.38em}
@@ -31,7 +31,7 @@
  if(!screen)return;
  let hidden=false;
  const hide=()=>{if(hidden)return;hidden=true;screen.classList.add("is-hidden");window.setTimeout(()=>screen.remove(),550);};
- window.addEventListener("load",()=>window.setTimeout(hide,650),{once:true});
- window.setTimeout(hide,5000);
+ window.addEventListener("load",()=>window.setTimeout(hide,4000),{once:true});
+ window.setTimeout(hide,10000);
 })();
 </script></body></html>
