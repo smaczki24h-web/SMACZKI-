@@ -55,6 +55,18 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
+      - name: Publish installable unsigned-debug APK
+        if: always() && success()
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-debug-v1.${{ github.run_number }}
+          name: SMACZKI Android installer 1.0.${{ github.run_number }} (debug)
+          body: |
+            Instalator Android APK SMACZKI, kompilacja debug.
+            Ta wersja nie jest podpisana kluczem produkcyjnym i może wymagać odinstalowania przed aktualizacją.
+          files: output-debug/SMACZKI-debug.apk
+          make_latest: false
+
       - name: Check whether release signing secrets are configured
         id: signing
         env:
