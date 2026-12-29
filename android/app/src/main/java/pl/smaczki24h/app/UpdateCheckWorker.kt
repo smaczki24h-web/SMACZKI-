@@ -20,22 +20,18 @@ class UpdateCheckWorker(context: Context, params: WorkerParameters) : Worker(con
     override fun doWork(): Result {
         val latest = fetchLatestRelease() ?: return Result.retry()
         val installed = applicationContext.packageManager
-            .getPackageInfo(applicationContext.packageName, 0).versionName ?: "1.0.0"
-        if (compareVersions(latest.first, installed) <= 0) return Result.success()
+            .getPackageInfo(applicationContext.packageName, 0).versionName ?: "1.0.0-debug"
+        if (latest.buildNumber <= installedBuildNumber(installed)) return Result.success()
 
         val prefs = applicationContext.getSharedPreferences("smaczki_updates", Context.MODE_PRIVATE)
-        if (prefs.getString("notified_version", "") == latest.first) return Result.success()
+        if (prefs.getString("notified_version", "") == latest.tag) return Result.success()
 
         if (Build.VERSION.SDK_INT >= 33 &&
             applicationContext.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
         ) return Result.success()
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val channel = NotificationChannel(
-                CHANNEL_ID,
-                "Aktualizacje SMACZKÓW",
-                NotificationManager.IMPORTANCE_DEFAULT
-            )
+            val channel = NotificationChannel(CHANNEL_ID, "Aktualizacje SMACZKÓW", NotificationManager.IMPORTANCE_DEFAULT)
             applicationContext.getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
         }
 
@@ -43,26 +39,24 @@ class UpdateCheckWorker(context: Context, params: WorkerParameters) : Worker(con
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
         }
         val pendingIntent = PendingIntent.getActivity(
-            applicationContext,
-            7201,
-            launchIntent,
+            applicationContext, 7201, launchIntent,
             PendingIntent.FLAG_UPDATE_CURRENT or if (Build.VERSION.SDK_INT >= 23) PendingIntent.FLAG_IMMUTABLE else 0
         )
         val notification = NotificationCompat.Builder(applicationContext, CHANNEL_ID)
             .setSmallIcon(R.mipmap.ic_launcher)
             .setContentTitle("Nowa wersja SMACZKÓW")
             .setContentText("Dostępna jest aktualizacja aplikacji. Dotknij, aby ją pobrać.")
-            .setStyle(NotificationCompat.BigTextStyle().bigText("Dostępna jest wersja ${latest.first} aplikacji SMACZKI. Otwórz aplikację, aby pobrać aktualizację."))
+            .setStyle(NotificationCompat.BigTextStyle().bigText("Dostępna jest wersja ${latest.version} aplikacji SMACZKI. Dotknij powiadomienia, aby otworzyć aplikację i pobrać instalator."))
             .setContentIntent(pendingIntent)
             .setAutoCancel(true)
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
             .build()
         NotificationManagerCompat.from(applicationContext).notify(NOTIFICATION_ID, notification)
-        prefs.edit().putString("notified_version", latest.first).apply()
+        prefs.edit().putString("notified_version", latest.tag).apply()
         return Result.success()
     }
 
-    private fun fetchLatestRelease(): Pair<String, String>? {
+    private fun fetchLatestRelease(): ReleaseInfo? {
         var connection: HttpURLConnection? = null
         return try {
             connection = (URL(RELEASE_API).openConnection() as HttpURLConnection).apply {
@@ -75,12 +69,14 @@ class UpdateCheckWorker(context: Context, params: WorkerParameters) : Worker(con
             if (connection.responseCode != HttpURLConnection.HTTP_OK) return null
             val json = JSONObject(connection.inputStream.bufferedReader().use { it.readText() })
             val tag = json.optString("tag_name")
-            val version = tag.substringAfterLast("v").takeIf { value -> value.split(".").size == 3 && value.split(".").all { it.toIntOrNull() != null } } ?: return null
+            val buildNumber = Regex("^android-debug-v(\\d+)$").matchEntire(tag)
+                ?.groupValues?.get(1)?.toIntOrNull() ?: return null
             val assets = json.optJSONArray("assets") ?: return null
             for (i in 0 until assets.length()) {
                 val asset = assets.getJSONObject(i)
-                if (asset.optString("name") == "SMACZKI.apk") {
-                    return version to asset.optString("browser_download_url")
+                if (asset.optString("name") == "SMACZKI-debug.apk") {
+                    val apkUrl = asset.optString("browser_download_url")
+                    if (apkUrl.startsWith("https://")) return ReleaseInfo(tag, "1.0.$buildNumber-debug", buildNumber, apkUrl)
                 }
             }
             null
@@ -91,15 +87,12 @@ class UpdateCheckWorker(context: Context, params: WorkerParameters) : Worker(con
         }
     }
 
-    private fun compareVersions(first: String, second: String): Int {
-        val a = first.split(".").map { it.toIntOrNull() ?: 0 }
-        val b = second.split(".").map { it.toIntOrNull() ?: 0 }
-        for (i in 0 until maxOf(a.size, b.size)) {
-            val diff = a.getOrElse(i) { 0 }.compareTo(b.getOrElse(i) { 0 })
-            if (diff != 0) return diff
-        }
-        return 0
+    private fun installedBuildNumber(version: String): Int {
+        val match = Regex("^\\d+\\.\\d+\\.(\\d+)(?:-debug)?$").matchEntire(version)
+        return match?.groupValues?.get(1)?.toIntOrNull() ?: 0
     }
+
+    data class ReleaseInfo(val tag: String, val version: String, val buildNumber: Int, val apkUrl: String)
 
     companion object {
         private const val RELEASE_API = "https://api.github.com/repos/smaczki24h-web/SMACZKI-/releases/latest"
