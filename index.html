@@ -2,6 +2,12 @@
 <html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SMACZKI"><meta name="mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" sizes="180x180" type="image/jpeg" href="./logo-smaczki.jpg?v=20261229-ios-icon"><link rel="manifest" href="./manifest.webmanifest"><meta name="description" content="SMACZKI — galeria obrazów."><title>SMACZKI — galeria</title><style>html,body{background:#000!important;background-color:#000!important;color:#fff}</style><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Special+Elite&family=Metal+Mania&family=Lilita+One&family=Knewave&family=New+Rocker&family=Special+Elite&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css?v=20261227-logo-jpg-dark-edge-fix"><style>
 #smaczki-start-screen{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:#000;opacity:1;visibility:visible;transition:opacity .45s ease,visibility .45s ease}
 #smaczki-start-screen img{display:block;width:min(88vw,520px);height:auto;object-fit:contain;background:#000}
+#smaczki-start-progress{width:min(220px,58vw);margin-top:8px}
+#smaczki-start-progress-track{height:5px;overflow:hidden;border-radius:99px;background:#292929;border:1px solid #6f5a3b;box-shadow:0 0 12px #c9a66c22}
+#smaczki-start-progress-fill{display:block;width:0;height:100%;border-radius:99px;background:linear-gradient(90deg,#9d7845,#f0d19a);box-shadow:0 0 10px #d7b47788}
+#smaczki-start-screen.is-loading #smaczki-start-progress-fill{animation:smaczkiStartFill 4s linear forwards}
+#smaczki-start-progress-label{display:block;margin-top:8px;color:#d7b477;text-align:center;font:500 11px 'DM Sans',sans-serif;letter-spacing:.16em;font-variant-numeric:tabular-nums}
+@keyframes smaczkiStartFill{from{width:0}to{width:100%}}
 #smaczki-start-screen span{position:absolute;bottom:max(34px,env(safe-area-inset-bottom));left:0;right:0;color:#fff;text-align:center;font:600 19px 'DM Sans',sans-serif;letter-spacing:.38em}
 #smaczki-start-screen.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
 .smaczki-notice-toast{position:fixed;z-index:99990;left:16px;right:16px;top:max(16px,env(safe-area-inset-top));padding:16px 18px;border:1px solid #c9a66c;border-radius:14px;background:#080706;color:#fff;font:600 16px/1.45 'DM Sans',sans-serif;text-align:center;box-shadow:0 10px 35px #000b;animation:smaczkiNoticeIn .25s ease-out}
@@ -130,7 +136,7 @@ html body > main > section.next-publication > footer.smaczki-footer #footer-date
 })();
 </script>
 
-<div id="smaczki-start-screen" aria-label="SMACZKI — ekran startowy"><img src="logo-smaczki.jpg?v=20261208-static-original" alt="SMACZKI"><span>WELCOME</span></div>
+<div id="smaczki-start-screen" aria-label="SMACZKI — ekran startowy"><img src="logo-smaczki.jpg?v=20261208-static-original" alt="SMACZKI"><div id="smaczki-start-progress" role="progressbar" aria-label="Ładowanie aplikacji" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="smaczki-start-progress-track"><i id="smaczki-start-progress-fill"></i></div><output id="smaczki-start-progress-label">0%</output></div><span>WELCOME</span></div>
 <div class="space-dust" aria-hidden="true"><span>✦</span><span>🍟</span><span>✧</span><span>🥨</span><span>·</span><span>🍕</span><span>✦</span><span>🍿</span><span>·</span></div>
 <header class="masthead"><a class="logo" href="./" aria-label="SMACZKI — strona główna"><img src="logo-smaczki.jpg?v=20261208-static-original" alt="Logo SMACZKI" width="520" height="312"></a><p class="tagline tagline-first" data-current="OBRAZY, KTÓRE ZOSTAJĄ">OBRAZY, KTÓRE ZOSTAJĄ</p><p class="tagline tagline-memory" data-current="W PAMIĘCI">W PAMIĘCI</p></header>
 <main><section class="next-publication"><div class="publication-topline"></div><div id="upcoming-artwork-title" class="upcoming-artwork-title" hidden><span class="upcoming-artwork-title-label">TYTUŁ NASTĘPNEGO SMACZKA:</span><strong id="upcoming-artwork-title-value"></strong><span id="upcoming-artwork-thumbnail" class="upcoming-artwork-thumbnail" hidden aria-label="Miniatura następnego zaplanowanego Smaczka"><img id="upcoming-artwork-thumbnail-image" alt=""></span></div><h1 id="next-title"><span class="headline-line">Następny SMACZEK</span></h1><p id="next-detail">Kolejna publikacja nie jest jeszcze zaplanowana.</p><div class="countdown" id="next-date" hidden></div>
@@ -158,10 +164,29 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
 (function(){
  const screen=document.getElementById("smaczki-start-screen");
  if(!screen)return;
+ const progress=document.getElementById("smaczki-start-progress");
+ const label=document.getElementById("smaczki-start-progress-label");
  let hidden=false;
- const hide=()=>{if(hidden)return;hidden=true;screen.classList.add("is-hidden");window.setTimeout(()=>screen.remove(),550);};
- window.addEventListener("load",()=>window.setTimeout(hide,4000),{once:true});
- window.setTimeout(hide,10000);
+ let frame=0;
+ let startedAt=0;
+ const duration=4000;
+ const hide=()=>{if(hidden)return;hidden=true;cancelAnimationFrame(frame);screen.classList.add("is-hidden");window.setTimeout(()=>screen.remove(),550);};
+ const animateProgress=(timestamp)=>{
+  if(!startedAt)startedAt=timestamp;
+  const percent=Math.min(100,Math.floor(((timestamp-startedAt)/duration)*100));
+  if(progress)progress.setAttribute("aria-valuenow",String(percent));
+  if(label)label.textContent=percent+"%";
+  if(percent<100)frame=requestAnimationFrame(animateProgress);
+ };
+ const start=()=>{
+  if(hidden||startedAt)return;
+  screen.classList.add("is-loading");
+  frame=requestAnimationFrame(animateProgress);
+  window.setTimeout(hide,duration);
+ };
+ if(document.readyState==="complete")start();
+ else window.addEventListener("load",start,{once:true});
+ window.setTimeout(()=>{if(!startedAt)start();},10000);
 })();
 </script>
 <script>
