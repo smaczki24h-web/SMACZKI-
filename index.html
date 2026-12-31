@@ -7,6 +7,7 @@
 #smaczki-start-progress-fill{display:block;width:0;height:100%;border-radius:99px;background:linear-gradient(90deg,#9d7845,#f0d19a);box-shadow:0 0 10px #d7b47788}
 #smaczki-start-screen.is-loading #smaczki-start-progress-fill{animation:smaczkiStartFill 4s linear forwards}
 #smaczki-start-progress-label{display:block;margin-top:8px;color:#d7b477;text-align:center;font:500 11px 'DM Sans',sans-serif;letter-spacing:.16em;font-variant-numeric:tabular-nums}
+#smaczki-start-tagline{margin-top:5px;color:#d7b477;text-align:center;font:600 13px 'DM Sans',sans-serif;letter-spacing:.12em;text-shadow:0 0 10px #d7b47755}
 @keyframes smaczkiStartFill{from{width:0}to{width:100%}}
 #smaczki-start-screen span{position:absolute;bottom:max(34px,env(safe-area-inset-bottom));left:0;right:0;color:#fff;text-align:center;font:600 19px 'DM Sans',sans-serif;letter-spacing:.38em}
 #smaczki-start-screen.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
@@ -136,7 +137,7 @@ html body > main > section.next-publication > footer.smaczki-footer #footer-date
 })();
 </script>
 
-<div id="smaczki-start-screen" aria-label="SMACZKI — ekran startowy"><img src="logo-smaczki.jpg?v=20261208-static-original" alt="SMACZKI"><div id="smaczki-start-progress" role="progressbar" aria-label="Ładowanie aplikacji" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="smaczki-start-progress-track"><i id="smaczki-start-progress-fill"></i></div><output id="smaczki-start-progress-label">0%</output></div><span>WELCOME</span></div>
+<div id="smaczki-start-screen" aria-label="SMACZKI — ekran startowy"><img src="logo-smaczki.jpg?v=20261208-static-original" alt="SMACZKI"><div id="smaczki-start-progress" role="progressbar" aria-label="Ładowanie aplikacji" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="smaczki-start-progress-track"><i id="smaczki-start-progress-fill"></i></div><output id="smaczki-start-progress-label">0%</output></div><div id="smaczki-start-tagline">SMACZKI JEDZ OCZAMI</div><span>WELCOME</span></div>
 <div class="space-dust" aria-hidden="true"><span>✦</span><span>🍟</span><span>✧</span><span>🥨</span><span>·</span><span>🍕</span><span>✦</span><span>🍿</span><span>·</span></div>
 <header class="masthead"><a class="logo" href="./" aria-label="SMACZKI — strona główna"><img src="logo-smaczki.jpg?v=20261208-static-original" alt="Logo SMACZKI" width="520" height="312"></a><p class="tagline tagline-first" data-current="OBRAZY, KTÓRE ZOSTAJĄ">OBRAZY, KTÓRE ZOSTAJĄ</p><p class="tagline tagline-memory" data-current="W PAMIĘCI">W PAMIĘCI</p></header>
 <main><section class="next-publication"><div class="publication-topline"></div><div id="upcoming-artwork-title" class="upcoming-artwork-title" hidden><span class="upcoming-artwork-title-label">TYTUŁ NASTĘPNEGO SMACZKA:</span><strong id="upcoming-artwork-title-value"></strong><span id="upcoming-artwork-thumbnail" class="upcoming-artwork-thumbnail" hidden aria-label="Miniatura następnego zaplanowanego Smaczka"><img id="upcoming-artwork-thumbnail-image" alt=""></span></div><h1 id="next-title"><span class="headline-line">Następny SMACZEK</span></h1><p id="next-detail">Kolejna publikacja nie jest jeszcze zaplanowana.</p><div class="countdown" id="next-date" hidden></div>
