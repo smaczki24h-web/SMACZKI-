@@ -18,10 +18,14 @@ import java.net.URL
 import java.text.SimpleDateFormat
 import java.util.Locale
 import java.util.TimeZone
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
 
 class UpdateCheckWorker(context: Context, params: WorkerParameters) : Worker(context, params) {
     override fun doWork(): Result {
         val galleryChecked = checkForNewArtwork()
+        if (galleryChecked) checkForUpcomingArtworkReminder()
         checkForAppUpdate()
         return if (galleryChecked) Result.success() else Result.retry()
     }
@@ -92,6 +96,70 @@ class UpdateCheckWorker(context: Context, params: WorkerParameters) : Worker(con
         }
     }
 
+    /** Przypomina co około 4 godziny o najbliższym zaplanowanym SMACZKU. */
+    private fun checkForUpcomingArtworkReminder() {
+        var connection: HttpURLConnection? = null
+        try {
+            connection = (URL(GALLERY_URL).openConnection() as HttpURLConnection).apply {
+                requestMethod = "GET"
+                connectTimeout = 10000
+                readTimeout = 10000
+                setRequestProperty("Cache-Control", "no-cache")
+                setRequestProperty("User-Agent", "SMACZKI-Android")
+            }
+            if (connection.responseCode != HttpURLConnection.HTTP_OK) return
+            val json = JSONObject(connection.inputStream.bufferedReader().use { it.readText() })
+            val artworks = json.optJSONArray("artworks") ?: return
+            val now = System.currentTimeMillis()
+            var nextId: String? = null
+            var nextTitle = "NOWY SMACZEK"
+            var nextPublishAt = Long.MAX_VALUE
+            for (i in 0 until artworks.length()) {
+                val artwork = artworks.optJSONObject(i) ?: continue
+                val id = artwork.optString("id").takeIf { it.isNotBlank() } ?: continue
+                val publishAt = parsePublishDate(artwork.optString("publish_at"))
+                if (publishAt > now && publishAt < nextPublishAt) {
+                    nextId = id
+                    nextTitle = artwork.optString("title").ifBlank { "NOWY SMACZEK" }
+                    nextPublishAt = publishAt
+                }
+            }
+            val id = nextId ?: return
+            val prefs = applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+            val previousId = prefs.getString(KEY_REMINDER_ARTWORK_ID, null)
+            val lastReminderAt = prefs.getLong(KEY_REMINDER_SENT_AT, 0L)
+            if (id != previousId || now - lastReminderAt >= TimeUnit.HOURS.toMillis(4)) {
+                val localDateTime = Instant.ofEpochMilli(nextPublishAt).atZone(ZoneId.systemDefault())
+                    .format(DateTimeFormatter.ofPattern("dd.MM.yyyy 'o' HH:mm", Locale("pl", "PL")))
+                showUpcomingArtworkReminder(nextTitle, localDateTime)
+                prefs.edit().putString(KEY_REMINDER_ARTWORK_ID, id).putLong(KEY_REMINDER_SENT_AT, now).apply()
+            }
+        } catch (_: Exception) {
+            // Błąd sieci nie powinien zatrzymywać pozostałych kontroli.
+        } finally {
+            connection?.disconnect()
+        }
+    }
+
+    private fun showUpcomingArtworkReminder(title: String, publishDate: String) {
+        if (Build.VERSION.SDK_INT >= 33 && applicationContext.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val channel = NotificationChannel(ARTWORK_CHANNEL_ID, "Nowe SMACZKI", NotificationManager.IMPORTANCE_HIGH)
+            applicationContext.getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
+        }
+        val launchIntent = Intent(applicationContext, MainActivity::class.java).apply {
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+        }
+        val pendingIntent = PendingIntent.getActivity(applicationContext, UPCOMING_REMINDER_NOTIFICATION_ID, launchIntent,
+            PendingIntent.FLAG_UPDATE_CURRENT or if (Build.VERSION.SDK_INT >= 23) PendingIntent.FLAG_IMMUTABLE else 0)
+        val message = "$title pojawi się: $publishDate."
+        val notification = NotificationCompat.Builder(applicationContext, ARTWORK_CHANNEL_ID)
+            .setSmallIcon(R.mipmap.ic_launcher).setContentTitle("NADCHODZĄCY SMACZEK")
+            .setContentText(message)
+            .setStyle(NotificationCompat.BigTextStyle().bigText("$message Aplikacja będzie przypominać co 4 godziny aż do publikacji."))
+            .setContentIntent(pendingIntent).setAutoCancel(true).setPriority(NotificationCompat.PRIORITY_HIGH).build()
+        NotificationManagerCompat.from(applicationContext).notify(UPCOMING_REMINDER_NOTIFICATION_ID, notification)
+    }
     private fun parsePublishDate(value: String): Long {
         val formats = listOf("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", "yyyy-MM-dd'T'HH:mm:ss'Z'")
         for (format in formats) {
@@ -226,9 +294,12 @@ class UpdateCheckWorker(context: Context, params: WorkerParameters) : Worker(con
         private const val KEY_LAST_ARTWORK_ID = "last_seen_gallery_artwork_id"
         private const val KEY_LAST_ARTWORK_PUBLISH_AT = "last_seen_gallery_artwork_publish_at"
         private const val KEY_NOTIFIED_VERSION = "notified_version"
+        private const val KEY_REMINDER_ARTWORK_ID = "upcoming_reminder_artwork_id"
+        private const val KEY_REMINDER_SENT_AT = "upcoming_reminder_sent_at"
         private const val UPDATE_CHANNEL_ID = "smaczki_updates"
         private const val ARTWORK_CHANNEL_ID = "smaczki_new_artwork"
         private const val UPDATE_NOTIFICATION_ID = 7201
         private const val ARTWORK_NOTIFICATION_ID = 7202
+        private const val UPCOMING_REMINDER_NOTIFICATION_ID = 7203
     }
 }
