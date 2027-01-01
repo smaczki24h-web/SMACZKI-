@@ -256,7 +256,7 @@ class MainActivity : Activity() {
     private fun fetchUpdateManifest(): ReleaseInfo? {
         var connection: HttpURLConnection? = null
         return try {
-            connection = (URL("https://raw.githubusercontent.com/smaczki24h-web/SMACZKI-/main/android-update.json").openConnection() as HttpURLConnection).apply {
+            connection = (URL("https://smaczki24h-web.github.io/SMACZKI-/android-update.json").openConnection() as HttpURLConnection).apply {
                 requestMethod = "GET"
                 connectTimeout = 10000
                 readTimeout = 10000
