@@ -62,7 +62,13 @@ for (const art of due) {
   const titleNumber = String(art.title || "").match(/SMACZEK\s+NUMER:\s*(\d+)/i);
   const requestedNumber = titleNumber ? Number(titleNumber[1]) : null;
   let archiveNumber = requestedNumber;
-  if (!Number.isInteger(archiveNumber) || archiveNumber < 1 || usedArchiveNumbers.has(archiveNumber)) {
+  if (Number.isInteger(archiveNumber) && archiveNumber > 0 && usedArchiveNumbers.has(archiveNumber)) {
+    console.warn("Skipping archive: archive number already exists", archiveNumber, "for artwork", artworkId);
+    archiveSkipped++;
+    await fs.rm(archivePath, { force: true });
+    continue;
+  }
+  if (!Number.isInteger(archiveNumber) || archiveNumber < 1) {
     archiveNumber = nextArchiveNumber;
     while (usedArchiveNumbers.has(archiveNumber)) archiveNumber++;
   }
