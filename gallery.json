@@ -26,6 +26,15 @@
       "image_path": "gallery/7fa121ba-2c6a-4aa3-b5d9-30940f4e7c2f.png",
       "publish_at": "2027-01-01T22:59:00.000Z",
       "views": 0
+    },
+    {
+      "id": "47790abd-caac-4288-834e-362177987c00",
+      "title": "SMACZEK NUMER: 527",
+      "description": "POSTANOWIENIE",
+      "image_url": "https://raw.githubusercontent.com/smaczki24h-web/SMACZKI-/main/gallery/47790abd-caac-4288-834e-362177987c00.png",
+      "image_path": "gallery/47790abd-caac-4288-834e-362177987c00.png",
+      "publish_at": "2027-01-02T20:00:00.000Z",
+      "views": 0
     }
   ]
 }
