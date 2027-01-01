@@ -151,7 +151,10 @@ class MainActivity : Activity() {
         if (startupCheckInProgress || homeContentLoaded) return
         startupCheckInProgress = true
         thread(name = "smaczki-startup-update-check") {
-            // GitHub Releases API bywa niedostępne na części sieci/telefonów (limit API lub filtr operatora).\n            // Wtedy użyj prostego manifestu z repozytorium jako zapasowego źródła kontroli wersji.\n            val release = fetchLatestRelease() ?: fetchUpdateManifest()\n            val installed = packageManager.getPackageInfo(packageName, 0).versionName ?: "1.0.0-debug"
+            // GitHub Releases API bywa niedostępne na części sieci/telefonów (limit API lub filtr operatora).
+            // Wtedy użyj prostego manifestu z repozytorium jako zapasowego źródła kontroli wersji.
+            val release = fetchLatestRelease() ?: fetchUpdateManifest()
+            val installed = packageManager.getPackageInfo(packageName, 0).versionName ?: "1.0.0-debug"
             runOnUiThread {
                 startupCheckInProgress = false
                 if (isFinishing || isDestroyed) return@runOnUiThread
