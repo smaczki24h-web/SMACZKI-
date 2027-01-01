@@ -166,38 +166,79 @@ public class MainActivity extends Activity {
 
     private void checkForMandatoryUpdate() {
         new Thread(() -> {
-            HttpURLConnection connection = null;
-            try {
-                connection = (HttpURLConnection) new URL(UPDATE_CONFIG).openConnection();
-                connection.setConnectTimeout(7000);
-                connection.setReadTimeout(7000);
-                connection.setUseCaches(false);
-                StringBuilder data = new StringBuilder();
-                try (BufferedReader reader = new BufferedReader(new InputStreamReader(connection.getInputStream(), "UTF-8"))) {
-                    String line;
-                    while ((line = reader.readLine()) != null) data.append(line);
+            Exception lastError = null;
+            JSONObject config = null;
+            String[] configUrls = new String[] {
+                UPDATE_CONFIG,
+                "https://github.com/smaczki24h-web/SMACZKI-/raw/refs/heads/main/android-update.json"
+            };
+            for (String configUrl : configUrls) {
+                HttpURLConnection connection = null;
+                try {
+                    connection = (HttpURLConnection) new URL(configUrl).openConnection();
+                    connection.setConnectTimeout(15000);
+                    connection.setReadTimeout(15000);
+                    connection.setUseCaches(false);
+                    connection.setInstanceFollowRedirects(true);
+                    connection.setRequestProperty("User-Agent", "Smaczki24h-Android");
+                    connection.setRequestProperty("Accept", "application/json");
+                    int status = connection.getResponseCode();
+                    if (status != HttpURLConnection.HTTP_OK) {
+                        throw new java.io.IOException("HTTP " + status);
+                    }
+                    StringBuilder data = new StringBuilder();
+                    try (BufferedReader reader = new BufferedReader(new InputStreamReader(connection.getInputStream(), "UTF-8"))) {
+                        String line;
+                        while ((line = reader.readLine()) != null) data.append(line);
+                    }
+                    config = new JSONObject(data.toString());
+                    if (!config.has("minimumVersionCode")) throw new java.io.IOException("Brak minimumVersionCode");
+                    break;
+                } catch (Exception e) {
+                    lastError = e;
+                } finally {
+                    if (connection != null) connection.disconnect();
                 }
-                JSONObject config = new JSONObject(data.toString());
-                int required = config.optInt("minimumVersionCode", 1);
-                int installed = getPackageManager().getPackageInfo(getPackageName(), 0).versionCode;
-                String url = config.optString("downloadUrl", UPDATE_PAGE);
-                if (installed < required) runOnUiThread(() -> {
-                    if (isFinishing() || isDestroyed()) return;
-                    new AlertDialog.Builder(this)
-                        .setTitle("Wymagana aktualizacja Smaczki24h")
-                        .setMessage("Dostępna jest nowsza wersja aplikacji. Zaktualizuj ją, aby dalej korzystać ze Smaczków.")
-                        .setCancelable(false)
-                        .setPositiveButton("AKTUALIZUJ", (dialog, which) -> {
-                            try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))); }
-                            catch (ActivityNotFoundException ignored) { }
-                            finish();
-                        }).show();
-                });
-            } catch (Exception ignored) {
-            } finally {
-                if (connection != null) connection.disconnect();
             }
+
+            if (config == null) {
+                runOnUiThread(() -> showUpdateCheckError());
+                return;
+            }
+
+            final int required = config.optInt("minimumVersionCode", Integer.MAX_VALUE);
+            final int installed;
+            try {
+                installed = getPackageManager().getPackageInfo(getPackageName(), 0).versionCode;
+            } catch (Exception e) {
+                runOnUiThread(() -> showUpdateCheckError());
+                return;
+            }
+            final String downloadUrl = config.optString("downloadUrl", UPDATE_PAGE);
+            if (installed < required) runOnUiThread(() -> {
+                if (isFinishing() || isDestroyed()) return;
+                new AlertDialog.Builder(this)
+                    .setTitle("Wymagana aktualizacja Smaczki24h")
+                    .setMessage("Dostępna jest nowsza wersja aplikacji. Zainstaluj aktualizację, aby dalej korzystać ze Smaczków.")
+                    .setCancelable(false)
+                    .setPositiveButton("POBIERZ AKTUALIZACJĘ", (dialog, which) -> {
+                        try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(downloadUrl))); }
+                        catch (ActivityNotFoundException ignored) { }
+                        finish();
+                    }).show();
+            });
         }).start();
+    }
+
+    private void showUpdateCheckError() {
+        if (isFinishing() || isDestroyed()) return;
+        new AlertDialog.Builder(this)
+            .setTitle("NIE MOŻNA SPRAWDZIĆ AKTUALIZACJI")
+            .setMessage("Nie udało się połączyć z serwerem aktualizacji. Sprawdź połączenie z internetem i spróbuj ponownie. Dostęp do aplikacji pozostaje zablokowany do czasu pomyślnego sprawdzenia.")
+            .setCancelable(false)
+            .setPositiveButton("PONÓW SPRAWDZANIE", (dialog, which) -> checkForMandatoryUpdate())
+            .setNegativeButton("ZAMKNIJ APLIKACJĘ", (dialog, which) -> finish())
+            .show();
     }
 
     private void schedulePublicationSync() {
