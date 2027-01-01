@@ -17,6 +17,15 @@
       "image_path": "gallery/cea0fd64-5ddc-4833-82a5-19a432f90dcc.jpg",
       "publish_at": "2027-01-01T18:00:00.000Z",
       "views": 0
+    },
+    {
+      "id": "7fa121ba-2c6a-4aa3-b5d9-30940f4e7c2f",
+      "title": "SMACZEK NUMER: 526",
+      "description": "FAJERWERKI NA TRZY",
+      "image_url": "https://raw.githubusercontent.com/smaczki24h-web/SMACZKI-/main/gallery/7fa121ba-2c6a-4aa3-b5d9-30940f4e7c2f.png",
+      "image_path": "gallery/7fa121ba-2c6a-4aa3-b5d9-30940f4e7c2f.png",
+      "publish_at": "2027-01-01T22:59:00.000Z",
+      "views": 0
     }
   ]
 }
