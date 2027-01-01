@@ -151,8 +151,7 @@ class MainActivity : Activity() {
         if (startupCheckInProgress || homeContentLoaded) return
         startupCheckInProgress = true
         thread(name = "smaczki-startup-update-check") {
-            val release = fetchLatestRelease()
-            val installed = packageManager.getPackageInfo(packageName, 0).versionName ?: "1.0.0-debug"
+            // GitHub Releases API bywa niedostępne na części sieci/telefonów (limit API lub filtr operatora).\n            // Wtedy użyj prostego manifestu z repozytorium jako zapasowego źródła kontroli wersji.\n            val release = fetchLatestRelease() ?: fetchUpdateManifest()\n            val installed = packageManager.getPackageInfo(packageName, 0).versionName ?: "1.0.0-debug"
             runOnUiThread {
                 startupCheckInProgress = false
                 if (isFinishing || isDestroyed) return@runOnUiThread
@@ -247,6 +246,29 @@ class MainActivity : Activity() {
             }
             val url = apkUrl?.takeIf { it.startsWith("https://") } ?: return null
             ReleaseInfo(tag, "1.0.${buildNumber}-debug", buildNumber, url)
+        } catch (_: Exception) {
+            null
+        } finally {
+            connection?.disconnect()
+        }
+    }
+
+    private fun fetchUpdateManifest(): ReleaseInfo? {
+        var connection: HttpURLConnection? = null
+        return try {
+            connection = (URL("https://raw.githubusercontent.com/smaczki24h-web/SMACZKI-/main/android-update.json").openConnection() as HttpURLConnection).apply {
+                requestMethod = "GET"
+                connectTimeout = 10000
+                readTimeout = 10000
+                setRequestProperty("Cache-Control", "no-cache")
+                setRequestProperty("User-Agent", "SMACZKI-Android")
+            }
+            if (connection.responseCode != HttpURLConnection.HTTP_OK) return null
+            val json = JSONObject(connection.inputStream.bufferedReader().use { it.readText() })
+            val minimumVersionCode = json.optInt("minimumVersionCode", -1)
+            val apkUrl = json.optString("downloadUrl")
+            if (minimumVersionCode < 1 || !apkUrl.startsWith("https://")) return null
+            ReleaseInfo("manifest-minimum-v$minimumVersionCode", "1.0.$minimumVersionCode", minimumVersionCode, apkUrl)
         } catch (_: Exception) {
             null
         } finally {
