@@ -69,6 +69,10 @@ public class MainActivity extends Activity {
 
         WebSettings settings = webView.getSettings();
         settings.setJavaScriptEnabled(true);
+        // Rozpoznaj natywną aplikację, aby strona nie zasłaniała galerii ekranem instalacji APK.
+        settings.setUserAgentString(settings.getUserAgentString() + " SMACZKI-Android");
+        // Zawsze pobieraj aktualne pliki strony i dane galerii/archiwum.
+        settings.setCacheMode(WebSettings.LOAD_NO_CACHE);
         // Dopasuj stronę do szerokości urządzenia; bez stałego skalowania 92%.
         settings.setUseWideViewPort(true);
         settings.setLoadWithOverviewMode(true);
@@ -96,28 +100,9 @@ public class MainActivity extends Activity {
             @Override
             public void onPageFinished(WebView view, String url) {
                 super.onPageFinished(view, url);
-                // Dopasuj ekran zapowiedzi do rzeczywistej wysokości urządzenia.
-                // Skalowanie obejmuje cały panel, zachowuje proporcje i centruje go.
-                view.evaluateJavascript("document.documentElement.style.userSelect='none';document.documentElement.style.webkitUserSelect='none';document.addEventListener('contextmenu',function(e){e.preventDefault();},true);['copy','cut','paste','selectstart'].forEach(function(n){document.addEventListener(n,function(e){e.preventDefault();},true);});", null);
-                String fitScript = "(function(){"
-                    + "if(window.__smaczkiFitInstalled)return;window.__smaczkiFitInstalled=true;"
-                    + "function fit(){var el=document.querySelector('.next-publication');if(!el)return;"
-                    + "el.style.transform='none';el.style.transformOrigin='top center';"
-                    + "el.style.marginBottom='0px';el.style.minHeight='0';"
-                    + "var h=Math.max(el.scrollHeight,el.getBoundingClientRect().height);"
-                    + "var vh=document.documentElement.clientHeight||window.innerHeight;"
-                    + "if(!h||!vh)return;var scale=Math.min(1,(vh-8)/h);"
-                    + "el.style.transform='translateY(26px) scale('+scale+')';"
-                    + "el.style.marginBottom=(-h*(1-scale)+26)+'px';"
-                    + "el.style.width='100%';el.style.position='relative';"
-                    + "}"
-                    + "fit();window.addEventListener('resize',fit);"
-                    + "if(window.ResizeObserver){var ro=new ResizeObserver(fit);"
-                    + "var target=document.querySelector('.next-publication');if(target)ro.observe(target);}"
-                    + "if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);"
-                    + "setTimeout(fit,500);setTimeout(fit,1500);"
-                    + "})();";
-                view.evaluateJavascript(fitScript, null);
+                // Nie nakładaj transformacji na sekcję startową — galeria i archiwum
+                // muszą zachować oryginalny układ strony internetowej.
+
             }
         });
 
@@ -158,8 +143,8 @@ public class MainActivity extends Activity {
             }
         });
 
-        if (savedInstanceState != null) webView.restoreState(savedInstanceState);
-        else webView.loadUrl(HOME);
+        // Nie przywracaj starego stanu WebView, który mógł zachować ekran nakładki.
+        webView.loadUrl(HOME);
         checkForMandatoryUpdate();
     }
 
