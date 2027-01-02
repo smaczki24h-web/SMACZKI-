@@ -29,7 +29,75 @@ class UpdateCheckWorker(context: Context, params: WorkerParameters) : Worker(con
         val galleryChecked = checkForNewArtwork()
         if (galleryChecked) checkForUpcomingArtworkReminder()
         checkForAppUpdate()
+        checkForAdminUpdateNotice()
         return if (galleryChecked) Result.success() else Result.retry()
+    }
+
+    /**
+     * Odczytuje przełącznik administratora i wysyła powiadomienie systemowe w tle.
+     * Dotknięcie powiadomienia otwiera stronę SMACZKI24h z aktualnym instalatorem APK.
+     */
+    private fun checkForAdminUpdateNotice() {
+        var connection: HttpURLConnection? = null
+        try {
+            connection = (URL(ADMIN_CONTROL_URL + "?ts=" + System.currentTimeMillis()).openConnection() as HttpURLConnection).apply {
+                requestMethod = "GET"
+                connectTimeout = 10000
+                readTimeout = 10000
+                setRequestProperty("Cache-Control", "no-cache")
+                setRequestProperty("User-Agent", "SMACZKI-Android")
+            }
+            if (connection.responseCode != HttpURLConnection.HTTP_OK) return
+            val config = JSONObject(connection.inputStream.bufferedReader().use { it.readText() })
+            val enabled = config.optBoolean("showUpdateNotice", false)
+            val noticeId = config.optString("noticeId", "")
+            val prefs = applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+            if (!enabled || noticeId.isBlank()) {
+                NotificationManagerCompat.from(applicationContext).cancel(ADMIN_NOTICE_NOTIFICATION_ID)
+                prefs.edit().remove(KEY_ADMIN_NOTICE_ID).apply()
+                return
+            }
+            if (prefs.getString(KEY_ADMIN_NOTICE_ID, "") == noticeId) return
+            if (Build.VERSION.SDK_INT >= 33 &&
+                applicationContext.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+            ) return
+
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                val channel = NotificationChannel(
+                    ADMIN_NOTICE_CHANNEL_ID,
+                    "Komunikaty administratora SMACZKI",
+                    NotificationManager.IMPORTANCE_DEFAULT
+                ).apply {
+                    description = "Powiadomienia o konieczności aktualizacji aplikacji SMACZKI"
+                }
+                applicationContext.getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
+            }
+
+            val launchIntent = Intent(Intent.ACTION_VIEW, Uri.parse(HOME_URL)).apply {
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+            val pendingIntent = PendingIntent.getActivity(
+                applicationContext, ADMIN_NOTICE_NOTIFICATION_ID, launchIntent,
+                PendingIntent.FLAG_UPDATE_CURRENT or if (Build.VERSION.SDK_INT >= 23) PendingIntent.FLAG_IMMUTABLE else 0
+            )
+            val notification = NotificationCompat.Builder(applicationContext, ADMIN_NOTICE_CHANNEL_ID)
+                .setSmallIcon(R.mipmap.ic_launcher)
+                .setContentTitle("AKTUALIZACJA APLIKACJI SMACZKI")
+                .setContentText("Dostępna jest aktualizacja. Dotknij, aby otworzyć stronę pobierania.")
+                .setStyle(NotificationCompat.BigTextStyle().bigText(
+                    "Administrator udostępnił informację o konieczności aktualizacji aplikacji SMACZKI. Dotknij powiadomienia, aby otworzyć stronę SMACZKI24h z aktualnym instalatorem APK."
+                ))
+                .setContentIntent(pendingIntent)
+                .setAutoCancel(true)
+                .setPriority(NotificationCompat.PRIORITY_DEFAULT)
+                .build()
+            NotificationManagerCompat.from(applicationContext).notify(ADMIN_NOTICE_NOTIFICATION_ID, notification)
+            prefs.edit().putString(KEY_ADMIN_NOTICE_ID, noticeId).apply()
+        } catch (_: Exception) {
+            // Błąd sieci nie przerywa pozostałych kontroli harmonogramu.
+        } finally {
+            connection?.disconnect()
+        }
     }
 
     /**
@@ -293,17 +361,21 @@ class UpdateCheckWorker(context: Context, params: WorkerParameters) : Worker(con
 
     companion object {
         private const val GALLERY_URL = "https://raw.githubusercontent.com/smaczki24h-web/SMACZKI-/main/gallery.json"
+        private const val ADMIN_CONTROL_URL = "https://raw.githubusercontent.com/smaczki24h-web/SMACZKI-/main/app-control.json"
         private const val RELEASE_API = "https://api.github.com/repos/smaczki24h-web/SMACZKI-/releases/latest"
         private const val HOME_URL = "https://smaczki24h-web.github.io/SMACZKI-/"
         private const val PREFS_NAME = "smaczki_updates"
         private const val KEY_LAST_ARTWORK_ID = "last_seen_gallery_artwork_id"
         private const val KEY_LAST_ARTWORK_PUBLISH_AT = "last_seen_gallery_artwork_publish_at"
         private const val KEY_NOTIFIED_VERSION = "notified_version"
+        private const val KEY_ADMIN_NOTICE_ID = "admin_update_notice_id"
         private const val KEY_REMINDER_ARTWORK_ID = "upcoming_reminder_artwork_id"
         private const val KEY_REMINDER_SENT_AT = "upcoming_reminder_sent_at"
         private const val UPDATE_CHANNEL_ID = "smaczki_updates"
+        private const val ADMIN_NOTICE_CHANNEL_ID = "smaczki_admin_update_notice"
         private const val ARTWORK_CHANNEL_ID = "smaczki_new_artwork"
         private const val UPDATE_NOTIFICATION_ID = 7201
+        private const val ADMIN_NOTICE_NOTIFICATION_ID = 7204
         private const val ARTWORK_NOTIFICATION_ID = 7202
         private const val UPCOMING_REMINDER_NOTIFICATION_ID = 7203
     }
