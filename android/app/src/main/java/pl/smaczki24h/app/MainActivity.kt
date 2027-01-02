@@ -96,9 +96,8 @@ class MainActivity : Activity() {
             }
         }
 
-        // Najpierw sprawdź wersję. Treść aplikacji nie zostanie uruchomiona,
-        // dopóki dostępna aktualizacja nie zostanie zainstalowana.
-        checkForMandatoryUpdateBeforeLaunch(savedInstanceState)
+        // Nie blokuj startu aplikacji kontrolą wersji. Administrator może
+        // niezależnie włączyć informacyjny komunikat o aktualizacji.
     }
 
     private fun scheduleBackgroundUpdateChecks() {
@@ -147,64 +146,6 @@ class MainActivity : Activity() {
         }
     }
 
-    private fun checkForMandatoryUpdateBeforeLaunch(savedInstanceState: Bundle?) {
-        if (startupCheckInProgress || homeContentLoaded) return
-        startupCheckInProgress = true
-        thread(name = "smaczki-startup-update-check") {
-            // GitHub Releases API bywa niedostępne na części sieci/telefonów (limit API lub filtr operatora).
-            // Wtedy użyj prostego manifestu z repozytorium jako zapasowego źródła kontroli wersji.
-            val release = fetchLatestRelease() ?: fetchUpdateManifest()
-            val installed = packageManager.getPackageInfo(packageName, 0).versionName ?: "1.0.0-debug"
-            runOnUiThread {
-                startupCheckInProgress = false
-                if (isFinishing || isDestroyed) return@runOnUiThread
-
-                when {
-                    release == null -> showUpdateCheckErrorDialog(savedInstanceState)
-                    release.buildNumber > installedBuildNumber(installed) -> showMandatoryUpdateDialog(release)
-                    else -> checkForAdminUpdateNotice(savedInstanceState)
-                }
-            }
-        }
-    }
-
-    private fun showUpdateCheckErrorDialog(savedInstanceState: Bundle?) {
-        if (isFinishing || isDestroyed) return
-        if (requiredUpdateDialog?.isShowing == true) return
-
-        requiredUpdateDialog = AlertDialog.Builder(this)
-            .setTitle("NIE MOŻNA SPRAWDZIĆ AKTUALIZACJI")
-            .setMessage("Aby uruchomić SMACZKI, aplikacja musi najpierw połączyć się z serwerem i potwierdzić aktualną wersję. Sprawdź połączenie z internetem i spróbuj ponownie. Dostęp do aplikacji pozostaje zablokowany do czasu pomyślnego sprawdzenia.")
-            .setCancelable(false)
-            .setPositiveButton("PONÓW SPRAWDZANIE") { _, _ ->
-                checkForMandatoryUpdateBeforeLaunch(savedInstanceState)
-            }
-            .setNegativeButton("ZAMKNIJ APLIKACJĘ") { _, _ ->
-                finish()
-            }
-            .create()
-        requiredUpdateDialog?.setCanceledOnTouchOutside(false)
-        requiredUpdateDialog?.show()
-        requiredUpdateDialog?.setCanceledOnTouchOutside(false)
-    }
-
-    private fun showMandatoryUpdateDialog(release: ReleaseInfo) {
-        if (isFinishing || isDestroyed) return
-        if (requiredUpdateDialog?.isShowing == true) return
-
-        requiredUpdateDialog = AlertDialog.Builder(this)
-            .setTitle("WYMAGANA AKTUALIZACJA SMACZKÓW")
-            .setMessage("Ta wersja aplikacji jest nieaktualna. Aby korzystać ze SMACZKÓW, zainstaluj wersję ${release.version}. Po pobraniu APK uruchom instalator. W przypadku komunikatu o niezgodnym podpisie może być konieczne odinstalowanie poprzedniej wersji testowej. Do czasu aktualizacji aplikacja pozostanie zablokowana.")
-            .setCancelable(false)
-            .setPositiveButton("POBIERZ I ZAKTUALIZUJ") { _, _ ->
-                openExternal(Uri.parse(release.apkUrl))
-            }
-            .create()
-        requiredUpdateDialog?.setCanceledOnTouchOutside(false)
-        requiredUpdateDialog?.show()
-        requiredUpdateDialog?.setCanceledOnTouchOutside(false)
-    }
-
     private fun checkForAdminUpdateNotice(savedInstanceState: Bundle?) {
         thread(name = "smaczki-admin-update-notice") {
             val enabled = try {
@@ -234,15 +175,14 @@ class MainActivity : Activity() {
         if (isFinishing || isDestroyed) return
         val downloadUrl = "https://github.com/smaczki24h-web/SMACZKI-/releases/latest"
         requiredUpdateDialog = AlertDialog.Builder(this)
-            .setTitle("WYMAGANA AKTUALIZACJA APLIKACJI")
-            .setMessage("Administrator wymaga pobrania aktualizacji aplikacji SMACZKI. Otwórz stronę pobierania najnowszej wersji, zainstaluj ją, a następnie uruchom aplikację ponownie.")
+            .setTitle("AKTUALIZACJA APLIKACJI SMACZKI")
+            .setMessage("Administrator informuje o dostępnej aktualizacji aplikacji. Możesz pobrać ją teraz lub przejść dalej do SMACZKÓW.")
             .setCancelable(true)
             .setPositiveButton("POBIERZ AKTUALIZACJĘ") { _, _ ->
-                // Keep the app gate pending. When the user returns after installing
-                // the APK, onResume checks the installed version and admin switch again.
                 openExternal(Uri.parse(downloadUrl))
+                loadHomeContent(savedInstanceState)
             }
-            .setNegativeButton("KONTYNUUJ") { _, _ ->
+            .setNegativeButton("PRZEJDŹ DO APLIKACJI") { _, _ ->
                 loadHomeContent(savedInstanceState)
             }
             .create()
@@ -262,70 +202,6 @@ class MainActivity : Activity() {
 
     override fun onResume() {
         super.onResume()
-        if (::webView.isInitialized && !homeContentLoaded && !startupCheckInProgress) {
-            checkForMandatoryUpdateBeforeLaunch(null)
-        }
-    }
-
-    private fun fetchLatestRelease(): ReleaseInfo? {
-        var connection: HttpURLConnection? = null
-        return try {
-            connection = (URL(latestReleaseApi).openConnection() as HttpURLConnection).apply {
-                requestMethod = "GET"
-                connectTimeout = 8000
-                readTimeout = 8000
-                setRequestProperty("Accept", "application/vnd.github+json")
-                setRequestProperty("User-Agent", "SMACZKI-Android")
-            }
-            if (connection.responseCode != HttpURLConnection.HTTP_OK) return null
-            val json = JSONObject(connection.inputStream.bufferedReader().use { it.readText() })
-            val tag = json.optString("tag_name")
-            val buildNumber = Regex("^android-debug-v(?:1\\.)?(\\d+)$").matchEntire(tag)
-                ?.groupValues?.get(1)?.toIntOrNull() ?: return null
-            val assets = json.optJSONArray("assets") ?: return null
-            var apkUrl: String? = null
-            for (i in 0 until assets.length()) {
-                val asset = assets.getJSONObject(i)
-                if (asset.optString("name") == "SMACZKI-debug.apk") {
-                    apkUrl = asset.optString("browser_download_url")
-                    break
-                }
-            }
-            val url = apkUrl?.takeIf { it.startsWith("https://") } ?: return null
-            ReleaseInfo(tag, "1.0.${buildNumber}-debug", buildNumber, url)
-        } catch (_: Exception) {
-            null
-        } finally {
-            connection?.disconnect()
-        }
-    }
-
-    private fun fetchUpdateManifest(): ReleaseInfo? {
-        var connection: HttpURLConnection? = null
-        return try {
-            connection = (URL("https://smaczki24h-web.github.io/SMACZKI-/android-update.json").openConnection() as HttpURLConnection).apply {
-                requestMethod = "GET"
-                connectTimeout = 10000
-                readTimeout = 10000
-                setRequestProperty("Cache-Control", "no-cache")
-                setRequestProperty("User-Agent", "SMACZKI-Android")
-            }
-            if (connection.responseCode != HttpURLConnection.HTTP_OK) return null
-            val json = JSONObject(connection.inputStream.bufferedReader().use { it.readText() })
-            val minimumVersionCode = json.optInt("minimumVersionCode", -1)
-            val apkUrl = json.optString("downloadUrl")
-            if (minimumVersionCode < 1 || !apkUrl.startsWith("https://")) return null
-            ReleaseInfo("manifest-minimum-v$minimumVersionCode", "1.0.$minimumVersionCode", minimumVersionCode, apkUrl)
-        } catch (_: Exception) {
-            null
-        } finally {
-            connection?.disconnect()
-        }
-    }
-
-    private fun installedBuildNumber(version: String): Int {
-        val match = Regex("^\\d+\\.\\d+\\.(\\d+)(?:-debug)?$").matchEntire(version)
-        return match?.groupValues?.get(1)?.toIntOrNull() ?: 0
     }
 
     private fun openExternal(uri: Uri): Boolean {
@@ -367,5 +243,4 @@ class MainActivity : Activity() {
         super.onDestroy()
     }
 
-    data class ReleaseInfo(val tag: String, val version: String, val buildNumber: Int, val apkUrl: String)
 }
