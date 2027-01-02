@@ -238,8 +238,9 @@ class MainActivity : Activity() {
             .setMessage("Administrator wymaga pobrania aktualizacji aplikacji SMACZKI. Otwórz stronę pobierania najnowszej wersji, zainstaluj ją, a następnie uruchom aplikację ponownie.")
             .setCancelable(true)
             .setPositiveButton("POBIERZ AKTUALIZACJĘ") { _, _ ->
+                // Keep the app gate pending. When the user returns after installing
+                // the APK, onResume checks the installed version and admin switch again.
                 openExternal(Uri.parse(downloadUrl))
-                loadHomeContent(savedInstanceState)
             }
             .setNegativeButton("KONTYNUUJ") { _, _ ->
                 loadHomeContent(savedInstanceState)
