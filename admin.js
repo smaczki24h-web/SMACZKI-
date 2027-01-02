@@ -25,7 +25,7 @@ async function loadUpdateNotice(){
 async function saveUpdateNotice(enabled){
  const toggle=$("app-update-notice"),label=$("app-update-notice-label"),out=$("app-update-notice-status");
  toggle.disabled=true;out.textContent="Zapisuję ustawienie…";
- const config={showUpdateNotice:enabled,noticeId:enabled?String(Date.now()):"",downloadUrl:"https://github.com/"+OWNER+"/"+REPO+"/releases/latest"};
+ const config={showUpdateNotice:enabled,noticeId:enabled?String(Date.now()):"",downloadUrl:"https://smaczki24h-web.github.io/SMACZKI-/"};
  const content=btoa(unescape(encodeURIComponent(JSON.stringify(config,null,2)+"\n")));
  let lastError=null;
  try{
@@ -38,7 +38,7 @@ async function saveUpdateNotice(enabled){
      body:JSON.stringify({message:enabled?"Enable in-app update notice":"Disable in-app update notice",content,sha:current.sha,branch:BRANCH})
     });
     label.textContent=enabled?"Włączone":"Wyłączone";
-    out.textContent=enabled?"Komunikat będzie wyświetlany po ekranie startowym aplikacji.":"Komunikat został wyłączony.";
+    out.textContent=enabled?"Powiadomienie systemowe będzie wysyłane w tle; kliknięcie otworzy stronę SMACZKI24h z aktualnym APK.":"Komunikat został wyłączony.";
     return;
    }catch(e){
     lastError=e;
