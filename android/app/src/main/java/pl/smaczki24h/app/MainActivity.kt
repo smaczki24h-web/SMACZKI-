@@ -162,7 +162,7 @@ class MainActivity : Activity() {
                 when {
                     release == null -> showUpdateCheckErrorDialog(savedInstanceState)
                     release.buildNumber > installedBuildNumber(installed) -> showMandatoryUpdateDialog(release)
-                    else -> loadHomeContent(savedInstanceState)
+                    else -> checkForAdminUpdateNotice(savedInstanceState)
                 }
             }
         }
@@ -203,6 +203,49 @@ class MainActivity : Activity() {
         requiredUpdateDialog?.setCanceledOnTouchOutside(false)
         requiredUpdateDialog?.show()
         requiredUpdateDialog?.setCanceledOnTouchOutside(false)
+    }
+
+    private fun checkForAdminUpdateNotice(savedInstanceState: Bundle?) {
+        thread(name = "smaczki-admin-update-notice") {
+            val enabled = try {
+                val connection = (URL("https://raw.githubusercontent.com/smaczki24h-web/SMACZKI-/main/app-control.json").openConnection() as HttpURLConnection).apply {
+                    requestMethod = "GET"
+                    connectTimeout = 8000
+                    readTimeout = 8000
+                    setRequestProperty("Cache-Control", "no-cache")
+                    setRequestProperty("User-Agent", "SMACZKI-Android")
+                }
+                try {
+                    if (connection.responseCode == HttpURLConnection.HTTP_OK) {
+                        JSONObject(connection.inputStream.bufferedReader().use { it.readText() })
+                            .optBoolean("showUpdateNotice", false)
+                    } else false
+                } finally { connection.disconnect() }
+            } catch (_: Exception) { false }
+            runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                if (enabled) showAdminUpdateNotice(savedInstanceState)
+                else loadHomeContent(savedInstanceState)
+            }
+        }
+    }
+
+    private fun showAdminUpdateNotice(savedInstanceState: Bundle?) {
+        if (isFinishing || isDestroyed) return
+        val downloadUrl = "https://github.com/smaczki24h-web/SMACZKI-/releases/latest"
+        requiredUpdateDialog = AlertDialog.Builder(this)
+            .setTitle("WYMAGANA AKTUALIZACJA APLIKACJI")
+            .setMessage("Administrator wymaga pobrania aktualizacji aplikacji SMACZKI. Otwórz stronę pobierania najnowszej wersji, zainstaluj ją, a następnie uruchom aplikację ponownie.")
+            .setCancelable(true)
+            .setPositiveButton("POBIERZ AKTUALIZACJĘ") { _, _ ->
+                openExternal(Uri.parse(downloadUrl))
+                loadHomeContent(savedInstanceState)
+            }
+            .setNegativeButton("KONTYNUUJ") { _, _ ->
+                loadHomeContent(savedInstanceState)
+            }
+            .create()
+        requiredUpdateDialog?.show()
     }
 
     private fun loadHomeContent(savedInstanceState: Bundle?) {
