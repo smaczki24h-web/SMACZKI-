@@ -1,5 +1,13 @@
 <!doctype html>
-<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10130e"><title>Panel administratora — SMACZKI</title><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css?v=20261213-site-views-1"></head>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10130e"><title>Panel administratora — SMACZKI</title><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css?v=20261213-site-views-1"><style>
+.switch-control{display:flex;align-items:center;gap:12px;cursor:pointer;width:max-content;max-width:100%;font-weight:600}
+.switch-control input{position:absolute;opacity:0;width:1px;height:1px}
+.switch-track{width:52px;height:30px;border-radius:20px;background:#555;position:relative;display:inline-block;transition:background .2s;flex:0 0 auto}
+.switch-track:after{content:"";position:absolute;width:22px;height:22px;left:4px;top:4px;border-radius:50%;background:#fff;transition:transform .2s}
+.switch-control input:checked+.switch-track{background:#438b55}
+.switch-control input:checked+.switch-track:after{transform:translateX(22px)}
+.switch-control input:focus-visible+.switch-track{outline:2px solid #fff;outline-offset:3px}
+</style></head>
 <body><header class="admin-head"><a href="./">← SMACZKI / GALERIA</a><span>PANEL ADMINISTRATORA</span></header>
 <main class="admin-wrap"><div class="admin-panel">
 <span class="eyebrow">ZARZĄDZANIE PUBLIKACJAMI</span><h1>Panel administratora</h1>
@@ -25,4 +33,4 @@
 <div class="field"><label for="app-update-notice">Informacja o aktualizacji w aplikacji</label>
 <label class="switch-control"><input id="app-update-notice" type="checkbox" role="switch"><span class="switch-track" aria-hidden="true"></span><span id="app-update-notice-label">Wyłączone</span></label></div>
 <div id="app-update-notice-status" class="status" role="status" aria-live="polite">Połącz się z GitHub, aby odczytać ustawienie.</div>
-</section></div></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="admin.js?v=20261213-mega-manual-sync-2"></script></body></html>
+</section></div></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="admin.js?v=20270102-update-notice-1"></script></body></html>
