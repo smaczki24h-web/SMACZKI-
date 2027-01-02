@@ -25,19 +25,33 @@ async function loadUpdateNotice(){
 async function saveUpdateNotice(enabled){
  const toggle=$("app-update-notice"),label=$("app-update-notice-label"),out=$("app-update-notice-status");
  toggle.disabled=true;out.textContent="Zapisuję ustawienie…";
+ const config={showUpdateNotice:enabled,downloadUrl:"https://github.com/"+OWNER+"/"+REPO+"/releases/latest"};
+ const content=btoa(unescape(encodeURIComponent(JSON.stringify(config,null,2)+"\\n")));
+ let lastError=null;
  try{
-  const current=await api("/repos/"+OWNER+"/"+REPO+"/contents/"+UPDATE_NOTICE_PATH+"?ref="+BRANCH);
-  const config={showUpdateNotice:enabled,downloadUrl:"https://github.com/"+OWNER+"/"+REPO+"/releases/latest"};
-  const content=btoa(unescape(encodeURIComponent(JSON.stringify(config,null,2)+"\n")));
-  await api("/repos/"+OWNER+"/"+REPO+"/contents/"+UPDATE_NOTICE_PATH,{
-   method:"PUT",headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({message:enabled?"Enable in-app update notice":"Disable in-app update notice",content,sha:current.sha,branch:BRANCH})
-  });
-  label.textContent=enabled?"Włączone":"Wyłączone";
-  out.textContent=enabled?"Komunikat będzie wyświetlany po ekranie startowym aplikacji.":"Komunikat został wyłączony.";
+  for(let attempt=1;attempt<=4;attempt++){
+   try{
+    // Always read the latest file SHA immediately before writing.
+    const current=await api("/repos/"+OWNER+"/"+REPO+"/contents/"+UPDATE_NOTICE_PATH+"?ref="+BRANCH+"&_="+Date.now());
+    await api("/repos/"+OWNER+"/"+REPO+"/contents/"+UPDATE_NOTICE_PATH,{
+     method:"PUT",headers:{"Content-Type":"application/json"},
+     body:JSON.stringify({message:enabled?"Enable in-app update notice":"Disable in-app update notice",content,sha:current.sha,branch:BRANCH})
+    });
+    label.textContent=enabled?"Włączone":"Wyłączone";
+    out.textContent=enabled?"Komunikat będzie wyświetlany po ekranie startowym aplikacji.":"Komunikat został wyłączony.";
+    return;
+   }catch(e){
+    lastError=e;
+    const message=String(e.message||e);
+    const conflict=/sha|does not match|409|422|already exists/i.test(message);
+    if(!conflict||attempt===4)throw e;
+    await new Promise(resolve=>setTimeout(resolve,250*attempt));
+   }
+  }
+  throw lastError||Error("Nie udało się zapisać ustawienia.");
  }catch(e){
   toggle.checked=!enabled;label.textContent=toggle.checked?"Włączone":"Wyłączone";
-  out.textContent="Nie udało się zapisać ustawienia: "+e.message;
+  out.textContent="Nie udało się zapisać ustawienia. Spróbuj ponownie. Szczegóły: "+e.message;
  }finally{toggle.disabled=false;}
 }
 $("app-update-notice")?.addEventListener("change",e=>saveUpdateNotice(e.target.checked));
