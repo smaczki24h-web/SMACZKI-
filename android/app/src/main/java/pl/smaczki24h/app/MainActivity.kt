@@ -96,8 +96,9 @@ class MainActivity : Activity() {
             }
         }
 
-        // Nie blokuj startu aplikacji kontrolą wersji. Administrator może
-        // niezależnie włączyć informacyjny komunikat o aktualizacji.
+        // Komunikat jest pokazywany tylko raz dla każdego nowego ogłoszenia
+        // administratora. Po instalacji tej samej wersji nie wraca ponownie.
+        checkForAdminUpdateNotice(savedInstanceState)
     }
 
     private fun scheduleBackgroundUpdateChecks() {
@@ -148,8 +149,8 @@ class MainActivity : Activity() {
 
     private fun checkForAdminUpdateNotice(savedInstanceState: Bundle?) {
         thread(name = "smaczki-admin-update-notice") {
-            val enabled = try {
-                val connection = (URL("https://raw.githubusercontent.com/smaczki24h-web/SMACZKI-/main/app-control.json").openConnection() as HttpURLConnection).apply {
+            val notice = try {
+                val connection = (URL("https://raw.githubusercontent.com/smaczki24h-web/SMACZKI-/main/app-control.json?ts=" + System.currentTimeMillis()).openConnection() as HttpURLConnection).apply {
                     requestMethod = "GET"
                     connectTimeout = 8000
                     readTimeout = 8000
@@ -158,15 +159,24 @@ class MainActivity : Activity() {
                 }
                 try {
                     if (connection.responseCode == HttpURLConnection.HTTP_OK) {
-                        JSONObject(connection.inputStream.bufferedReader().use { it.readText() })
-                            .optBoolean("showUpdateNotice", false)
-                    } else false
+                        val config = JSONObject(connection.inputStream.bufferedReader().use { it.readText() })
+                        Pair(config.optBoolean("showUpdateNotice", false), config.optString("noticeId", ""))
+                    } else Pair(false, "")
                 } finally { connection.disconnect() }
-            } catch (_: Exception) { false }
+            } catch (_: Exception) { Pair(false, "") }
             runOnUiThread {
                 if (isFinishing || isDestroyed) return@runOnUiThread
-                if (enabled) showAdminUpdateNotice(savedInstanceState)
-                else loadHomeContent(savedInstanceState)
+                val prefs = getSharedPreferences("smaczki_update_notice", MODE_PRIVATE)
+                val noticeId = notice.second
+                val alreadySeen = noticeId.isNotBlank() && prefs.getString("last_notice_id", "") == noticeId
+                if (notice.first && noticeId.isNotBlank() && !alreadySeen) {
+                    // Save immediately so the same announcement is not repeated
+                    // after the user downloads or dismisses it.
+                    prefs.edit().putString("last_notice_id", noticeId).apply()
+                    showAdminUpdateNotice(savedInstanceState)
+                } else {
+                    loadHomeContent(savedInstanceState)
+                }
             }
         }
     }
@@ -176,7 +186,7 @@ class MainActivity : Activity() {
         val downloadUrl = "https://github.com/smaczki24h-web/SMACZKI-/releases/latest"
         requiredUpdateDialog = AlertDialog.Builder(this)
             .setTitle("AKTUALIZACJA APLIKACJI SMACZKI")
-            .setMessage("Administrator informuje o dostępnej aktualizacji aplikacji. Możesz pobrać ją teraz lub przejść dalej do SMACZKÓW.")
+            .setMessage("Administrator informuje o dostępnej nowej aktualizacji aplikacji. Możesz pobrać ją teraz lub przejść dalej do SMACZKÓW.")
             .setCancelable(true)
             .setPositiveButton("POBIERZ AKTUALIZACJĘ") { _, _ ->
                 openExternal(Uri.parse(downloadUrl))
