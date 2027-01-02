@@ -11,6 +11,8 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.webkit.CookieManager
 import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
@@ -39,6 +41,10 @@ class MainActivity : Activity() {
     private val channelId = "smaczki_updates"
     private val artworkChannelId = "smaczki_new_artwork"
     private var homeContentLoaded = false
+    private var adminNotice: Pair<Boolean, String> = Pair(false, "")
+    private var adminNoticeChecked = false
+    private var adminNoticeShown = false
+    private val mainHandler = Handler(Looper.getMainLooper())
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -72,6 +78,14 @@ class MainActivity : Activity() {
                 if (host == "smaczki24h-web.github.io" || host.endsWith(".github.io")) return false
                 return openExternal(uri)
             }
+
+            override fun onPageFinished(view: WebView, url: String) {
+                super.onPageFinished(view, url)
+                if (adminNoticeChecked && adminNotice.first && !adminNoticeShown) {
+                    adminNoticeShown = true
+                    mainHandler.postDelayed({ showAdminUpdateNotice() }, 4500)
+                }
+            }
         }
 
         webView.webChromeClient = object : WebChromeClient() {
@@ -95,7 +109,8 @@ class MainActivity : Activity() {
 
         // Komunikat jest pokazywany tylko raz dla każdego nowego ogłoszenia
         // administratora. Po instalacji tej samej wersji nie wraca ponownie.
-        checkForAdminUpdateNotice(savedInstanceState)
+        loadHomeContent(savedInstanceState)
+        checkForAdminUpdateNotice()
     }
 
     private fun scheduleBackgroundUpdateChecks() {
@@ -144,7 +159,7 @@ class MainActivity : Activity() {
         }
     }
 
-    private fun checkForAdminUpdateNotice(savedInstanceState: Bundle?) {
+    private fun checkForAdminUpdateNotice() {
         thread(name = "smaczki-admin-update-notice") {
             val notice = try {
                 val connection = (URL("https://raw.githubusercontent.com/smaczki24h-web/SMACZKI-/main/app-control.json?ts=" + System.currentTimeMillis()).openConnection() as HttpURLConnection).apply {
@@ -163,37 +178,35 @@ class MainActivity : Activity() {
             } catch (_: Exception) { Pair(false, "") }
             runOnUiThread {
                 if (isFinishing || isDestroyed) return@runOnUiThread
-                val prefs = getSharedPreferences("smaczki_update_notice", MODE_PRIVATE)
-                val noticeId = notice.second
-                val alreadySeen = noticeId.isNotBlank() && prefs.getString("last_notice_id", "") == noticeId
-                if (notice.first && noticeId.isNotBlank() && !alreadySeen) {
-                    // Save immediately so the same announcement is not repeated
-                    // after the user downloads or dismisses it.
-                    prefs.edit().putString("last_notice_id", noticeId).apply()
-                    showAdminUpdateNotice(savedInstanceState)
-                } else {
-                    loadHomeContent(savedInstanceState)
+                adminNotice = notice
+                adminNoticeChecked = true
+                if (notice.first && notice.second.isNotBlank()) {
+                    val prefs = getSharedPreferences("smaczki_update_notice", MODE_PRIVATE)
+                    val alreadySeen = prefs.getString("last_notice_id", "") == notice.second
+                    if (!alreadySeen && webView.progress >= 100 && !adminNoticeShown) {
+                        adminNoticeShown = true
+                        mainHandler.postDelayed({ showAdminUpdateNotice() }, 4500)
+                    }
                 }
             }
         }
     }
 
-    private fun showAdminUpdateNotice(savedInstanceState: Bundle?) {
-        if (isFinishing || isDestroyed) return
-        val downloadUrl = "https://github.com/smaczki24h-web/SMACZKI-/releases/latest"
-        requiredUpdateDialog = AlertDialog.Builder(this)
+    private fun showAdminUpdateNotice() {
+        if (isFinishing || isDestroyed || !adminNotice.first || adminNotice.second.isBlank()) return
+        val prefs = getSharedPreferences("smaczki_update_notice", MODE_PRIVATE)
+        if (prefs.getString("last_notice_id", "") == adminNotice.second) return
+        prefs.edit().putString("last_notice_id", adminNotice.second).apply()
+        val downloadUrl = "https://github.com/smaczki24h-web/SMACZKI-/releases/latest/download/SMACZKI-debug.apk"
+        AlertDialog.Builder(this)
             .setTitle("AKTUALIZACJA APLIKACJI SMACZKI")
-            .setMessage("Administrator informuje o dostępnej nowej aktualizacji aplikacji. Możesz pobrać ją teraz lub przejść dalej do SMACZKÓW.")
+            .setMessage("Administrator informuje o dostępnej nowej aktualizacji aplikacji SMACZKI. Możesz pobrać ją teraz lub zamknąć komunikat i korzystać dalej z aplikacji.")
             .setCancelable(true)
             .setPositiveButton("POBIERZ AKTUALIZACJĘ") { _, _ ->
                 openExternal(Uri.parse(downloadUrl))
-                loadHomeContent(savedInstanceState)
             }
-            .setNegativeButton("PRZEJDŹ DO APLIKACJI") { _, _ ->
-                loadHomeContent(savedInstanceState)
-            }
-            .create()
-        requiredUpdateDialog?.show()
+            .setNegativeButton("PÓŹNIEJ", null)
+            .show()
     }
 
     private fun loadHomeContent(savedInstanceState: Bundle?) {
