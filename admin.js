@@ -15,7 +15,7 @@ async function loadUpdateNotice(){
  if(!toggle||!label||!out)return;
  try{
   const data=await api("/repos/"+OWNER+"/"+REPO+"/contents/"+UPDATE_NOTICE_PATH+"?ref="+BRANCH);
-  const bytes=Uint8Array.from(atob(data.content.replace(/\\n/g,"")),c=>c.charCodeAt(0));
+  const bytes=Uint8Array.from(atob(data.content.replace(/\n/g,"")),c=>c.charCodeAt(0));
   const config=JSON.parse(new TextDecoder().decode(bytes));
   toggle.checked=config.showUpdateNotice===true;
   label.textContent=toggle.checked?"Włączone":"Wyłączone";
@@ -28,7 +28,7 @@ async function saveUpdateNotice(enabled){
  try{
   const current=await api("/repos/"+OWNER+"/"+REPO+"/contents/"+UPDATE_NOTICE_PATH+"?ref="+BRANCH);
   const config={showUpdateNotice:enabled,downloadUrl:"https://github.com/"+OWNER+"/"+REPO+"/releases/latest"};
-  const content=btoa(unescape(encodeURIComponent(JSON.stringify(config,null,2)+"\\n")));
+  const content=btoa(unescape(encodeURIComponent(JSON.stringify(config,null,2)+"\n")));
   await api("/repos/"+OWNER+"/"+REPO+"/contents/"+UPDATE_NOTICE_PATH,{
    method:"PUT",headers:{"Content-Type":"application/json"},
    body:JSON.stringify({message:enabled?"Enable in-app update notice":"Disable in-app update notice",content,sha:current.sha,branch:BRANCH})
