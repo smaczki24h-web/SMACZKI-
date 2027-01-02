@@ -73,10 +73,9 @@ class UpdateCheckWorker(context: Context, params: WorkerParameters) : Worker(con
                 applicationContext.getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
             }
 
-            // Powiadomienie prowadzi bezpośrednio do aktualnego instalatora APK,
-            // a nie do ekranu startowego aplikacji ani strony głównej.
-            val latest = fetchLatestRelease() ?: return
-            val launchIntent = Intent(Intent.ACTION_VIEW, Uri.parse(latest.apkUrl)).apply {
+            // Powiadomienie systemowe prowadzi do strony SMACZKI24h,
+            // na której znajduje się link do pobrania aktualnej wersji APK.
+            val launchIntent = Intent(Intent.ACTION_VIEW, Uri.parse(HOME_URL)).apply {
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             }
             val pendingIntent = PendingIntent.getActivity(
