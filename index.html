@@ -15,14 +15,6 @@
 @keyframes smaczkiNoticeIn{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){#smaczki-start-screen{transition:none}.smaczki-notice-toast{animation:none}}
 
-#smaczki-update-lock{position:fixed;inset:0;z-index:1000000;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,.98);color:#fff;text-align:center;font-family:'DM Sans',sans-serif}
-#smaczki-update-lock.is-visible{display:flex}
-#smaczki-update-lock .update-card{width:min(100%,440px);padding:30px 22px;border:1px solid #c9a66c;border-radius:18px;background:#090807;box-shadow:0 18px 60px #000}
-#smaczki-update-lock h2{margin:0 0 14px;color:#e5c28d;font-size:clamp(22px,6vw,30px);letter-spacing:.06em}
-#smaczki-update-lock p{margin:0 0 22px;font-size:16px;line-height:1.55}
-#smaczki-update-lock button{width:100%;min-height:54px;border:0;border-radius:12px;background:#d7b477;color:#090807;font:700 16px 'DM Sans',sans-serif;letter-spacing:.04em;cursor:pointer}
-#smaczki-update-lock button:disabled{opacity:.65;cursor:wait}
-
 #smaczki-mobile-app-gate{position:fixed;inset:0;z-index:2000000;display:flex;align-items:center;justify-content:center;padding:24px;background:#000;color:#fff;text-align:center;font-family:'DM Sans',sans-serif}
 html.smaczki-installed-app #smaczki-mobile-app-gate{display:none!important}
 #smaczki-mobile-app-gate .gate-card{width:min(100%,460px);padding:30px 22px;border:1px solid #c9a66c;border-radius:20px;background:#090807;box-shadow:0 18px 60px #000}
@@ -97,45 +89,6 @@ html body > main > section.next-publication > footer.smaczki-footer #footer-date
   <div class="gate-note" id="smaczki-gate-note">Wybierz sposób instalacji odpowiedni dla swojego telefonu.</div>
  </div>
 </div>
-
-<div id="smaczki-update-lock" role="alertdialog" aria-modal="true" aria-labelledby="smaczki-update-title" aria-describedby="smaczki-update-message"><div class="update-card"><h2 id="smaczki-update-title">WYMAGANA AKTUALIZACJA</h2><p id="smaczki-update-message">Dostępna jest nowa wersja aplikacji SMACZKI. Aby nadal korzystać z aplikacji, musisz ją zaktualizować. Aktualizacja jest obowiązkowa.</p><button id="smaczki-update-button" type="button">AKTUALIZUJ TERAZ</button></div></div>
-<script>
-(function(){
- const APP_VERSION="2026.12.29.3";
- const lock=document.getElementById("smaczki-update-lock");
- const button=document.getElementById("smaczki-update-button");
- let latestVersion=null;
- function blockApp(version){
-  latestVersion=version||"latest";
-  lock.classList.add("is-visible");
-  document.documentElement.style.overflow="hidden";
-  document.body.style.overflow="hidden";
-  button.disabled=false;
-  button.textContent="AKTUALIZUJ TERAZ";
- }
- async function checkVersion(){
-  try{
-   const response=await fetch("./version.json?check="+Date.now(),{cache:"no-store",headers:{"Cache-Control":"no-cache"}});
-   if(!response.ok)throw new Error("Version check failed");
-   const data=await response.json();
-   if(data.required===true&&data.version&&String(data.version)!==APP_VERSION)blockApp(data.version);
-  }catch(error){console.warn("Nie udało się sprawdzić wersji SMACZKI:",error);}
- }
- button.addEventListener("click",async function(){
-  button.disabled=true;button.textContent="AKTUALIZOWANIE…";
-  const url=new URL(location.href);
-  url.searchParams.set("smaczkiVersion",latestVersion||"latest");
-  url.searchParams.set("refresh",String(Date.now()));
-  try{
-   const registration=await navigator.serviceWorker?.getRegistration();
-   if(registration)await registration.update();
-  }catch(error){console.warn("Aktualizacja SMACZKÓW:",error);}
-  location.replace(url.toString());
- });
- checkVersion();
- window.setInterval(checkVersion,60000);
-})();
-</script>
 
 <div id="smaczki-start-screen" aria-label="SMACZKI — ekran startowy"><img src="logo-smaczki.jpg?v=20261208-static-original" alt="SMACZKI"><div id="smaczki-start-progress" role="progressbar" aria-label="Ładowanie aplikacji" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="smaczki-start-progress-track"><i id="smaczki-start-progress-fill"></i></div><output id="smaczki-start-progress-label">0%</output></div><div id="smaczki-start-tagline">SMACZKI JEDZ OCZAMI</div><span>WELCOME</span></div>
 <div class="space-dust" aria-hidden="true"><span>✦</span><span>🍟</span><span>✧</span><span>🥨</span><span>·</span><span>🍕</span><span>✦</span><span>🍿</span><span>·</span></div>
