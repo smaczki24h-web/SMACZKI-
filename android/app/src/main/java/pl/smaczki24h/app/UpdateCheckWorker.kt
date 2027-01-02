@@ -6,6 +6,7 @@ import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import android.content.pm.PackageManager
 import android.os.Build
 import androidx.core.app.NotificationCompat
@@ -230,8 +231,10 @@ class UpdateCheckWorker(context: Context, params: WorkerParameters) : Worker(con
             applicationContext.getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
         }
 
-        val launchIntent = Intent(applicationContext, MainActivity::class.java).apply {
-            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+        // Dotknięcie powiadomienia otwiera stronę SMACZKI24h,
+        // gdzie znajduje się odnośnik do aktualnego instalatora APK.
+        val launchIntent = Intent(Intent.ACTION_VIEW, Uri.parse(HOME_URL)).apply {
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
         val pendingIntent = PendingIntent.getActivity(
             applicationContext, 7201, launchIntent,
@@ -291,6 +294,7 @@ class UpdateCheckWorker(context: Context, params: WorkerParameters) : Worker(con
     companion object {
         private const val GALLERY_URL = "https://raw.githubusercontent.com/smaczki24h-web/SMACZKI-/main/gallery.json"
         private const val RELEASE_API = "https://api.github.com/repos/smaczki24h-web/SMACZKI-/releases/latest"
+        private const val HOME_URL = "https://smaczki24h-web.github.io/SMACZKI-/"
         private const val PREFS_NAME = "smaczki_updates"
         private const val KEY_LAST_ARTWORK_ID = "last_seen_gallery_artwork_id"
         private const val KEY_LAST_ARTWORK_PUBLISH_AT = "last_seen_gallery_artwork_publish_at"
