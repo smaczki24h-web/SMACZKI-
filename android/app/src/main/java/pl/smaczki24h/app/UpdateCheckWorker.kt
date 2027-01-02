@@ -73,7 +73,10 @@ class UpdateCheckWorker(context: Context, params: WorkerParameters) : Worker(con
                 applicationContext.getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
             }
 
-            val launchIntent = Intent(Intent.ACTION_VIEW, Uri.parse(HOME_URL)).apply {
+            // Powiadomienie prowadzi bezpośrednio do aktualnego instalatora APK,
+            // a nie do ekranu startowego aplikacji ani strony głównej.
+            val latest = fetchLatestRelease() ?: return
+            val launchIntent = Intent(Intent.ACTION_VIEW, Uri.parse(latest.apkUrl)).apply {
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             }
             val pendingIntent = PendingIntent.getActivity(
@@ -85,7 +88,7 @@ class UpdateCheckWorker(context: Context, params: WorkerParameters) : Worker(con
                 .setContentTitle("AKTUALIZACJA APLIKACJI SMACZKI")
                 .setContentText("Dostępna jest aktualizacja. Dotknij, aby otworzyć stronę pobierania.")
                 .setStyle(NotificationCompat.BigTextStyle().bigText(
-                    "Administrator udostępnił informację o konieczności aktualizacji aplikacji SMACZKI. Dotknij powiadomienia, aby otworzyć stronę SMACZKI24h z aktualnym instalatorem APK."
+                    "Administrator udostępnił informację o konieczności aktualizacji aplikacji SMACZKI. Dotknij powiadomienia, aby pobrać aktualny plik instalacyjny APK."
                 ))
                 .setContentIntent(pendingIntent)
                 .setAutoCancel(true)
@@ -299,9 +302,9 @@ class UpdateCheckWorker(context: Context, params: WorkerParameters) : Worker(con
             applicationContext.getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
         }
 
-        // Dotknięcie powiadomienia otwiera stronę SMACZKI24h,
-        // gdzie znajduje się odnośnik do aktualnego instalatora APK.
-        val launchIntent = Intent(Intent.ACTION_VIEW, Uri.parse(HOME_URL)).apply {
+        // Powiadomienie działa w tle; dotknięcie otwiera bezpośredni adres
+        // pobrania aktualnego instalatora APK z najnowszego wydania.
+        val launchIntent = Intent(Intent.ACTION_VIEW, Uri.parse(latest.apkUrl)).apply {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
         val pendingIntent = PendingIntent.getActivity(
@@ -312,7 +315,7 @@ class UpdateCheckWorker(context: Context, params: WorkerParameters) : Worker(con
             .setSmallIcon(R.mipmap.ic_launcher)
             .setContentTitle("Nowa wersja SMACZKÓW")
             .setContentText("Dostępna jest aktualizacja aplikacji. Dotknij, aby ją pobrać.")
-            .setStyle(NotificationCompat.BigTextStyle().bigText("Dostępna jest wersja ${latest.version} aplikacji SMACZKI. Dotknij powiadomienia, aby otworzyć aplikację i pobrać instalator."))
+            .setStyle(NotificationCompat.BigTextStyle().bigText("Dostępna jest wersja ${latest.version} aplikacji SMACZKI. Dotknij powiadomienia, aby pobrać aktualny plik instalacyjny APK."))
             .setContentIntent(pendingIntent)
             .setAutoCancel(true)
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
