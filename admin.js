@@ -25,7 +25,7 @@ async function loadUpdateNotice(){
 async function saveUpdateNotice(enabled){
  const toggle=$("app-update-notice"),label=$("app-update-notice-label"),out=$("app-update-notice-status");
  toggle.disabled=true;out.textContent="Zapisuję ustawienie…";
- const config={showUpdateNotice:enabled,downloadUrl:"https://github.com/"+OWNER+"/"+REPO+"/releases/latest"};
+ const config={showUpdateNotice:enabled,noticeId:enabled?String(Date.now()):"",downloadUrl:"https://github.com/"+OWNER+"/"+REPO+"/releases/latest"};
  const content=btoa(unescape(encodeURIComponent(JSON.stringify(config,null,2)+"\n")));
  let lastError=null;
  try{
