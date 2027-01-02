@@ -26,7 +26,7 @@ async function saveUpdateNotice(enabled){
  const toggle=$("app-update-notice"),label=$("app-update-notice-label"),out=$("app-update-notice-status");
  toggle.disabled=true;out.textContent="Zapisuję ustawienie…";
  const config={showUpdateNotice:enabled,downloadUrl:"https://github.com/"+OWNER+"/"+REPO+"/releases/latest"};
- const content=btoa(unescape(encodeURIComponent(JSON.stringify(config,null,2)+"\\n")));
+ const content=btoa(unescape(encodeURIComponent(JSON.stringify(config,null,2)+"\n")));
  let lastError=null;
  try{
   for(let attempt=1;attempt<=4;attempt++){
