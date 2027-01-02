@@ -36,12 +36,9 @@ class MainActivity : Activity() {
     private val fileChooserRequest = 4102
     private val notificationPermissionRequest = 4103
     private val homeUrl = "https://smaczki24h-web.github.io/SMACZKI-/"
-    private val latestReleaseApi = "https://api.github.com/repos/smaczki24h-web/SMACZKI-/releases/latest"
     private val channelId = "smaczki_updates"
     private val artworkChannelId = "smaczki_new_artwork"
-    private var startupCheckInProgress = false
     private var homeContentLoaded = false
-    private var requiredUpdateDialog: AlertDialog? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
