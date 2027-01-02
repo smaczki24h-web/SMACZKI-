@@ -20,10 +20,9 @@
 <p class="art-meta">Ręcznie uruchom sprawdzenie folderu MEGA. Nowe obrazy zostaną dodane pod kolejnymi numerami; istniejące wpisy nie będą duplikowane.</p>
 <button class="action" id="sync-mega-btn" type="button">Synchronizuj MEGA z archiwum teraz</button>
 <div id="mega-sync-status" class="status" role="status" aria-live="polite">Synchronizacja uruchamiana na żądanie.</div>
-<h2>Odsłony strony internetowej</h2>
-<p class="art-meta">Łączna liczba zarejestrowanych odsłon Smaczki24h oraz liczba odsłon aktualnego obrazka. Dane pobierane bezpośrednio z licznika serwerowego.</p>
-<div class="field"><label for="view-owner-code">Prywatny kod administratora licznika</label><input id="view-owner-code" type="password" autocomplete="off" placeholder="Kod administratora"></div>
-<button class="action" id="refresh-view-stats" type="button">Pobierz odsłony</button>
-<div id="view-stats-status" class="status" role="status" aria-live="polite">Podaj kod administratora lub użyj zapisanego kodu.</div>
-<div id="view-stats-summary" class="view-stats-cards"></div>
+<h2>Komunikat o aktualizacji aplikacji</h2>
+<p class="art-meta">Włącz, aby po ekranie startowym w aplikacji SMACZKI pojawiał się komunikat o konieczności pobrania aktualizacji wraz z linkiem. Wyłącz, aby ukryć komunikat.</p>
+<div class="field"><label for="app-update-notice">Informacja o aktualizacji w aplikacji</label>
+<label class="switch-control"><input id="app-update-notice" type="checkbox" role="switch"><span class="switch-track" aria-hidden="true"></span><span id="app-update-notice-label">Wyłączone</span></label></div>
+<div id="app-update-notice-status" class="status" role="status" aria-live="polite">Połącz się z GitHub, aby odczytać ustawienie.</div>
 </section></div></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="admin.js?v=20261213-mega-manual-sync-2"></script></body></html>
