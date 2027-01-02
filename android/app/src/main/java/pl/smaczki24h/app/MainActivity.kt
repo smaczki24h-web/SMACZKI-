@@ -197,7 +197,7 @@ class MainActivity : Activity() {
         val prefs = getSharedPreferences("smaczki_update_notice", MODE_PRIVATE)
         if (prefs.getString("last_notice_id", "") == adminNotice.second) return
         prefs.edit().putString("last_notice_id", adminNotice.second).apply()
-        val downloadUrl = "https://github.com/smaczki24h-web/SMACZKI-/releases/latest/download/SMACZKI-debug.apk"
+        val downloadUrl = homeUrl
         AlertDialog.Builder(this)
             .setTitle("AKTUALIZACJA APLIKACJI SMACZKI")
             .setMessage("Administrator informuje o dostępnej nowej aktualizacji aplikacji SMACZKI. Możesz pobrać ją teraz lub zamknąć komunikat i korzystać dalej z aplikacji.")
